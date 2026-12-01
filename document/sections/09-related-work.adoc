@@ -65,7 +65,7 @@ We describe the features of each format, their use cases and their potential cha
 
 ==== X3D Ontology
 
-Extensible 3D (X3D) Graphics is an open standard to declaratively representing interactive 3D computer graphics for publishing, viewing, printing and archiving 3D models on the Web. X3D was eventually approved by ISO (ISO/IEC 19775-19777) and become a computer graphics industry standard. It was first proposed in 1997 and has since been subject to various updates. More recently it has been developed towards the Semantic Web, in order to gain interoperability and enable intelligent 3D operations and reasoning. Development has been hosted by the Web3D Consortium. 
+Extensible 3D (X3D) Graphics is an open standard to declaratively represent interactive 3D computer graphics for publishing, viewing, printing and archiving 3D models on the Web. X3D was eventually approved by ISO (ISO/IEC 19775-19777) and become a computer graphics industry standard. It was first proposed in 1997 and has since been subject to various updates. More recently it has been developed towards the Semantic Web, in order to gain interoperability and enable intelligent 3D operations and reasoning. Development has been hosted by the Web3D Consortium.
 
 Currently in its version 4, the X3D Ontology maps the full X3D standard (X3DUOM) into OWL 2, providing classes and properties for nodes, geometry, appearance, animation, and scene graph structure, enabling query and reasoning over X3D scenes <<FlotynskiWalczak2017>> <<georgieva2023transforming>> <<Sikos2017>> <<BrutzmanFlotynski2020>> <<flotynski2020recent>> <<8975906>>.  X3D version 4 is regarded as a comprehensive and formally grounded 3D ontology, adding fundamental concepts and roles of the 3D modelling industry not covered in previous versions.
 
@@ -98,7 +98,7 @@ Currently, the CityRDF standardization group works towards the standardization o
 
 The proposed CityRDF model, even though focused on CityGML and 3D building contents, contains valuable data descriptions which could be generalized in a GeoSPARQL 3D approach.
 One such element is the description of the appearance of a 3D-modeled building using colors or textures, so-called surface materials.
-In addition, CityGML includes relations of 3D primitives between each other, which could serve as an inspiration for similary-named functions or properties in the GeoSPARQL 3D ontology model.
+In addition, CityGML includes relations of 3D primitives between each other, which could serve as an inspiration for similarly-named functions or properties in the GeoSPARQL 3D ontology model. Improved CityRDF, based on CityGML 3.0, is currently awaiting standardization in the OGC incubator as one of the outcomes of the ACCORD project described in <<Atkinson2026>>.
 
 <<ijgi12090351>> describes the CityGML Ontology, which is an ontology model to formalize the CityGML standard towards a representation in OWL. 
 It shows a workflow of identification, classification and selection of the relevant data points needed to describe 3D city models in OWL as derived from building and city models.
@@ -122,7 +122,7 @@ In addition, a master thesis <<hansson2024citygml>> proved the feasibility of no
 The mapping of CityGML to the knowledge graph was tested using a set of SPARQL queries retrieving different components of building parts. 
 While the thesis could construct a knowledge graph representation from CityGML, it points out that the incorporation of sptaial operations is left to future work and could provide a possible field for GeoSPARQL 3D adoption.
 
-Finally, <<CHADZYNSKI2021100106>> proposed OntoCityGML, an extension to the CityGML ontology. It improves on the CityGML 2.0 domain model to meet testing requirements in The World Avatar Project. Whereas such extension may be too specific to be directly regarded in generic representations of 3D objects in the Semantic Web, this work is relevant in identifying possible gaps in CityGML.   
+Finally, <<CHADZYNSKI2021100106>> proposed OntoCityGML, an extension to the CityGML ontology. It improves on the CityGML 2.0 domain model to meet testing requirements in The World Avatar Project. Whereas such extension may be too specific to be directly regarded in generic representations of 3D objects in the Semantic Web, this work is relevant in identifying possible gaps in CityGML. As demonstrated on the example of LOD 2 CityGML for Berlin, it also allows to produce large scale city models' web visualisatons with all the geometries (including 3D) faithul to the original CityGML 2.0 models.
 
 
 ==== Cultural Heritage

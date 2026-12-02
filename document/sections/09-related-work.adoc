@@ -18,7 +18,7 @@ Each part closes with a summary table. The section ends with an overview of impl
 ==== Generic 3D geometry and shape ontologies
 
 ===== X3D Ontology
-The X3D Ontology maps the full X3D standard (X3DUOM), providing classes and properties for nodes, geometry, appearance, animation, and scene graph structure, enabling query and reasoning over X3D scenes <<FlotynskiWalczak2017>> <<georgieva2023transforming>> <<Sikos2017>> <<BrutzmanFlotynski2020>> <<flotynski2020recent>> <<8975906>>. 
+The X3D Ontology maps the full X3D standard (see <<_extensible_3d_x3d>>) via its unified object model (X3DUOM), providing classes and properties for nodes, geometry, appearance, animation, and scene graph structure, enabling query and reasoning over X3D scenes <<FlotynskiWalczak2017>> <<georgieva2023transforming>> <<Sikos2017>> <<BrutzmanFlotynski2020>> <<flotynski2020recent>> <<flotynski2020bot>>. 
 
 The X3D Ontology has also been used to transform non-semantic 3D file formats into RDF with languages such as RML or XSLT <<georgieva2023transforming>> <<BrutzmanFlotynski2020>>.
 
@@ -37,6 +37,9 @@ OntoSTEP translates STEP schemas and their instances, originally defined in EXPR
 ===== ENVON
 ENVON is an ontology for 3D environments in which robotic manipulation tasks take place, describing both rigid bodies and the free space between them at three integrated levels of abstraction: geometric, topological and contextual <<zhao2024envon>>. For GeoSPARQL 3D, it is relevant as an example of linking geometry and topology to context-dependent semantics, so that the same geometric model can be reused across applications by changing only the contextual layer.
 
+===== MeshSPARQL
+https://situx.github.io/mesh-sparql/[MeshSPARQL]: A vocabulary to describe essential mesh elements. It has been developed in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>).
+
 ==== Spatial relations and 3D topology
 
 ===== Topological Relationships and Their Use
@@ -53,55 +56,44 @@ The https://www.researchgate.net/publication/394086571_infraspatialOT_An_Ontolog
 
 ==== Domain ontologies with 3D aspects
 
-**Use of domain specific ontologies**
 Domain-specific 3D ontologies are typically expressed using **RDF/OWL**, defining concepts and relationships that capture the semantics of a particular application domain <<FlotynskiWalczak2017>> <<pittarello2006semantic>> <<walczak2019inference>>.
 
-Geometry, topology, scene structure, and domain semantics are often represented by separate but complementary ontologies that can be combined at query time for integrated queries, such as BOT with geometry and sensor (SOSA/SSN or SAREF) ontologies in building applications <<zhao2024envon>> <<flotynski2020bot>>.
+Geometry, topology, scene structure, and domain semantics are often represented by separate but complementary ontologies that can be combined at query time for integrated queries, such as BOT with geometry and sensor (SOSA/SSN <<sosassn2017>> or SAREF) ontologies in building applications <<flotynski2020bot>>.
 
 ===== 3D city models
 
 ====== CityRDF
-<<ijgi12090351>> formalises the CityGML data model as an OWL ontology, which forms the basis for the CityRDF standardisation group working towards an RDF representation of CityGML. Besides Level of Detail and appearance, such as surface materials, it contains relations between 3D primitives that could inspire similarly named functions or properties in GeoSPARQL 3D. <<hansson2024citygml>> showed that CityGML data stored in a 3DCityDB database can be queried as a virtual knowledge graph using Ontop, but left spatial operations to future work, which is a possible field for GeoSPARQL 3D.
+<<ijgi12090351>> formalises the CityGML data model as an OWL ontology, which forms the basis for the CityRDF standardisation group working towards an RDF representation of CityGML. Besides Level of Detail and appearance, such as surface materials, it contains relations between 3D primitives that could inspire similarly named functions or properties in GeoSPARQL 3D. <<hansson2024citygml>> showed that CityGML data stored in a 3DCityDB database can be queried as a virtual knowledge graph using Ontop, but left spatial operations to future work, which is a possible field for GeoSPARQL 3D. Improved CityRDF, based on CityGML 3.0, is currently awaiting standardization in the OGC incubator as one of the outcomes of the ACCORD project described in <<Atkinson2026>>.
 
 ====== OntoCityGML
-<<CHADZYNSKI2021100106>> proposed OntoCityGML, an extension of the CityGML ontology based on CityGML 2.0. <<chadzynski2023semantic>> builds on it to represent 3D city models in dynamic geospatial knowledge graphs; the extension itself is mainly relevant for identifying gaps in CityGML.
+<<CHADZYNSKI2021100106>> proposed OntoCityGML, an extension of the CityGML ontology based on CityGML 2.0. <<chadzynski2023semantic>> builds on it to represent 3D city models in dynamic geospatial knowledge graphs. It improves on the CityGML 2.0 domain model to meet the requirements of The World Avatar Project. While such an extension may be too specific to be directly adopted in generic representations of 3D objects in the Semantic Web, this work is relevant in identifying possible gaps in CityGML. As demonstrated on the example of LOD 2 CityGML for Berlin, it also allows producing large-scale web visualisations of city models with all the geometries (including 3D) faithful to the original CityGML 2.0 models. For GeoSPARQL 3D, this work is of interest as it demonstrates the storage of full 3D CityGML geometries (including solids) in a knowledge graph at city scale, and thereby illustrates requirements for 3D geometry types and their lossless representation that GeoSPARQL 1.1 does not currently address.
 
 ===== BIM and Buildings
 
-====== BOT (Building Topology Ontology)
-AEC - Building domain ontology for storeys, spaces, elements + 3D mesh links; used with separate geometry vocabularies <<flotynski2020bot>>. |
-
 ====== ifcOWL
 ifcOWL is the OWL representation of the IFC EXPRESS schema, maintained by buildingSMART, which allows IFC building models to be published and queried as RDF <<pauwels2016ifcowl>>. Because it follows the EXPRESS schema closely, including its geometry, it results in large and complex graphs, which motivated simpler modular alternatives such as BOT and the LBD ontologies.
+
+====== GEOM
+The http://rdf.bg/geometry.ttl[GEOM] ontology expresses CSG, B-Rep and tessellated geometry as RDF, modelled after a reduced version of the IFC geometry schema <<c63f82e83d7249f18ab6e4b7afe049cb>>. Because it lacks ordered lists for vertices and points, only its CSG concepts can be used reliably once the data is stored in a triple store, which shows that geometry as RDF triples requires explicit support for ordered lists.
+
+====== BOT (Building Topology Ontology)
+The Building Topology Ontology (BOT) is a minimal ontology of the W3C Linked Building Data Community Group that describes buildings as zones (sites, buildings, storeys, spaces) and elements related through containment, adjacency and intersection <<rasmussen2020bot>>. Geometry is out of scope of BOT; how BOT links zones and elements to 3D models is discussed in <<_geometry_linking_patterns>>.
 
 ===== Cultural Heritage
 
 In the research domain of cultural heritage, 3D models of either cultural heritage artefacts (possibly georeferenced), 3D models of archaeological sites or simply 3D models of ancient buildings are becoming increasinly common.
 
 ====== Building-conservation ontology
-The Building-conservation ontology for 3D annotations <<messaoudi2018heritage>> presents a pipeline that combines semantic, spatial, and morphological data into one 3D information model. The conservation and restoration of historical monuments require the integration of information from many different disciplines and techniques. The approach was tested on Saint Maurice Church in Caromb, France, allowing conservation experts to better visualize, correlate, and retrieve information about materials, damage, and other conservation observations. ;
+The Building-conservation ontology for 3D annotations <<messaoudi2018heritage>> presents a pipeline that combines semantic, spatial, and morphological data into one 3D information model. The conservation and restoration of historical monuments require the integration of information from many different disciplines and techniques. The approach was tested on Saint Maurice Church in Caromb, France, allowing conservation experts to better visualize, correlate, and retrieve information about materials, damage, and other conservation observations. 
 
 ====== CIDOC CRM-based models for 3D cultural heritage
 <<amico2106ontological>> show how CIDOC CRM and its extensions, such as CRMdig for digitisation and CRMba for buildings, can be combined to document the creation and provenance of 3D cultural heritage models, and outline how IFC entities such as `IfcSite`, `IfcSpace` and `IfcBuilding` could be mapped to CIDOC CRM classes to link 3D models to their real-world counterparts. Related work links 3D content to domain knowledge through ontologies and reasoning <<walczak2019inference>>, or combines 3D heritage models with GIS <<гончар2021ontological>>.
 
-===== IIIF 3D
+====== 3D Annotation ontologies
+In cultural heritage, 3D models are seen as the subject of a research question in the absence of the original artefact for political, practical or other restrictive reasons. Of all known methods of representing cultural heritage artefacts, 3D models provide the most detail when delivered as a digital artefact and are therefore very often preferred in a research context.
+Researchers mark noteworthy aspects of the cultural artefact as 3D annotations <<bestpractices3d>>, which may include surface descriptions, volumes of the 3D model or 3D models which are created and placed adjacent to the to-be-annotated 3D model <<mara2024annotation>>. Annotated areas are also used as training data for machine learning classification <<Stotzner_2023_ICCV>> <<10.2312:gch.20231157>>. In addition, objects of a specific collection always exist in a spatio-temporal context. It is important to relate these representations via meaningful relations, so that relevant objects of a collection can be retrieved more easily. With the advent of more 3D models being published, the relevance of their creation parameters <<homburgheritagescience2021>>, their contents and their object metadata increases for the use cases of filtering them and also for the possibly automated selection of suitable cultural heritage metadata for, e.g., machine learning classifications. Currently, many metadata standards fulfil parts of the description chain and a unified vocabulary to describe data types seems to be missing.
 
-**Visualization:** The visualization of 3D models for the presentation of such 3D models, for example in the context of a museum. 3D models may be styled with a particular set of textures or modeled with a specific set of colours to highlight certain relevant aspects. The visualization of 3D models is currently standardized by the IIIF 3D working group <<Haynes2023iiif3d>>, which aims to create viewing parameter descriptions that 3D viewers may implement, similar to the specifications of IIIF 2D for images.
-
-===== 3D Annotation ontologies
-**Object Annotation:** 3D models are seen as the subject of a research question in absence of the original artefact for political, practical or other restrictive reasons. Out of all known methods of the representation of cultural heritage artefacts, 3D models provide the most detail when being delivered as a digital artefact and are therefore very often preferred in a research context.
-Researchers mark noteworthy aspects of the cultural artefact as 3D annotations <<bestpractices3d>> which may include surface descriptions, volumes of the 3D model or 3D models which are created and placed adjacent to the to-be-annotated 3D model <<mara2024annotation>>.
-
-**Relation of Objects:** Objects of a specific collections always exist in a spatio-temporal context. It is important to relate these representations via meaningful relations, so that relevant objects of a collection can be retrieved more easily
-
-**AI Applications in Cultural Heritage:** Usage for annotated areas on 3D models or their derivations for machine learning classifications <<Stotzner_2023_ICCV>> <<10.2312:gch.20231157>>
-
-**Knowledge Graphs as Metadata descriptions:** With the advent of more 3D models being published, the relevance of their creation parameters <<homburgheritagescience2021>>, their contents and their object metadata increases for the use cases of filtering them and also for the possibly automated selection of suitable cultural heritage metadata for e.g. machine learning classifications. Currently, many metadata standards fulfil parts of the description chain and a unified vocabulary to described data types seems to be missing.
-
-
-Research applications making use of 3D models in Cultural Heritage
-
-This section discusses research projects with 3D contents based on the technologies they use as elaborated in the previous section.
+For GeoSPARQL 3D, these use cases call for the ability to reference parts of a 3D geometry, to express annotations in the local coordinate system of the model rather than a geospatial CRS, and to describe spatial relations between 3D objects and their annotations.
 
 ====== 3D models of cuneiform tablets
 
@@ -110,12 +102,10 @@ Cuneiform tablets from ancient Iran provide an interesting research area, since 
 Interests of the research community include the description of interesting features such as cuneiform signs on cuneiform tablet surfaces and their connection to other text contents or other cuneiform artefacts.
 Knowledge graphs provide machine learning approaches <<Stotzner_2023_ICCV>> <<stotzner2023r>> with unique opportunities to connect different kinds of data using a unified data format.
 
-To describe 3D meshes, several vocabularies have been developed in the context of the cuneiform studies project:
-
-* https://situx.github.io/mesh-sparql/[MeshSPARQL]: A vocabulary to describe essential mesh elements.
+In the context of this project, the MeshSPARQL, Gigamesh Metadata and 3DCAP vocabularies were developed, which are described in <<_meshsparql>>, <<_gigamesh_metadata_vocabulary>> and <<_3dcap_vocabularies>>.
 
 ====== ChgOnto
-<<yang2023knowledge>> propose the Grottoes & heritage ontology, focusing on enhancing 3D models of Chinese grottoes by adding semantic information. These authors further develop a knowledge graph that links 3D elements—such as caves, Buddha statues, walls, and decorations—to their properties and spatial relationships, making the 3D models more meaningful, understandable, and useful for cultural heritage documentation and analysis.for grotto components, spatial relations, with GeoSPARQL + CIDOC CRM .
+<<yang2023knowledge>> propose the Grottoes & heritage ontology, focusing on enhancing 3D models of Chinese grottoes by adding semantic information. These authors further develop a knowledge graph that links 3D elements—such as caves, Buddha statues, walls, and decorations—to their properties and spatial relationships, making the 3D models more meaningful, understandable, and useful for cultural heritage documentation and analysis. The ontology combines CIDOC CRM for the heritage semantics of grotto components with GeoSPARQL for their geometry and spatial relations; for GeoSPARQL 3D, it shows an application that already builds on GeoSPARQL but requires 3D spatial relations.
 
 ====== OntPreHer3D
 OntPreHer3D is an extension of the CIDOC CRM ontology <<10_24072_pcjournal_608>>. It is designed to support the FAIR preservation and documentation of 3D cultural heritage models. The ontology captures relationships between 3D models, their components, and real-world counterparts, while also documenting the reasoning, uncertainties, and decisions behind hypothetical reconstructions. A case study of the Speyer Synagogue demonstrates how differences in modelling processes can affect final 3D models, highlighting the importance of detailed documentation for the long-term preservation, reproducibility, and reuse of digital cultural heritage.
@@ -128,7 +118,7 @@ This initiative proposes extending SPARQL with functions for querying IFC buildi
 <<zhang2018bimsparql>>
 
 [#img_BIMSPARQL, reftext='{figure-caption} {counter:figure-num}']
-.IMSPARQL.
+.BIMSPARQL geometry functions.
 image::../figures/BIMSPARQL_Geometry_Functions.png[align="center"]
 
 ===== stSPARQL
@@ -136,7 +126,6 @@ In Modeling and Querying Metadata in the Semantic Sensor Web: the Model stRDF an
 
 
 ==== Summary of ontologies and vocabularies
-
 
 The ontologies reviewed above relate to GeoSPARQL in different ways, depending on the role they play:
 
@@ -163,7 +152,7 @@ The last column states what each work contributes to the design of GeoSPARQL 3D.
 | Generic 3D shapes
 | Geometry in RDF
 | Research
-| Concepts for manifold and non-manifold shapes.
+| Concepts: classification of 3D representation types.
 
 | OntoBREP
 | CAD, robotics
@@ -181,7 +170,7 @@ The last column states what each work contributes to the design of GeoSPARQL 3D.
 | Robotics, manufacturing
 | Geometry in RDF, domain
 | Research
-| Concepts: B-Rep/CSG distinction for 3D shapes.
+| Concepts: geometric, topological and contextual layers.
 
 | VRML/Java3D spatial ontology
 | 3D scenes
@@ -217,7 +206,7 @@ The last column states what each work contributes to the design of GeoSPARQL 3D.
 | 3D city models
 | Domain
 | Research
-| Limited: identifies gaps in CityGML.
+| Requirements: lossless storage of 3D solids at city scale.
 
 | BOT
 | Buildings
@@ -230,6 +219,12 @@ The last column states what each work contributes to the design of GeoSPARQL 3D.
 | Domain, geometry in RDF
 | buildingSMART standard
 | Interoperability: main BIM ontology to align with; design choice similar to OntoSTEP.
+
+| GEOM
+| Buildings (IFC geometry)
+| Geometry in RDF
+| Research
+| Design choice: geometry as triples requires ordered lists; similar to OntoSTEP.
 
 | Building-conservation ontology
 | Cultural heritage
@@ -288,30 +283,27 @@ We describe the features of each format, their use cases and their potential cha
 
 ==== Representation paradigms: B-Rep vs. mesh/polyhedron
 
-The thesis of a modelling foundation as the basis for implementation has been discussed before. The items below can be seen as a quick summarization of earlier discussions.
+Two paradigms are commonly used to represent 3D geometry and topology: boundary representation (B-Rep) and mesh or polyhedral representations. Their main characteristics are summarised below.
 
 BRep
 
-- Supports curved surfaces and edges
-- A separate notion of topology: connected components as shells, solids with inner voids, etc.
-- Often supports clean APIs due to due to generic concepts.
-
-    - For example considering an extrusion function() that can accept any topologic primitive and returns a higher order or same entity.
-
-        - Extrusion of `vertex` yields `edge`
-        - Extrusino of `edge` yield `face`
-        - Extrusion of `face` yields `solid`
-        - Extrusion of `solid` yields `solid`
-
-- Has extra indirections for example: `edge` -> `vertex[]` -> `point`
-- Therefore, depending on implementation can be inefficient, e.g outer the wire of face not explicitly marked and needs to be checked w.r.t an infinite point or edges in a loop not stored in order.
-- Data integrity and validation (e.g self-intersections) can be a harder to maintain
+* Supports curved surfaces and edges
+* A separate notion of topology: connected components as shells, solids with inner voids, etc.
+* Often supports clean APIs due to generic concepts.
+** For example considering an extrusion function() that can accept any topologic primitive and returns a higher order or same entity.
+*** Extrusion of `vertex` yields `edge`
+*** Extrusion of `edge` yield `face`
+*** Extrusion of `face` yields `solid`
+*** Extrusion of `solid` yields `solid`
+* Has extra indirections for example: `edge` -> `vertex[]` -> `point`
+* Therefore, depending on implementation can be inefficient, e.g the outer wire of a face not explicitly marked and needs to be checked w.r.t an infinite point or edges in a loop not stored in order.
+* Data integrity and validation (e.g self-intersections) can be harder to maintain
 
 Mesh/polyhedron
 
-- Potentially fewer indirections
-- Triangle meshes are robust, well understood, parallizable
-- Many different data models though, e.g half-edge (only manifold), indexed faceset (no adjacency info), winged/quad/radial edge
+* Potentially fewer indirections
+* Triangle meshes are robust, well understood, parallelizable
+* Many different data models though, e.g half-edge (only manifold), indexed faceset (no adjacency info), winged/quad/radial edge
 
 B-Rep and mesh/polyhedron representations differ in how 3D geometry and topology are modelled. B-Rep explicitly represents curved surfaces and topological relationships between vertices, edges, faces, shells, and solids, making it suitable for complex solid models, but it can involve more complex data structures and validation requirements. Mesh and polyhedral representations generally use simpler discrete geometries, often based on triangles, with several possible data structures for representing adjacency and topology, such as half-edge, winged-edge, and indexed face sets. For GeoSPARQL 3D, this distinction is relevant because the underlying representation can affect the precision, robustness, and implementation of spatial operations.
 
@@ -341,17 +333,23 @@ Like the OBJ format, supporting PLY would imply including support for vertices a
 ==== CAD/B-Rep formats
 
 ===== Standard for the Exchange of Product model data (STEP)
-https://www.steptools.com/stds/step/[STEP (Standard for the Exchange of Product model data)] is an ISO standard for representing and exchanging product and engineering information, including CAD models.
+https://www.steptools.com/stds/step/[STEP (Standard for the Exchange of Product model data)] is an ISO standard for representing and exchanging product and engineering information, including CAD models. Formally ISO 10303, it defines its data models in the EXPRESS schema language (ISO 10303-11), and data is usually exchanged in the clear-text encoding of ISO 10303-21. Its geometric and topological resources (ISO 10303-42) provide a mature B-Rep model including curved surfaces such as NURBS, in a local coordinate system without georeferencing. IFC is built on the same EXPRESS and ISO 10303-21 technologies and reuses these geometry concepts; the translation of STEP into OWL is discussed under OntoSTEP (see <<_ontostep>>).
 
 ==== Scene/graphics formats
 
 ===== Extensible 3D (X3D)
 
-Extensible 3D (X3D) Graphics is an open standard to declaratively representing interactive 3D computer graphics for publishing, viewing, printing and archiving 3D models on the Web. X3D was eventually approved by ISO (ISO/IEC 19775-19777) and become a computer graphics industry standard. It was first proposed in 1997 and has since been subject to various updates. More recently it has been developed towards the Semantic Web, in order to gain interoperability and enable intelligent 3D operations and reasoning. Development has been hosted by the Web3D Consortium.
+Extensible 3D (X3D) Graphics is an open standard to declaratively represent interactive 3D computer graphics for publishing, viewing, printing and archiving 3D models on the Web. X3D was eventually approved by ISO (ISO/IEC 19775-19777) and became a computer graphics industry standard. It was first proposed in 1997 and has since been subject to various updates. More recently it has been developed towards the Semantic Web, in order to gain interoperability and enable intelligent 3D operations and reasoning. Development has been hosted by the Web3D Consortium.
 
 The X3D format <<brutzman2010x3d>>, X3DOM <<behr2009x3dom>> and its Ontology version <<brutzman2020x3d>> provide a data format and a blueprint for how 3D data is handled in web-based 3D graphics and visualization.
 X3D is an interesting format to investigate for 3D components which need to be modeled within a GeoSPARQL 3D specification. It is a likely candidate for a literal format and might be integrated using interlinking approaches to the already existing X3D vocabulary.
 However, since X3D was designed with interactive 3D graphics and visualization in mind, its geospatial support is limited. Its Geospatial component allows models to be positioned using geographic coordinates, but X3D does not define the geospatial concepts, such as topological relations or spatial functions, that could be considered by a GeoSPARQL 3D implementation.
+
+==== Geospatial encodings
+
+===== OGC Features and Geometries JSON (JSON-FG)
+
+OGC Features and Geometries JSON (JSON-FG) is an OGC standard that extends GeoJSON with capabilities that GeoJSON deliberately excludes <<jsonfg>>. It allows geometries in coordinate reference systems other than WGS 84, including compound and local engineering CRSs (`coordRefSys`), adds temporal information (`time`), and introduces additional geometry types as optional conformance classes: circular arcs, and the 3D solid types `Polyhedron` and `MultiPolyhedron`, for solids bounded by closed polygonal shells with optional voids, and `Prism` and `MultiPrism`, for solids defined by extruding a base geometry between a lower and an upper limit. Such geometries are encoded in a separate `place` member, while the GeoJSON `geometry` member may hold a WGS 84 fallback, such as a footprint, for clients that only support GeoJSON. For GeoSPARQL 3D, JSON-FG is of interest because GeoSPARQL 1.1 already supports GeoJSON literals, which are limited to WGS 84 and lack solids; a JSON-FG-based literal could offer 3D solids, curves and arbitrary CRSs in a JSON encoding, and its prism type relates directly to the geometry extrusion requirement.
 
 ==== Domain exchange schemas
 
@@ -373,54 +371,7 @@ IndoorGML and LADM are data models rather than ontologies, but they serve as ins
 
 ===== Industry Foundation Classes (IFC)
 
-BIM is a paradigm in which object‐model definitions, with a machine‑interpretable structure are exchanged, rather than relying on CAD drawings that convey only graphical semantics. The predominant open exchange standard is Industry Foundation Classes (IFC) <<van2021future>>. IFC is of particular interest in the sense that it allows expressing both geometrical as well as non-geometrical semantics in a singular schema definition. In terms of non-geometrical data, an construction-related taxonomy of objects is included with building elements, relational constructs, scheduling and actor information and extensible related property mechanism based on key-value pairs. In terms of geometrical data, appromximately 250 constructs in the schema relate to geometry: even standards with only a geometric focus such as geosparql or collada do not reach that breadth in definitions IFC has its idiosyncrasies and challenges, but is unrivaled in terms of market adoption in a highly fragmented industry.
-
-====== Product model
-
-In IFC, a construction work is decomposed into a set of products. These products can have *multiple geometric representations*. For example, a wall can be described as a solid body as well as a two-dimensional axis. These representations facilitate different views on the same data: an editable line segment or an easily visualized volume. The Object-relational nature of the IFC EXPRESS schema allows intricate relationships such as a representation context that communicates additional intent for the representation or presentation styles that can be granularly assigned to individual faces.
-
-At the same time, such a product separates the *placement* (an hierarchical rigid-body transformation) from the actual geometry definition. The consequence of this is that in spite of its object-relational nature, IFC product representations cannot be used for building-level topological relationships between solids, because even if two solids are touching in 3D, the fact the the placement is externalized out of the geometry definition (or the fact that faces are constructed procedurally and do not exist explicitly), means that the two faces cannot be opposite oriented twins. As such, relational geometric constructs such as space boundaries are provided as additional supplementary geometries.
-(Identifying faces in procedural geometries is also challenging (toplogical naming problem), so using geometric semantic overlays to annotate potentially procedural geometries makes sense)
-
-In principle, the IFC schema has been designed in a modular fashion with independent modules for, for example, geometry, materials and meta-data. However in other cases, *semantics and geometry are intertwined* such as tapered extrusions (lofts) where the begin and end profile of a duct carry important semantics, but can be hidden deep into the geometrical feature graph.
-
-IFC also allows for *decomposition* (on many levels: product, representation items, composite profiles, and more), where a whole is aggregated into multiple parts for richer semantics. Product-level decomposition allows for example to connect materials and meta-data to the frame and the glazing separately, while still being able to identify the aggregate as a single window. This is not used as frequently, partially due to inability to efficiently instantiate such aggregates as geometry instances.
-
-====== Evolving views on geometry
-
-IFC is heavily influenced by the ISO 10303 (STEP) <<pratt2001introduction>> family of standards, but over time adopted its own geometric paradigms:
-
-- Procedural geometry and boolean operations became less prominent with the adoption of ReferenceView in IFC4. Tessellated indexed geometry definitions were added for more compact exchange. Every point as an individual entity instance constituted a signficant file-size overhead. Although this is mostly a data serialization concern, it led to introduction of new overlapping entity definitions on the conceptual level.
-- **Infrastructure definitions** were added with precise mathematical transition curves and a composition of a horizontal, vertical and cant (inclination) profile.
-- IFC5 <<wang2026ifc5>> with an **explicit** (most likely triangulated) geometry schema at the core, with semantic overlays to encode the same procedural semantics as a non-mandatory or use-case specific layer. Heavily inspired by USD with layer-based composition for collaborative exchange.
-
-Especially the notion of *tolerances* means that the standard cannot effectively prescribe a consistent outcome in all cases. Tolerances are needed for BRep model with non-linear underlying geometry and/or fixed precision coordinate values, e.g higher degree nurbs curves are typically intersected with numerical approximation, so a vertex that connects two of such curves needs to have seen as a sphere with the local tolerance as its radius. This tolerance is also applied to boolean operations: an subtraction volume can be slightly inwards of the first operand but is still expected to pierce through the volume and increase surface genus. This contrasts with the desire of using IFC as a legal basis in contracts. Note that tolerances affect implementation heavily. For example, PostGIS+SFCGAL, based on arbitrary precision boolean logic as implemented in CGAL, does not provide boolean operations (intersection, subtraction, union) under tolerances.
-
-====== Use cases
-
-The most successful use case on BIM data is *coordination and visualization* where multiple aspect models are geometrically overlaid in order to find issues, which are then communicated to the authoring software where they are addressed. This approach works, because it respects that individual disciplines all have their own specialistic software.
-
-*Design to design* workflows are much harder to realize, although some Model View Definitions have been developed on top of IFC that enable the transfer of design intent in specific and constrained scenarios, such as precast concrete and structural steel.
-
-*Long-term preservation* of building information is difficult because of the fact that IFC models are difficult to mutate, because they are so explicit and don't contain the vendor-specific design intelligence. Therefore native software cannot always re-import IFC models, but also the native models degrade over time because of the need to migrate to newer editions of the software. Software that can directly operate on IFC to make modifications is still experimental.
-
-*BIM-GIS integration* is challenging because it requires familiarity with both domains on where to draw the line between euclidean and non-euclidean geometries and acceptable error metrics.
-
-*Simulations* on IFC building models are often challenging because the 'bag of individual elements' does not provide a good foundation for higher order topological representations required for flow-of-energy type of simulations. For e.g thermal simulation a topological view of space boundaries is required. They have been added as secondary set of ternary relationships, but usage of more specific-purpose and simpler schemas sees still more usage in industry. In general, IFC models are created for a specific purpose and wide-spread usage of those models in neighbouring domains remain challenging because modelling for those neighbouring purposes requires alignment on the worldviews and levels of detail that is often beyond the scope in which such models are procured.
-
-====== Implications and questions:
-
-Based on the preceeding BIM-related paragraphs the following questions could be posed as to how BIM workflows and a future GeoSPARQL could relate.
-
-- Is geometry always Euclidean or are non-euclidean use cases foreseen. Is a CRS always required (or implicitly assumed) or can geometries also exist solely in a project-specific engineering Cartesian system?
-- Is the sepataration of representation and placement beneficial for incorporation into GeoSPARQL. It enables efficient reinstantiation, but hinders topological relationships because you require the pair of placement+geometry to locate elements in space?
-- Would geometry be a simple literal atomic leaf-value, or would there be object-relational feature trees, which allow for richer semantics?
-- There are multiple models to represent explicit geometry, such as BRep (topology + geometry + orientation + location) or a polyhedral model (e.g halfedge or indexed face loops). In particular the difference is in support for arbitrary curved geometries, because e.g in the BRep model a topologic face comes with a geometric surface.
-- What forms of implicit (e.g constraints) geometry would be in scope?
-- Would there be support for tolerances and would these be local or global or parameters to certain operations that depend on them.
-- Is decomposition a feature inside or outside of the 'geometry ontology'?
-- Are infra geometries (hor + ver alignment + cant, both for positioning and as the directrix in geometric sweeps) in scope?
-
+Building Information Modelling (BIM) is a paradigm in which machine-interpretable object models are exchanged, rather than CAD drawings that convey only graphical semantics. The predominant open exchange standard is Industry Foundation Classes (IFC) <<van2021future>>. Its single schema expresses both geometric and non-geometric semantics and contains approximately 250 geometry-related constructs. Characteristic of IFC are multiple geometric representations per product, the separation of placement and geometry and the use of geometric tolerances. There is a shift from procedural towards explicit (tessellated) geometry, culminating in IFC5 <<wang2026ifc5>>. These characteristics raise questions for GeoSPARQL 3D, for example whether geometries may exist in a project-specific engineering coordinate system, whether geometry is an atomic literal or a structured object, and whether tolerances are in scope. A detailed discussion of IFC geometry, its use cases and the resulting questions for GeoSPARQL 3D is given in <<AnnexCOverviewOfIFCGeometry>>.
 
 ==== Summary of data and file schemas
 
@@ -460,6 +411,12 @@ The last column states what each format contributes to the design of GeoSPARQL 3
 | Limited (Geospatial component)
 | Literal candidate; alignment with the X3D Ontology.
 
+| JSON-FG
+| Polyhedron, prism (extruded solid), circular arcs
+| Text (JSON)
+| Any CRS, incl. compound and engineering (`coordRefSys`)
+| Literal candidate: extends GeoJSON literals with 3D solids, curves and arbitrary CRSs.
+
 | CityGML 3.0
 | B-Rep (GML solids and surfaces)
 | Text (GML, CityJSON)
@@ -485,24 +442,26 @@ The last column states what each format contributes to the design of GeoSPARQL 3
 
 Different ontologies handle geometry in the Semantic Web in different ways. This section describes how 3D geometry is handled by different ontologies, rather than by GeoSPARQL. It compares approaches such as BOT, OMG, FOG, BIMSPARQL, GEOM, OntoBREP, and OntoSTEP, highlighting how each ontology represents, links, or manages geometric information within the Semantic Web.
 
-Different approaches for representing geometry in the Semantic Web have been investigated <<c63f82e83d7249f18ab6e4b7afe049cb>> ranging from integrating geometric structures into the knowledge graph to linking semantic resources to external geometry representations or files
+Different approaches for representing geometry in the Semantic Web have been investigated <<c63f82e83d7249f18ab6e4b7afe049cb>> ranging from integrating geometric structures into the knowledge graph to linking semantic resources to external geometry representations or files.
 
 [#img_Approaches_of_Geometry_in_Linked_Data, reftext='{figure-caption} {counter:figure-num}']
-.Approaches_of_Geometry_in_Linked_Data.
+.Approaches for representing geometry in a Semantic Web context.
 image::../figures/Approaches_of_Geometry_in_Linked_Data.png[align="center"]
+source: <<c63f82e83d7249f18ab6e4b7afe049cb>>
 
 
 [#img_Implementation_of_approach_1, reftext='{figure-caption} {counter:figure-num}']
-.Implementation_of_approach_1.
+.Linking methods and geometry schemas for RDF-based geometry descriptions (approach 1).
 image::../figures/Implementation_of_approach_1.png[align="center"]
+source: <<c63f82e83d7249f18ab6e4b7afe049cb>>
 
 ===== BOT (Building Topology Ontology)
-The Building Topology Ontology distinguishes zones and elements. It also has topological relations as https://w3id.org/bot#containsZone[bot:containsZone] and https://w3id.org/bot#hasElement[bot:hasElement]. Any https://w3id.org/bot#Zone[bot:Zone] or https://w3id.org/bot#Element[bot:Element] can be assigned a 3D Model using some existing data format for 3D models. Two properties are defined for this. The https://w3id.org/bot#hasSimple3DModel[bot:hasSimple3DModel] datatype property links a https://w3id.org/bot#Zone[bot:Zone] or https://w3id.org/bot#Element[bot:Element] to a 3D Model encoded as a literal. If the data format is textual, then the lexical form of the 3D Model literal SHOULD be encoded as a Unicode [UNICODE] string, which SHOULD be in Normal Form C [NFC]. If the data format is binary, then the lexical form of the 3D Model literal SHOULD be encoded using a base32 encoding [rfc4648]. The bot:has3DModel object property links a bot:Zone or bot:Element to some IRI that identifies a 3D Model. This 3D Model can then be described using some dedicated RDF vocabulary. Else, the 3D Model IRI could be dereferenceable, and when looking up the IRI one could retrieve a representation of the 3D Model with some existing data format for 3D models.
+The Building Topology Ontology (BOT) is a minimal ontology of the W3C Linked Building Data Community Group <<rasmussen2020bot>> <<bot2021spec>>. It distinguishes zones (sites, buildings, storeys, spaces) and elements, and has topological relations such as https://w3id.org/bot#containsZone[bot:containsZone] and https://w3id.org/bot#hasElement[bot:hasElement]. Any https://w3id.org/bot#Zone[bot:Zone] or https://w3id.org/bot#Element[bot:Element] can be assigned a 3D Model using some https://www.iana.org/assignments/media-types#model[existing data format for 3D models]. Two properties are defined for this. The https://w3id.org/bot#hasSimple3DModel[bot:hasSimple3DModel] datatype property links a zone or element to a 3D Model encoded as a literal. The use of IANA media type URIs is encouraged, for example https://www.iana.org/assignments/media-types/model/3mf for the media type `model/3mf`. If the data format is textual, the lexical form of the 3D Model literal should be encoded as a Unicode string in Normal Form C. If the data format is binary, it should be encoded using base32 encoding (RFC 4648). The https://w3id.org/bot#has3DModel[bot:has3DModel] object property links a zone or element to some IRI that identifies a 3D Model. This 3D Model can then be described using some dedicated RDF vocabulary. Alternatively, the 3D Model IRI could be dereferenceable, so that looking up the IRI retrieves a representation of the 3D Model in some https://www.iana.org/assignments/media-types#model[existing data format for 3D models].
 
 [#img_Building_Topology_Ontology_BOT_Example, reftext='{figure-caption} {counter:figure-num}']
 .Example of a graphical feedback from a request for all wall elements adjacent to a particular space using BOT terminology. The 3D model is described as an OBJ-formatted mesh.
 image::../figures/10_3233_sw-200385-fig6.jpg[align="center", width="50%"]
-source: https://journals.sagepub.com/doi/pdf/10.3233/SW-200385 <<10_3233_SW-200385>>
+source: <<rasmussen2020bot>>
 
 
 ==== Geometry metadata ontologies
@@ -512,43 +471,21 @@ The reason is that we can expect users to select 3D geometries based on their at
 Hence, we investigate already existing vocabularies for 3D geometry metadata representation.
 
 ===== Geometry Metadata Ontology (GOM)
-The https://www.w3id.org/gom[Geometry Metadata Ontology (GOM)] introduces classes for surfaces which are common in the 3D world, but uncommon for 3D geometries, for instance Meshes or NURBS surfaces.
-The ontology can serve as an inspiration for extensions in GeoSPARQL 3D and may or may not be fully or partly adopted in the process of standardization.
+The https://w3id.org/gom[Geometry Metadata Ontology (GOM)] describes metadata of geometry descriptions in combination with OMG and FOG, including geometry types not covered by GeoSPARQL (e.g. meshes, B-rep, NURBS surfaces and point clouds), local Cartesian coordinate systems with length units and transformation matrices, and derived quantities such as volume and surface area. It can serve as an inspiration for GeoSPARQL 3D, in particular for the alignment of engineering CRSs with geospatial CRSs and for non-topological query functions.
 
 ===== Ontology for Managing Geometry (OMG)
-The https://www.w3id.org/omg[Ontology for Managing Geometry (OMG)] describes states and derivation of geometries which may be useful to the description of data in GeoSPARQL 3D.
-For example. an extrusion in 3D from a 2D geometry template would have a derivation relation from the 2D geometry which one might want to see modeled in GeoSPARQL 3D.
-
-The Ontology for Managing Geometry (OMG) <<bonduel2019including>> is an ontology for attaching geometry descriptions to their corresponding things (e.g. building objects). The OMG is designed to provide three levels of adding the geometry descriptions which can be used and combined flexibly. The levels are designed to enable the attachment of metadata and comprise of the following functionalities:
-
-Level 1: Direct connections between things and their geometry descriptions using either an object property for RDF-based geometry descriptions or a datatype property for non-RDF-based geometry descriptions resp. links to external files.
-Level 2: Introduction of an intermediate node between the things and their geometry descriptions. By reifying the geometry description, handling of multiple geometry descriptions of the same things is empowered, metadata (as tags) can be added and dependencies between geometries can be modelled.
-Level 3: Introduction of an intermediate node between the reified geometry and the geometry description to add geometry states. Thus, the version history of a geometry description can be described and stored.
+The https://www.w3id.org/omg[Ontology for Managing Geometry (OMG)] <<bonduel2019including>> attaches geometry descriptions to their corresponding things (e.g. building objects) at three levels: direct links to RDF-based or non-RDF-based geometry descriptions, an intermediate node that allows multiple geometry descriptions per thing with metadata and dependencies between them, and geometry states that record their version history. For GeoSPARQL 3D, such dependencies are of interest, for example to model that a 3D extrusion is derived from a 2D geometry.
 
 ===== File Ontology for Geometry Formats (FOG)
-The https://w3id.org/fog#[File Ontology for Geometry Formats (FOG)] provides a bridge between ontology descriptions of geometries and data file descriptions of 3D contents.
-Since many 3D datasets are of considerable size, their inclusion into the knowledge graph as String literals might hinder the query performance of said knowledge graph.
-It therefore stands to reason whether to adopt the same or a similar method of geometry access that FOG provides for GeoSPARQL 3D.
-
-The File Ontology for Geometry formats (FOG) provides geometry schema specific relations between things (e.g. building objects) and their geometry descriptions. These geometry descriptions can be (1) RDF-based (e.g. using specific ontologies such as GEOM, OntoBREP, etc.), (2) RDF literals containing embedded geometry of existing geometry formats and (3) RDF literals containing a reference to an external geometry file.
-
-such as OBJ, glTF and STEP, to be embedded in RDF or referenced as external files. Thus, while GeoSPARQL primarily describes geospatial geometry, BOT, OMG and FOG provide approaches that are more focused on building and construction geometry and the use of existing geometry formats.
-
-the File Ontology for Geometry formats (FOG), a method for embedding and exchanging different 2D and 3D geometry formats within RDF graphs. FOG allows geometry data to be stored, referenced, and automatically identified, making it easier to exchange building geometry between different software and stakeholders.
+The https://w3id.org/fog#[File Ontology for Geometry Formats (FOG)] <<bonduel2019including>> provides format-specific properties, comparable to `geo:asWKT` in GeoSPARQL, that relate things (e.g. building objects) or their geometry nodes to geometry descriptions in existing 2D and 3D formats such as OBJ, glTF and STEP. These geometry descriptions can be RDF-based (e.g. using GEOM or OntoBREP), embedded as RDF literals, or referenced as external files, which makes it easier to exchange building geometry between software and stakeholders. Since many 3D datasets are of considerable size, embedding them as literals may hinder the query performance of the knowledge graph; for GeoSPARQL 3D, it therefore stands to reason to adopt the same or a similar way of referencing geometry files as FOG provides. Together with BOT and OMG, FOG thus focuses on building and construction geometry and the reuse of existing geometry formats, whereas GeoSPARQL primarily describes geospatial geometry.
 
 [#img_File_Ontology_for_Geometry_Formats_FOG, reftext='{figure-caption} {counter:figure-num}']
 .Demo Application with use of File Ontology for Geometry Formats FOG
 image::../figures/Screenshot_of_demo_web_application_FOG.png[align="center", width="50%"]
-source: https://ec-3.org/wp-content/uploads/2025/10/EC32019_166.pdf
+source: <<bonduel2019including>>
 
 
 ==== Provenance and acquisition metadata
-
-
-##The following vocabularies have been developed in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>):##
-
-* https://www.gigamesh.eu/ont/[Gigamesh Metadata Vocabulary]: A vocabulary which describes metadata of a 3D model. The metadata can be generated using the Gigamesh Software Framework.
-* https://mainzed.pages.gitlab.rlp.net/homepages/mainzedmetadata/[3DCAP Vocabularies]: An ontology model to describe the creation of a 3D model. It has been applied to different scanning software.
 
 ===== 3D Microscopy Metadata Standards (3D-MMS)
 The 3D Microscopy Metadata Standards (3D-MMS) was developed by the BRAIN Initiative to establish a consistent way of describing 3D microscopy datasets, particularly datasets of brain tissue. Its purpose is to provide enough information for someone who did not generate the data to understand, find, interpret, reuse, and potentially integrate the dataset with other datasets. The 3D-MMS-metadata can be used to describe how the image volume is oriented and scaled, so that a position inside the microscopy dataset has meaningful spatial coordinates.
@@ -561,6 +498,12 @@ The https://github.com/openPMD/openPMD-standard[openPMD standard], short for ope
 
 <<huebl_2018_1167843>>
 
+===== Gigamesh Metadata Vocabulary
+https://www.gigamesh.eu/ont/[Gigamesh Metadata Vocabulary]: A vocabulary which describes metadata of a 3D model. The metadata can be generated using the https://www.gigamesh.eu/[Gigamesh Software Framework], which has been extended to provide metadata about 3D processing steps such as mesh cleaning and 2D image generation <<homburgheritagescience2021>>. GigaMesh is an open-source framework for displaying, processing and visualising large meshes, typically acquired with 3D scanning techniques such as Structure from Motion or structured light scanning. It has been developed in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>).
+
+===== 3DCAP Vocabularies
+https://mainzed.pages.gitlab.rlp.net/homepages/mainzedmetadata/[3DCAP Vocabularies]: An ontology model to describe the creation of a 3D model, which divides the 3D capturing workflow into common steps from placing the object in front of a 3D scanner to the preparation and publication of the 3D datasets and derived images, and is compatible with CIDOC CRM <<homburgheritagescience2021>>. Its metadata covers the project and captured object, the measurement depending on the capturing device and software, and properties of the final 3D model such as the number of points or the resolution, making scanning processes transparent and comparable across projects; it has been applied to different scanning software in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>). For GeoSPARQL 3D, it is of interest that the model covers 3D scans with and without georeference, and that future extensions are foreseen for reference point coordinate systems and for metadata on the alignment of 3D models, such as the transformation method and its deviation.
+
 
 ==== Collection and presentation metadata
 
@@ -570,10 +513,8 @@ The CARARE metadata schema <<d2013carare>> is a harvesting schema intended for d
 
 ===== IIIF 3D
 
-The International Image Interoperability Framework (IIIF) standard <<snydman2015international>> is currently developing a https://iiif.io/community/groups/3d/tsg/[specification] for the standardization of 3D viewers.
-The viewer specification includes the visualization of 3D models including lighting positions, a scene graph and annotations in the form of additional 3D objects added to a 3D scene.
-A GeoSPARQL 3D standard might need to be compatible with, or include a compatibility statement of, converting 3D objects encoded in GeoSPARQL to the IIIF viewer specification. A prototype implementation might be necessary to comply with this specification.
-
+The International Image Interoperability Framework (IIIF) <<snydman2015international>> is developing a https://iiif.io/community/groups/3d/tsg/[specification] for the presentation of 3D models, for example in a museum context, in which 3D models may be styled with particular textures or colours to highlight relevant aspects. The IIIF 3D working group <<Haynes2023iiif3d>> aims to define viewing parameters that 3D viewers may implement, similar to the IIIF specifications for 2D images, including lighting positions, a scene graph and annotations in the form of additional 3D objects added to a 3D scene.
+A GeoSPARQL 3D standard might need to be compatible with, or include a compatibility statement on, converting 3D objects encoded in GeoSPARQL to the IIIF 3D specification. A prototype implementation might be necessary to demonstrate this.
 
 ==== Summary of metadata vocabularies
 
@@ -594,7 +535,7 @@ The last column states what each vocabulary contributes to the design of GeoSPAR
 | Geometry metadata
 | Not applicable
 | Research
-| Concepts: geometry types such as meshes and NURBS surfaces.
+| Concepts: non-GeoSPARQL geometry types, local CRS alignment, derived quantities.
 
 | OMG
 | Link, state, derivation
@@ -657,7 +598,7 @@ CGAL (Computational Geometry Algorithms Library) provides data structures and al
 ===== OpenCASCADE
 OpenCASCADE is an open-source software platform for 3D geometric modelling and CAD applications. It provides data structures and algorithms for representing and processing geometric and topological entities, including points, curves, surfaces, solids, and B-Rep models. The platform supports operations such as geometric transformations, Boolean operations, intersections, and shape analysis. Its explicit representation of geometry and topology makes OpenCASCADE relevant for the computational processing of 3D solids and for investigating how B-Rep-based geometry could be supported by a GeoSPARQL 3D implementation.
 
-The OpenCASCADE BRep model has also been used as the basis of an ontology <<perzylo2015ontology>> and is the geometric support for Topologic <<jabi2021topologic>> a system that uses models Cell Complexes as OpenCASCADE BRep entities and exposes a graph-like Dual view with space-to-space adjancency through face interfaces.
+The OpenCASCADE BRep model has also been used as the basis of an ontology <<perzylo2015ontology>> and is the geometric support for Topologic <<jabi2021topologic>>, a system that models Cell Complexes as OpenCASCADE BRep entities and exposes a graph-like Dual view with space-to-space adjacency through face interfaces.
 
 ==== Linked data pipelines
 
@@ -676,11 +617,4 @@ IFC2LBD makes the semantic transformation itself a central component. It convert
 image::../figures/IFC2LBD-NEO.png[align="center"]
 source: https://github.com/ISBE-TUe/IFC2LBD-Neo
 
-=== To consider
 
-https://link.springer.com/article/10.1007/s10845-023-02246-6
-Ontology of 3D virtual modeling in digital twin: a review, analysis and thinking
-
-<<yuchen2025ontology>>
-
-To help novice engineers understand and scheme 3D virtual modeling in digital twin for future research and applications, this paper reviews 106 digital twin 3D modeling cases with their characteristics, including deployment targets, purposes & roles, collaborative models, data flows, the autonomy of 3D modeling, fidelity, twinning rates, enabling technologies, and enabling tools.

@@ -8,738 +8,750 @@ GeoSPARQL:
 PostGIS: https://postgis.net/docs/PostGIS_Special_Functions_Index.html#PostGIS_3D_Functions (PostGIS Functions that support 3D)
 H2GIS: https://h2gis.readthedocs.io/en/latest/index.html (paragraph Geometry 3D/4D functions)
 Spatiallite: https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html
+OpenCASCADE: https://occt3d.com/dev/doc/refman/html/ (B-rep geometry kernel)
+CGAL: https://doc.cgal.org/latest/Manual/packages.html (computational geometry library, basis of SFCGAL)
 
 === Formatting functions
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-| http://www.opengis.net/def/function/geosparql/asGeoJSON[geof:asGeoJSON] | link:https://postgis.net/docs/ST_AsGeoJSON.html[st_asgeojson] | link:https://h2gis.readthedocs.io/en/latest/ST_AsGeoJson.html[ST_AsGeoJson] | asgeojson
-| http://www.opengis.net/def/function/geosparql/asGML[geof:asGML] | link:https://postgis.net/docs/ST_AsGML.html[st_asgml] | link:https://h2gis.readthedocs.io/en/latest/ST_AsGML.html[st_asgml] | asgml
-| http://www.opengis.net/def/function/geosparql/asKML[geof:asKML] | link:https://postgis.net/docs/ST_AsKML.html[st_askml] | link:https://h2gis.readthedocs.io/en/latest/ST_AsKML.html[ST_AsKML] | askml
-| http://www.opengis.net/def/function/geosparql/asWKT[geof:asWKT] |  | st_aswkt | aswkt
-| http://www.opengis.net/def/function/geosparql/asEWKB[geof:asEWKB] | link:https://postgis.net/docs/ST_AsEWKB.html[st_asewkb] | link:https://h2gis.readthedocs.io/en/latest/ST_AsEWKB.html[AsEWKB] | asewkb
-|  | link:https://postgis.net/docs/ST_AsHEXEWKB.html[st_ashexewkb] |  |
-|  | link:https://postgis.net/docs/ST_AsX3D.html[ST_AsX3D] |  | asx3d
-|  | link:st_asewkt |  | asewkt
-|  | st_assvg |  | assvg
-|  | st_astext | st_astext | astext
-|  |  |  | astwkb
-|  | link:https://postgis.net/docs/ST_AsBinary.html[st_asbinary] | st_asbinary | asbinary
-| http://www.opengis.net/def/function/geosparql/asDGGS[geof:asDGGS] |  |  |
-| http://www.opengis.net/def/function/geosparql/asGeoCode[geof:asGeoCode] |  |  |
-|  |  |  | asfgf
-|  |  |  | asgpb
-|  |  |  | asencodedpolyline
-|  |  |  | atm_astext
-|  |  |  | gcp_astext
-|  |  |  | proj_asprojstring
-|  |  |  | proj_aswkt
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| http://www.opengis.net/def/function/geosparql/asGeoJSON[geof:asGeoJSON] | link:https://postgis.net/docs/ST_AsGeoJSON.html[st_asgeojson] | link:https://h2gis.readthedocs.io/en/latest/ST_AsGeoJson.html[ST_AsGeoJson] | asgeojson |  | 
+| http://www.opengis.net/def/function/geosparql/asGML[geof:asGML] | link:https://postgis.net/docs/ST_AsGML.html[st_asgml] | link:https://h2gis.readthedocs.io/en/latest/ST_AsGML.html[st_asgml] | asgml |  | 
+| http://www.opengis.net/def/function/geosparql/asKML[geof:asKML] | link:https://postgis.net/docs/ST_AsKML.html[st_askml] | link:https://h2gis.readthedocs.io/en/latest/ST_AsKML.html[ST_AsKML] | askml |  | 
+| http://www.opengis.net/def/function/geosparql/asWKT[geof:asWKT] |  | st_aswkt | aswkt |  | 
+| http://www.opengis.net/def/function/geosparql/asEWKB[geof:asEWKB] | link:https://postgis.net/docs/ST_AsEWKB.html[st_asewkb] | link:https://h2gis.readthedocs.io/en/latest/ST_AsEWKB.html[AsEWKB] | asewkb |  | 
+|  | link:https://postgis.net/docs/ST_AsHEXEWKB.html[st_ashexewkb] |  | |  | 
+|  | link:https://postgis.net/docs/ST_AsX3D.html[ST_AsX3D] |  | asx3d |  | 
+|  | link:st_asewkt |  | asewkt |  | 
+|  | st_assvg |  | assvg |  | 
+|  | st_astext | st_astext | astext |  | 
+|  |  |  | astwkb |  | 
+|  | link:https://postgis.net/docs/ST_AsBinary.html[st_asbinary] | st_asbinary | asbinary |  | 
+| http://www.opengis.net/def/function/geosparql/asDGGS[geof:asDGGS] |  |  | |  | 
+| http://www.opengis.net/def/function/geosparql/asGeoCode[geof:asGeoCode] |  |  | |  | 
+|  |  |  | asfgf |  | 
+|  |  |  | asgpb |  | 
+|  |  |  | asencodedpolyline |  | 
+|  |  |  | atm_astext |  | 
+|  |  |  | gcp_astext |  | 
+|  |  |  | proj_asprojstring |  | 
+|  |  |  | proj_aswkt |  | 
 |===
 
 === Convert geometries
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-|  | link:https://postgis.net/docs/ST_Force2D.html[st_Force2d] | st_force2d |
-|  | link:https://postgis.net/docs/ST_ForceCurve.html[st_ForceCurve] | |
-|  | link:https://postgis.net/docs/ST_Force_3D.html[st_force_3d] | link:https://h2gis.readthedocs.io/en/latest/ST_Force3D.html[st_force3d] |
-|  | st_force_3dm | link:https://h2gis.readthedocs.io/en/latest/ST_Force3DM.html[st_force3dm] |
-|  | link:https://postgis.net/docs/ST_Force_3DZ.html[st_force_3dz] |  |
-|  | link:https://postgis.net/docs/ST_Force_4D.html[st_force_4d] |link:https://h2gis.readthedocs.io/en/latest/ST_Force4D.html[st_Force4D]  |
-|  | link:https://postgis.net/docs/ST_Force_Collection.html[st_force_collection] |  |
-|  |  |  | forceasnull
-|  | link:https://postgis.net/docs/ST_ForceRHR.html[st_forcerhr] |  | 
-|  | link:https://postgis.net/docs/CG_ForceLHR.html[CG_ForceLHR] |  | forcelhr
-|  | link:https://postgis.net/docs/ST_ForceSFS.html[st_forcerSFS] |  | 
-|  | link:https://postgis.net/docs/ST_ForcePolygonCCW.html[ForcePolygonCCW] |  | forcepolygonccw
-|  | link:https://postgis.net/docs/ST_ForcePolygonCW.html[ForcePolygonCW]  |  | forcepolygoncw
-|  |  |  | normalizelonlat
-|  |  |  | project
-|  |  |  | spatnetfromgeom
-|  |  |  | spatnetfromtgeo
-|  |  |  | sridfromauthcrs
-|  | link:https://postgis.net/docs/ST_ShiftLongitude.html[st_shift_longitude] |  | st_shift_longitude
-|  | st_wkbtosql |  | st_wkbtosql
-|  | st_wkttosql |  | st_wkttosql
-|  |  |  | tinypointencode
-|  |  |  | togars
-|  |  |  | uncompressgeometry
-|  |  |  | xb_getgeometry
-|  |  | st_projectpoint |
-|  |  | st_tomultipoint |
-|  |  | st_tomultisegments |
-|  | link:https://postgis.net/docs/ST_CurveToLine.html[st_curvetoline] |  |
-|  | st_geogfromtext |  |
-|  | st_geogfromwkb |  |
-|  | st_geographyfromtext |  |
-|  | st_geometryfromtext |  |
-|  | st_gmltosql |  |
-|  | st_linefromwkb |  |
-|  | st_linestringfromwkb |  |
-|  | link:https://postgis.net/docs/ST_LineToCurve.html[st_linetocurve] |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  | link:https://postgis.net/docs/ST_Force2D.html[st_Force2d] | st_force2d | |  | 
+|  | link:https://postgis.net/docs/ST_ForceCurve.html[st_ForceCurve] | | |  | 
+|  | link:https://postgis.net/docs/ST_Force_3D.html[st_force_3d] | link:https://h2gis.readthedocs.io/en/latest/ST_Force3D.html[st_force3d] | |  | 
+|  | st_force_3dm | link:https://h2gis.readthedocs.io/en/latest/ST_Force3DM.html[st_force3dm] | |  | 
+|  | link:https://postgis.net/docs/ST_Force_3DZ.html[st_force_3dz] |  | |  | 
+|  | link:https://postgis.net/docs/ST_Force_4D.html[st_force_4d] |link:https://h2gis.readthedocs.io/en/latest/ST_Force4D.html[st_Force4D]  | |  | 
+|  | link:https://postgis.net/docs/ST_Force_Collection.html[st_force_collection] |  | |  | 
+|  |  |  | forceasnull |  | 
+|  | link:https://postgis.net/docs/ST_ForceRHR.html[st_forcerhr] |  | |  | 
+|  | link:https://postgis.net/docs/CG_ForceLHR.html[CG_ForceLHR] |  | forcelhr |  | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html#a0c5101c40aedd3babdcf0abfa8f553c9++[Polygon_2::reverse_orientation] + link:++https://doc.cgal.org/latest/PMP_Mesh_repair/group__PMP__orientation__grp.html#gad8a3439883e3e76651f96d15ba58b2bc++[reverse_face_orientations] (reverses; check the orientation first)
+|  | link:https://postgis.net/docs/ST_ForceSFS.html[st_forcerSFS] |  | |  | 
+|  | link:https://postgis.net/docs/ST_ForcePolygonCCW.html[ForcePolygonCCW] |  | forcepolygonccw |  | 
+|  | link:https://postgis.net/docs/ST_ForcePolygonCW.html[ForcePolygonCW]  |  | forcepolygoncw |  | 
+|  |  |  | normalizelonlat |  | 
+|  |  |  | project |  | 
+|  |  |  | spatnetfromgeom |  | 
+|  |  |  | spatnetfromtgeo |  | 
+|  |  |  | sridfromauthcrs |  | 
+|  | link:https://postgis.net/docs/ST_ShiftLongitude.html[st_shift_longitude] |  | st_shift_longitude |  | 
+|  | st_wkbtosql |  | st_wkbtosql |  | 
+|  | st_wkttosql |  | st_wkttosql |  | 
+|  |  |  | tinypointencode |  | 
+|  |  |  | togars |  | 
+|  |  |  | uncompressgeometry |  | 
+|  |  |  | xb_getgeometry |  | 
+|  |  | st_projectpoint | |  | 
+|  |  | st_tomultipoint | |  | 
+|  |  | st_tomultisegments | |  | 
+|  | link:https://postgis.net/docs/ST_CurveToLine.html[st_curvetoline] |  | |  | 
+|  | st_geogfromtext |  | |  | 
+|  | st_geogfromwkb |  | |  | 
+|  | st_geographyfromtext |  | |  | 
+|  | st_geometryfromtext |  | |  | 
+|  | st_gmltosql |  | |  | 
+|  | st_linefromwkb |  | |  | 
+|  | st_linestringfromwkb |  | |  | 
+|  | link:https://postgis.net/docs/ST_LineToCurve.html[st_linetocurve] |  | |  | 
 |===
 
 === Create geometries
 |===
-|  |st_extrude  | link:https://h2gis.readthedocs.io/en/latest/ST_Extrude.html[st_extrude] |
-|  |link:https://postgis.net/docs/CG_Extrude.html[CG_Extrude] |  |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_GeometryShadow.html[st_geometryshadow] |
-| http://www.opengis.net/def/function/geosparql/boundary[geof:boundary] | link:https://postgis.net/docs/ST_Boundary.html[st_boundary] | st_boundary | boundary
-| http://www.opengis.net/def/function/geosparql/boundingCircle[geof:boundingCircle] |  | st_boundingcircle |
-|  | link:https://postgis.net/docs/ST_BoundingDiagonal.html[st_BoundingDiagonal]|  |
-|  | st_minimumboundingcircle |  |
-| http://www.opengis.net/def/function/geosparql/concaveHull[geof:concaveHull] |  |  | concavehull
-| http://www.opengis.net/def/function/geosparql/convexHull[geof:convexHull] | link:https://postgis.net/docs/ST_ConvexHull.html[st_convexhull] | st_convexhull | convexhull
-|  |link:https://postgis.net/docs/CG_3DConvexHull.html[CG_3DConvexHull]  |  | 
-| http://www.opengis.net/def/function/geosparql/difference[geof:difference] | link:https://postgis.net/docs/ST_Difference.html[st_difference] | st_difference | difference
-|  |link:https://postgis.net/docs/CG_3DDifference.html[CG_3DDifference]  |  | 
-| http://www.opengis.net/def/function/geosparql/envelope[geof:envelope] | st_envelope | st_envelope | envelope
-| http://www.opengis.net/def/function/geosparql/symDifference[geof:symDifference] | link:https://postgis.net/docs/ST_SymDifference.html[st_symdifference] | st_symdifference | symdifference
-| http://www.opengis.net/def/function/geosparql/union[geof:union] | link:https://postgis.net/docs/ST_Union.html[st_union] | st_union | gunion
-|  |link:https://postgis.net/docs/CG_3DUnion.html[CG_3DUnion]  |  | 
-| http://www.opengis.net/def/function/geosparql/patchN[geof:patchN] | link:https://postgis.net/docs/ST_PatchN.html[st_PatchN] |  |
-|  | link:https://postgis.net/docs/CG_MakeSolid.html[CG_MakeSolid] |  | 
-|  | link:https://postgis.net/docs/ST_LineSubstring.html[ST_LineSubstring] |  | 
-|  |  |  | atm_create
-|  |  |  | atm_createrotate
-|  |  |  | atm_createscale
-|  |  |  | atm_createtranslate
-|  |  |  | atm_createxroll
-|  | st_bdmpolyfromtext |  | bdmpolyfromtext
-|  |  |  | bdmpolyfromwkb
-|  | st_bdpolyfromtext |  | bdpolyfromtext
-|  |  |  | bdpolyfromwkb
-|  |  |  | blobfromfile
-|  | st_buildarea |  | buildarea
-|  |  |  | buildcirclembr
-|  |  |  | buildmbr
-|  |  |  | castautomagic
-|  |  |  | casttoblob
-|  |  |  | casttodouble
-|  |  |  | casttogeometycollection
-|  |  |  | casttointeger
-|  |  |  | casttolinestring
-|  |  |  | casttomulti
-|  |  | st_tomultiline | casttomultilinestring
-|  |  |  | casttomultipoint
-|  |  |  | casttomultipolygon
-|  |  |  | casttopoint
-|  |  |  | casttopolygon
-|  |  |  | casttosingle
-|  |  |  | casttotext
-|  |  |  | casttoxy
-|  |  |  | casttoxym
-|  |  |  | casttoxyz
-|  |  |  | casttoxyzm
-|  | link:https://postgis.net/docs/ST_Collect.html[st_collect] | st_collect | collect
-|  | st_collectionextract | st_collectionextract | collectionextract
-|  |  |  | createnetwork
-|  |  |  | createroutingnodes
-|  |  |  | createtopogeo
-|  |  |  | createtopology
-|  |  |  | dissolvepoints
-|  |  |  | dissolvesegments
-|  |  |  | elementarygeometries
-|  |  |  | extractmultilinestring
-|  |  |  | extractmultipoint
-|  |  |  | extractmultipolygon
-|  |  |  | geomcollfromtext
-|  |  |  | geomcollfromwkb
-|  |  |  | geometrycollectionfromtext
-|  |  |  | geometrycollectionfromwkb
-|  |  |  | geometrypointencode
-|  | link:https://postgis.net/docs/ST_GeomFromEWKB.html[st_geomfromewkb] |  | geomfromewkb
-|  | link:https://postgis.net/docs/ST_GeomFromEWKT.html[st_geomfromewkt] |  | geomfromewkt
-|  |  |  | geomfromexifgpsblob
-|  |  |  | geomfromfgf
-|  | link:https://postgis.net/docs/ST_GeomFromGeoJSON.html[st_GeomFromGeoJSON] |  | geomfromgeojson
-|  | link:https://postgis.net/docs/ST_GeomFromGML.html[st_geomfromgml] | st_geomfromgml | geomfromgml
-|  |  |  | geomfromgpb
-|  | link:https://postgis.net/docs/ST_GeomFromKML.html[st_geomfromkml] |  | geomfromkml
-|  | st_geomfromtext | st_geomfromtext | geomfromtext
-|  | st_geomfromwkb | st_geomfromwkb | geomfromwkb
-|  |  |  | geosconcavehull
-|  |  |  | gpkgmakepoint
-|  |  |  | gpkgmakepointm
-|  |  |  | gpkgmakepointz
-|  |  |  | gpkgmakepointzm
-|  |  |  | gunion
-|  |  |  | hexagonalgrid
-|  |  |  | hilbertcode
-|  |  |  | linefromencodedpolyline
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |st_extrude  | link:https://h2gis.readthedocs.io/en/latest/ST_Extrude.html[st_extrude] | |  | 
+|  |link:https://postgis.net/docs/CG_Extrude.html[CG_Extrude] |  | | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_prim_a_p_i___make_prism.html++[BRepPrimAPI_MakePrism] | link:++https://doc.cgal.org/latest/PMP_Remeshing/group__PMP__meshing__grp.html#gaf70b64f0ab2649785c14876a6ed328d6++[extrude_mesh] (surface meshes only; output may self-intersect)
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_GeometryShadow.html[st_geometryshadow] | |  | 
+| http://www.opengis.net/def/function/geosparql/boundary[geof:boundary] | link:https://postgis.net/docs/ST_Boundary.html[st_boundary] | st_boundary | boundary | link:++https://occt3d.com/dev/doc/refman/html/class_shape_analysis___free_bounds.html++[ShapeAnalysis_FreeBounds] (free edges of open faces/shells) | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (boundary())
+| http://www.opengis.net/def/function/geosparql/boundingCircle[geof:boundingCircle] |  | st_boundingcircle | |  | link:++https://doc.cgal.org/latest/Bounding_volumes/classCGAL_1_1Min__circle__2.html++[Min_circle_2] + link:++https://doc.cgal.org/latest/Bounding_volumes/classCGAL_1_1Min__sphere__of__spheres__d.html++[Min_sphere_of_spheres_d]
+|  | link:https://postgis.net/docs/ST_BoundingDiagonal.html[st_BoundingDiagonal]|  | |  | 
+|  | st_minimumboundingcircle |  | |  | 
+| http://www.opengis.net/def/function/geosparql/concaveHull[geof:concaveHull] |  |  | concavehull |  | 
+| http://www.opengis.net/def/function/geosparql/convexHull[geof:convexHull] | link:https://postgis.net/docs/ST_ConvexHull.html[st_convexhull] | st_convexhull | convexhull |  | link:++https://doc.cgal.org/latest/Convex_hull_2/group__PkgConvexHull2Functions.html#ga8241d43969ff61cb9be46811c2e9e176++[convex_hull_2] (2D points)
+|  |link:https://postgis.net/docs/CG_3DConvexHull.html[CG_3DConvexHull]  |  | |  | link:++https://doc.cgal.org/latest/Convex_hull_3/group__PkgConvexHull3Functions.html#gadc8318947c2133e56b2e56171b2ecd7d++[convex_hull_3] (3D points)
+| http://www.opengis.net/def/function/geosparql/difference[geof:difference] | link:https://postgis.net/docs/ST_Difference.html[st_difference] | st_difference | difference | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___cut.html++[BRepAlgoAPI_Cut] | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__difference.html++[difference] (2D polygons, regularized)
+|  |link:https://postgis.net/docs/CG_3DDifference.html[CG_3DDifference]  |  | |  | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga02fa6ed9116a759ecfb87063392f5455++[corefine_and_compute_difference] (closed triangle meshes)
+| http://www.opengis.net/def/function/geosparql/envelope[geof:envelope] | st_envelope | st_envelope | envelope | link:++https://occt3d.com/dev/doc/refman/html/class_bnd___box.html++[Bnd_Box] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_bnd_lib.html++[BRepBndLib] (3D; AddOptimal for a tight box) | link:++https://doc.cgal.org/latest/Principal_component_analysis/group__PkgPrincipalComponentAnalysisDbb.html#ga7674a40dcf2ee64bebc89d97bf801c1d++[bounding_box] (of points) + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Bbox__2.html++[Bbox_2]
+| http://www.opengis.net/def/function/geosparql/symDifference[geof:symDifference] | link:https://postgis.net/docs/ST_SymDifference.html[st_symdifference] | st_symdifference | symdifference |  | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__symmetric__difference.html++[symmetric_difference] (2D polygons, regularized) + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (symmetric_difference())
+| http://www.opengis.net/def/function/geosparql/union[geof:union] | link:https://postgis.net/docs/ST_Union.html[st_union] | st_union | gunion | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___fuse.html++[BRepAlgoAPI_Fuse] | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__join.html++[join] (2D polygons, regularized)
+|  |link:https://postgis.net/docs/CG_3DUnion.html[CG_3DUnion]  |  | |  | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga95f618914f8d54d840065204b029492f++[corefine_and_compute_union] (closed triangle meshes)
+| http://www.opengis.net/def/function/geosparql/patchN[geof:patchN] | link:https://postgis.net/docs/ST_PatchN.html[st_PatchN] |  | |  | 
+|  | link:https://postgis.net/docs/CG_MakeSolid.html[CG_MakeSolid] |  | | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___sewing.html++[BRepBuilderAPI_Sewing] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___make_solid.html++[BRepBuilderAPI_MakeSolid] (from a closed shell; no coherence check) | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (from a closed polygon mesh)
+|  | link:https://postgis.net/docs/ST_LineSubstring.html[ST_LineSubstring] |  | |  | 
+|  |  |  | atm_create |  | 
+|  |  |  | atm_createrotate |  | 
+|  |  |  | atm_createscale |  | 
+|  |  |  | atm_createtranslate |  | 
+|  |  |  | atm_createxroll |  | 
+|  | st_bdmpolyfromtext |  | bdmpolyfromtext |  | 
+|  |  |  | bdmpolyfromwkb |  | 
+|  | st_bdpolyfromtext |  | bdpolyfromtext |  | 
+|  |  |  | bdpolyfromwkb |  | 
+|  |  |  | blobfromfile |  | 
+|  | st_buildarea |  | buildarea |  | 
+|  |  |  | buildcirclembr |  | 
+|  |  |  | buildmbr |  | 
+|  |  |  | castautomagic |  | 
+|  |  |  | casttoblob |  | 
+|  |  |  | casttodouble |  | 
+|  |  |  | casttogeometycollection |  | 
+|  |  |  | casttointeger |  | 
+|  |  |  | casttolinestring |  | 
+|  |  |  | casttomulti |  | 
+|  |  | st_tomultiline | casttomultilinestring |  | 
+|  |  |  | casttomultipoint |  | 
+|  |  |  | casttomultipolygon |  | 
+|  |  |  | casttopoint |  | 
+|  |  |  | casttopolygon |  | 
+|  |  |  | casttosingle |  | 
+|  |  |  | casttotext |  | 
+|  |  |  | casttoxy |  | 
+|  |  |  | casttoxym |  | 
+|  |  |  | casttoxyz |  | 
+|  |  |  | casttoxyzm |  | 
+|  | link:https://postgis.net/docs/ST_Collect.html[st_collect] | st_collect | collect |  | 
+|  | st_collectionextract | st_collectionextract | collectionextract |  | 
+|  |  |  | createnetwork |  | 
+|  |  |  | createroutingnodes |  | 
+|  |  |  | createtopogeo |  | 
+|  |  |  | createtopology |  | 
+|  |  |  | dissolvepoints |  | 
+|  |  |  | dissolvesegments |  | 
+|  |  |  | elementarygeometries |  | 
+|  |  |  | extractmultilinestring |  | 
+|  |  |  | extractmultipoint |  | 
+|  |  |  | extractmultipolygon |  | 
+|  |  |  | geomcollfromtext |  | 
+|  |  |  | geomcollfromwkb |  | 
+|  |  |  | geometrycollectionfromtext |  | 
+|  |  |  | geometrycollectionfromwkb |  | 
+|  |  |  | geometrypointencode |  | 
+|  | link:https://postgis.net/docs/ST_GeomFromEWKB.html[st_geomfromewkb] |  | geomfromewkb |  | 
+|  | link:https://postgis.net/docs/ST_GeomFromEWKT.html[st_geomfromewkt] |  | geomfromewkt |  | 
+|  |  |  | geomfromexifgpsblob |  | 
+|  |  |  | geomfromfgf |  | 
+|  | link:https://postgis.net/docs/ST_GeomFromGeoJSON.html[st_GeomFromGeoJSON] |  | geomfromgeojson |  | 
+|  | link:https://postgis.net/docs/ST_GeomFromGML.html[st_geomfromgml] | st_geomfromgml | geomfromgml |  | 
+|  |  |  | geomfromgpb |  | 
+|  | link:https://postgis.net/docs/ST_GeomFromKML.html[st_geomfromkml] |  | geomfromkml |  | 
+|  | st_geomfromtext | st_geomfromtext | geomfromtext |  | 
+|  | st_geomfromwkb | st_geomfromwkb | geomfromwkb |  | 
+|  |  |  | geosconcavehull |  | 
+|  |  |  | gpkgmakepoint |  | 
+|  |  |  | gpkgmakepointm |  | 
+|  |  |  | gpkgmakepointz |  | 
+|  |  |  | gpkgmakepointzm |  | 
+|  |  |  | gunion |  | 
+|  |  |  | hexagonalgrid |  | 
+|  |  |  | hilbertcode |  | 
+|  |  |  | linefromencodedpolyline |  | 
 |  | st_linefromtext | st_linefromtext | "linefromtext 
-linestringfromtext"
+linestringfromtext" |  | 
 |  |  |  | "linefromwkb 
-linestringfromwkb"
-|  |  |  | linesfromrings
-|  |  |  | linestringfromtext
-|  |  |  | linestringfromwkb
-|  |  |  | makearc
-|  |  |  | makecircle
-|  |  |  | makecircularsector
-|  |  |  | makecircularstripe
-|  |  | st_makeellipse | makeellipse
-|  |  |  | makeellipticarc
-|  |  |  | makeellipticsector
-|  | link:https://postgis.net/docs/ST_MakeLine.html[st_makeline] | st_makeline | makeline
-|  | link:https://postgis.net/docs/ST_MakePoint.html[st_makepoint] | st_makepoint | makepoint
-|  | st_makepointm |  | makepointm
-|  |  |  | makepointz
-|  |  |  | makepointzm
-|  | link:https://postgis.net/docs/ST_MakePolygon.html[st_makepolygon] | st_makepolygon | makepolygon
-|  |  |  | mlinefromtext
-|  |  |  | mlinefromwkb
-|  |  |  | mpointfromtext
+linestringfromwkb" |  | 
+|  |  |  | linesfromrings |  | 
+|  |  |  | linestringfromtext |  | 
+|  |  |  | linestringfromwkb |  | 
+|  |  |  | makearc |  | 
+|  |  |  | makecircle |  | 
+|  |  |  | makecircularsector |  | 
+|  |  |  | makecircularstripe |  | 
+|  |  | st_makeellipse | makeellipse |  | 
+|  |  |  | makeellipticarc |  | 
+|  |  |  | makeellipticsector |  | 
+|  | link:https://postgis.net/docs/ST_MakeLine.html[st_makeline] | st_makeline | makeline |  | 
+|  | link:https://postgis.net/docs/ST_MakePoint.html[st_makepoint] | st_makepoint | makepoint |  | 
+|  | st_makepointm |  | makepointm |  | 
+|  |  |  | makepointz |  | 
+|  |  |  | makepointzm |  | 
+|  | link:https://postgis.net/docs/ST_MakePolygon.html[st_makepolygon] | st_makepolygon | makepolygon |  | 
+|  |  |  | mlinefromtext |  | 
+|  |  |  | mlinefromwkb |  | 
+|  |  |  | mpointfromtext |  | 
 |  | st_mpointfromtext | st_mpointfromtext | "mpointfromtext
-multipointfromtext"
+multipointfromtext" |  | 
 |  |  |  | "mpointfromwkb
-multipointfromwkb"
-|  |  |  | mpolyfromtext
-|  |  |  | mpolyfromwkb
-|  |  |  | multilinestringfromtext
-|  |  |  | multilinestringfromwkb
-|  |  |  | multipolygonfromtext
-|  |  |  | multipolygonfromwkb
-|  |  |  | orientedenvelope
-|  | st_pointfromtext | st_pointfromtext | pointfromtext
-|  | link:https://postgis.net/docs/ST_PointFromWKB.html[st_pointfromwkb] | st_pointfromwkb | pointfromwkb
-|  | link:https://postgis.net/docs/ST_PointOnSurface.html[st_pointonsurface] | st_pointonsurface  | pointonsurface
-|  |  |  | polyfromtext
-|  |  |  | polyfromwkb
-|  |  |  | polygonfromtext
-|  |  |  | polygonfromwkb
-|  | st_polygonize | st_polygonize | polygonize
-|  |  |  | squaregrid
-|  | link:https://postgis.net/docs/ST_Points.html[st_point] | st_point | st_point
-|  |  |  | topogeo_polygonize
-|  |  |  | triangulargrid
-|  |  |  | voronojdiagram
-|  |  | st_isovist |
-|  |  | st_linefromwkb |
-|  |  | st_makeenvelope |
-|  |  | st_makegrid |
-|  |  | st_makegridpoints |
-|  |  | st_minimumrectangle |
-|  | st_mlinefromtext | st_mlinefromtext |
-|  | st_mpolyfromtext | st_mpolyfromtext |
-|  |  | st_octogonalenvelope |
-|  | st_polygonfromtext | st_polyfromtext |
-|  |  | st_polyfromwkb |
-|  |  | st_ringbuffer |
-|  |  | st_ringsidebuffer |
-|  |  | st_sidebuffer |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Tesselate.html[st_tessellate] |
-|  | link:https://postgis.net/docs/CG_Tesselate.html[CG_Tesselate] |  |
-|  | link:https://postgis.net/docs/ST_LineFromMultiPoint.html[st_linefrommultipoint] |  |
-|  | st_makebox2d |  |
-|  | st_makebox3d |  |
-|  | link:https://postgis.net/docs/ST_MakeEnvelope.html[ST_MakeEnvelope] |  |
-|  | link:https://postgis.net/docs/ST_Multi.html[ST_Multi] |  |
-|  | link:https://postgis.net/docs/ST_Polygon.html[st_polygon] |  |
+multipointfromwkb" |  | 
+|  |  |  | mpolyfromtext |  | 
+|  |  |  | mpolyfromwkb |  | 
+|  |  |  | multilinestringfromtext |  | 
+|  |  |  | multilinestringfromwkb |  | 
+|  |  |  | multipolygonfromtext |  | 
+|  |  |  | multipolygonfromwkb |  | 
+|  |  |  | orientedenvelope |  | 
+|  | st_pointfromtext | st_pointfromtext | pointfromtext |  | 
+|  | link:https://postgis.net/docs/ST_PointFromWKB.html[st_pointfromwkb] | st_pointfromwkb | pointfromwkb |  | 
+|  | link:https://postgis.net/docs/ST_PointOnSurface.html[st_pointonsurface] | st_pointonsurface  | pointonsurface |  | 
+|  |  |  | polyfromtext |  | 
+|  |  |  | polyfromwkb |  | 
+|  |  |  | polygonfromtext |  | 
+|  |  |  | polygonfromwkb |  | 
+|  | st_polygonize | st_polygonize | polygonize |  | 
+|  |  |  | squaregrid |  | 
+|  | link:https://postgis.net/docs/ST_Points.html[st_point] | st_point | st_point |  | 
+|  |  |  | topogeo_polygonize |  | 
+|  |  |  | triangulargrid |  | 
+|  |  |  | voronojdiagram |  | link:++https://doc.cgal.org/latest/Voronoi_diagram_2/classCGAL_1_1Voronoi__diagram__2.html++[Voronoi_diagram_2] (2D; unbounded cells)
+|  |  | st_isovist | |  | 
+|  |  | st_linefromwkb | |  | 
+|  |  | st_makeenvelope | |  | 
+|  |  | st_makegrid | |  | 
+|  |  | st_makegridpoints | |  | 
+|  |  | st_minimumrectangle | |  | 
+|  | st_mlinefromtext | st_mlinefromtext | |  | 
+|  | st_mpolyfromtext | st_mpolyfromtext | |  | 
+|  |  | st_octogonalenvelope | |  | 
+|  | st_polygonfromtext | st_polyfromtext | |  | 
+|  |  | st_polyfromwkb | |  | 
+|  |  | st_ringbuffer | |  | 
+|  |  | st_ringsidebuffer | |  | 
+|  |  | st_sidebuffer | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Tesselate.html[st_tessellate] | |  | 
+|  | link:https://postgis.net/docs/CG_Tesselate.html[CG_Tesselate] |  | | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_mesh___incremental_mesh.html++[BRepMesh_IncrementalMesh] | link:++https://doc.cgal.org/latest/PMP_Remeshing/group__PMP__meshing__grp.html#ga626f12385ac7fb10125772c3786b4ea8++[triangulate_faces] (polygon meshes, in place)
+|  | link:https://postgis.net/docs/ST_LineFromMultiPoint.html[st_linefrommultipoint] |  | |  | 
+|  | st_makebox2d |  | |  | 
+|  | st_makebox3d |  | |  | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Iso__cuboid__3.html++[Iso_cuboid_3]
+|  | link:https://postgis.net/docs/ST_MakeEnvelope.html[ST_MakeEnvelope] |  | |  | 
+|  | link:https://postgis.net/docs/ST_Multi.html[ST_Multi] |  | |  | 
+|  | link:https://postgis.net/docs/ST_Polygon.html[st_polygon] |  | |  | 
+|  |  |  |  | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_prim_a_p_i___make_revol.html++[BRepPrimAPI_MakeRevol] (revolution) | 
+|  |  |  |  | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_thick_solid.html++[BRepOffsetAPI_MakeThickSolid] (hollow solid) | 
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/group__PkgPoissonSurfaceReconstruction3Ref.html#ga2470854cf03552ecee02f11c17024ddf++[poisson_surface_reconstruction_delaunay] (surface from a point cloud with oriented normals)
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Polygonal_surface_reconstruction/classCGAL_1_1Polygonal__surface__reconstruction.html++[Polygonal_surface_reconstruction] (piecewise-planar surface from point cloud)
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Straight_skeleton_2/group__PkgStraightSkeleton2Extrusion.html#ga0d1ccb10934bb54fb88a6174f30dfe49++[extrude_skeleton] (extrusion of a 2D polygon with sloped sides)
+|  |  |  |  | link:++https://occt3d.com/dev/doc/refman/html/class_bnd___o_b_b.html++[Bnd_OBB] (oriented 3D bounding box) | link:++https://doc.cgal.org/latest/Optimal_bounding_box/group__PkgOptimalBoundingBox__Oriented__bounding__box.html#gac1917f59df722d338d44a63d3a8aa14a++[oriented_bounding_box] (approximate minimum-volume 3D box)
 |===
 
 === Edit geometries
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_AddZ.html[st_addz] |
-|  | link:https://postgis.net/docs/AddGeometryColumn.html[AddGeometryColumn]  |  | addgeometrycolumn
-|  | link:https://postgis.net/docs/ST_AddMeasure.html[st_addmeasure] |  | addmeasure
-|  | link:https://postgis.net/docs/ST_AddPoint.html[st_addpoint] | st_addpoint | addpoint
-|  |  |  | addedgemodface
-|  |  |  | addedgenewfaces
-|  |  |  | addfdogeometrycolumn
-|  | link:https://postgis.net/docs/DropGeometryColumn.html[DropGeometryColumn]  |  | 
-|  |  |  | addisoedge
-|  |  |  | addisonetnode
-|  |  |  | addisonode
-|  |  |  | addlink
-|  |  |  | addtemporarygeometrycolumn
-|  |  |  | xb_addfileid
-|  |  |  | xb_addparentid
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Interpolate3DLine.html[st_interpolate3dline] |
-|  | link:https://postgis.net/docs/ST_InterpolatePoint.html[ST_InterpolatePoint] |  | interpolatepoint
-|  | link:https://postgis.net/docs/ST_LineInterpolatePoint.html[ST_LineInterpolatePoint] |  | 
-|  | link:https://postgis.net/docs/ST_LineInterpolatePoints.html[ST_LineInterpolatePoints] |  | 
-|  | link:https://postgis.net/docs/ST_3DLineInterpolatePoint.html[ST_3DLineInterpolatePoint] |  | 
-|  |  |  | line_interpolate_equidistant_points
-|  | st_line_interpolate_point |  | line_interpolate_point
-|  |  |  | trajectoryinterpolatepoint
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_MultiplyZ.html[st_multiplyz] |
-|  | link:https://postgis.net/docs/ST_Reverse.html[st_reverse] | st_reverse | reverse
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Reverse3DLine.html[st_reverse3dline] |
-|  | link:https://postgis.net/docs/UpdateGeometrySRID.html[UpdateGeometrySRID] |  |
-|  |  |  | storedvar_updatetitle
-|  |  |  | storedvar_updatevalue
-|  |  |  | se_updatevectorcoverageextent
-|  |  |  | storedproc_updatesqlbody
-|  |  |  | storedproc_updatetitle
-|  |  |  | topogeo_updateseeds
-|  |  |  | toponet_updateseeds
-|  |  |  | updatelayerstatistics
-|  |  |  | updatemetacatalogstatistics
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_ZUpdateLineExtremities.html[st_zupdatelineextremities] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_UpdateZ.html[st_updatez] |
-| geof:buffer | st_buffer | st_buffer | buffer
-| geof:transform | st_transform | st_transform | transform
-| geof:metricBuffer |  |  |
-| geof:transformCRS84 |  |  |
-|  | link:https://postgis.net/docs/ST_ChaikinSmoothing.html[CG_ChaikinWmooting] |  | 
-|  | link:https://postgis.net/docs/ST_Scroll.html[ST_Scroll] |  |
-|  | link:https://postgis.net/docs/ST_WrapX.html[ST_WrapX] |  |
-|  |  |  | atm_invert
-|  |  |  | atm_multiply
-|  |  |  | atm_rotate
-|  |  |  | atm_scale
-|  |  |  | atm_transform
-|  |  |  | atm_translate
-|  |  |  | atm_xroll
-|  |  |  | atm_yroll
-|  |  |  | blobtofile
-|  |  |  | bufferoptions_reset
-|  |  |  | bufferoptions_setendcapstyle
-|  |  |  | bufferoptions_setjoinstyle
-|  |  |  | bufferoptions_setmitrelimit
-|  |  |  | bufferoptions_setquadrantsegments
-|  |  |  | changeedgegeom
-|  |  |  | changelinkgeom
-|  |  |  | compressgeometry
-|  |  |  | discardfdogeometrycolumn
-|  |  |  | discardgeometrycolumn
-|  |  |  | drapeline
-|  |  |  | drapelineexceptions
-|  |  |  | dropnetwork
-|  |  |  | droptopology
-|  |  |  | dropvirtualgeometry
-|  |  |  | ensureclosedrings
-|  | st_expand | st_expand | expand
-|  |  |  | gcp_transform
-|  |  |  | gcp2atm
-|  |  |  | geosdensify
-|  |  |  | geosmakevalid
-|  |  |  | gpkginsertepsgsrid
-|  |  |  | inittopogeo
-|  |  |  | inittoponet
-|  | st_line_substring |  | line_substring
-|  | st_linemerge | st_linemerge | linemerge
-|  |  |  | linescutatnodes
-|  |  |  | loginetfromtgeo
-|  | link:https://postgis.net/docs/ST_MakeValid.html[st_makevalid]  | st_makevalid | makevalid
-|  |  |  | makevaliddiscarded
-|  |  |  | modedgeheal
-|  |  |  | modedgesplit
-|  |  |  | modgeolinksplit
-|  |  |  | modlinkheal
-|  |  |  | modloglinksplit
-|  |  |  | moveisonetnode
-|  |  |  | moveisonode
-|  |  |  | newedgeheal
-|  |  |  | newedgessplit
-|  |  |  | newgeolinksplit
-|  |  |  | newlinkheal
-|  |  |  | newloglinksplit
-|  |  |  | offestcurve
-|  |  |  | reduceprecision
-|  |  |  | reflectcoordinates
-|  |  |  | reflectcoords
-|  |  |  | remedgemodface
-|  |  |  | remedgenewface
-|  |  |  | remisoedge
-|  |  |  | remisonetnode
-|  |  |  | remisonode
-|  |  |  | removelink
-|  | link:https://postgis.net/docs/ST_RemovePoint.html[st_removepoint] |  | removepoint
-|  |  |  | ringscutatnodes
-|  |  |  | rotatecoordinates
-|  |  |  | rotatecoords
-|  |  |  | sanitizegeometry
-|  |  |  | scalecoordinates
-|  |  |  | scalecoords
-|  | st_segmentize |  | segmentize
-|  |  |  | setdecimalprecision
-|  |  |  | setendpoint
-|  |  |  | setmultiplepoints
-|  | link:https://postgis.net/docs/ST_SetPoint.html[st_setpoint] |  | setpoint
-|  |  |  | setstartpoint
-|  |  |  | shiftcoordinates
-|  |  |  | shiftcoords
-|  | st_simplify | st_simplify | simplify
-|  | link:https://postgis.net/docs/CG_Simplify.html[CG_Simplify] | |
-|  | st_simplifypreservetopology | st_simplifypreservetopology | simplifypreservetopology
-|  |  |  | singlesidedbuffer
-|  |  | st_snap | snap
-|  |  |  | snapandsplit
-|  | link:https://postgis.net/docs/ST_SnapToGrid.html[st_snaptogrid] |  | snaptogrid
-|  |  | st_split | split
-|  |  |  | splitleft
-|  |  |  | splitright
-|  |  |  | st_cutter
-|  | link:https://postgis.net/docs/ST_Node.html[st_node] | st_node | st_node
-|  |  |  | st_subdivide
-|  | link:https://postgis.net/docs/ST_Translate.html[st_translate] | st_translate | st_translate
-|  | link:https://postgis.net/docs/CG_3DTranslate.html[CG_3DTranslate] |  | 
-|  |  |  | swapcoordinates
-|  | link:https://postgis.net/docs/ST_SwapOrdinates.html[swapordinates] | | 
-|  |  |  | swapcoords
-|  |  |  | transformxy
-|  |  |  | transformxyz
-|  | link:https://postgis.net/docs/ST_UnaryUnion.html[st_UnaryUnion] |  | unaryunion
-|  |  | st_densify |
-|  |  | st_explode |
-|  |link:https://postgis.net/docs/ST_FlipCoordinates.html[ST_FlipCoordinates]  | st_flipcoordinates |
-|  |  | st_normalize |
-|  |  | st_precisionreducer |
-|  |  | st_removeduplicatedcoordinates |
-|  |  | st_removeholes |
-|  |  | st_removepoints |
-|  | link:https://postgis.net/docs/ST_RemoveRepeatedPoints.html[ST_RemoveRepeatedPoints]  | st_removerepeatedpoints |
-|  | link:https://postgis.net/docs/ST_Rotate.html[st_rotate] | st_rotate |
-|  | link:https://postgis.net/docs/CG_3DRotate.html[CG_3DRotate] ||
-|  | link:https://postgis.net/docs/ST_RotateX.html[st_rotatex] |  |
-|  | link:https://postgis.net/docs/CG_RotateX.html[CG_RotateX] |  |
-|  | link:https://postgis.net/docs/CG_RotateY.html[CG_RotateY] |  |
-|  | link:https://postgis.net/docs/CG_RotateZ.html[CG_RotateZ] |  |
-|  | link:https://postgis.net/docs/ST_RotateY.html[st_rotatey] |  |
-|  | link:https://postgis.net/docs/ST_RotateZ.html[st_rotatez] |  |
-|  | link:https://postgis.net/docs/ST_Scale.html[st_scale] | st_scale |
-|  | link:https://postgis.net/docs/CG_3DScale.html[CG_3DScale] |  |
-|  | link:https://postgis.net/docs/CG_3DScaleAroundCenter.html[CG_3DScaleAroundCenter] |  | 
-|  |  | st_split |
-|  | link:https://postgis.net/docs/ST_Affine.html[st_affine] |  |
-|  | link:https://postgis.net/docs/ST_Dump.html[st_dump] |  |
-|  | link:https://postgis.net/docs/ST_DumpPoints.html[st_DumpPoints] |  |
-|  | link:https://postgis.net/docs/ST_DumpRings.html[st_dumprings] |  |
-|  | link:https://postgis.net/docs/ST_DumpSegments.html[st_dumpsegments] |  |
-|  | link:https://postgis.net/docs/ST_MemUnion.html[st_memunion] |  |
-|  | link:https://postgis.net/docs/ST_TransScale.html[st_transscale] |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_AddZ.html[st_addz] | |  | 
+|  | link:https://postgis.net/docs/AddGeometryColumn.html[AddGeometryColumn]  |  | addgeometrycolumn |  | 
+|  | link:https://postgis.net/docs/ST_AddMeasure.html[st_addmeasure] |  | addmeasure |  | 
+|  | link:https://postgis.net/docs/ST_AddPoint.html[st_addpoint] | st_addpoint | addpoint |  | 
+|  |  |  | addedgemodface |  | 
+|  |  |  | addedgenewfaces |  | 
+|  |  |  | addfdogeometrycolumn |  | 
+|  | link:https://postgis.net/docs/DropGeometryColumn.html[DropGeometryColumn]  |  | |  | 
+|  |  |  | addisoedge |  | 
+|  |  |  | addisonetnode |  | 
+|  |  |  | addisonode |  | 
+|  |  |  | addlink |  | 
+|  |  |  | addtemporarygeometrycolumn |  | 
+|  |  |  | xb_addfileid |  | 
+|  |  |  | xb_addparentid |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Interpolate3DLine.html[st_interpolate3dline] | |  | 
+|  | link:https://postgis.net/docs/ST_InterpolatePoint.html[ST_InterpolatePoint] |  | interpolatepoint |  | 
+|  | link:https://postgis.net/docs/ST_LineInterpolatePoint.html[ST_LineInterpolatePoint] |  | |  | 
+|  | link:https://postgis.net/docs/ST_LineInterpolatePoints.html[ST_LineInterpolatePoints] |  | |  | 
+|  | link:https://postgis.net/docs/ST_3DLineInterpolatePoint.html[ST_3DLineInterpolatePoint] |  | |  | 
+|  |  |  | line_interpolate_equidistant_points |  | 
+|  | st_line_interpolate_point |  | line_interpolate_point |  | 
+|  |  |  | trajectoryinterpolatepoint |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_MultiplyZ.html[st_multiplyz] | |  | 
+|  | link:https://postgis.net/docs/ST_Reverse.html[st_reverse] | st_reverse | reverse |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Reverse3DLine.html[st_reverse3dline] | |  | 
+|  | link:https://postgis.net/docs/UpdateGeometrySRID.html[UpdateGeometrySRID] |  | |  | 
+|  |  |  | storedvar_updatetitle |  | 
+|  |  |  | storedvar_updatevalue |  | 
+|  |  |  | se_updatevectorcoverageextent |  | 
+|  |  |  | storedproc_updatesqlbody |  | 
+|  |  |  | storedproc_updatetitle |  | 
+|  |  |  | topogeo_updateseeds |  | 
+|  |  |  | toponet_updateseeds |  | 
+|  |  |  | updatelayerstatistics |  | 
+|  |  |  | updatemetacatalogstatistics |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_ZUpdateLineExtremities.html[st_zupdatelineextremities] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_UpdateZ.html[st_updatez] | |  | 
+| geof:buffer | st_buffer | st_buffer | buffer | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_offset.html++[BRepOffsetAPI_MakeOffset] (2D: offset of the wires of a planar face) + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_offset_shape.html++[BRepOffsetAPI_MakeOffsetShape] (3D: parallel offset of faces, shells and solids) | link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gaac8e82c4a600a12f11f65e9bcf7fbd31++[offset_polygon_2] (2D, exact) + link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gacf5b99f4a2d42658866f0fda2e26729b++[approximated_offset_2] (2D, approximation) + link:++https://doc.cgal.org/latest/Minkowski_sum_3/group__PkgMinkowskiSum3Ref.html#ga3bf12a91d48792b17c9649b6c8e51d0c++[minkowski_sum_3] (3D, with a ball as second operand)
+| geof:transform | st_transform | st_transform | transform |  | 
+| geof:metricBuffer |  |  | |  | 
+| geof:transformCRS84 |  |  | |  | 
+|  | link:https://postgis.net/docs/ST_ChaikinSmoothing.html[CG_ChaikinWmooting] |  | |  | 
+|  | link:https://postgis.net/docs/ST_Scroll.html[ST_Scroll] |  | |  | 
+|  | link:https://postgis.net/docs/ST_WrapX.html[ST_WrapX] |  | |  | 
+|  |  |  | atm_invert |  | 
+|  |  |  | atm_multiply |  | 
+|  |  |  | atm_rotate |  | 
+|  |  |  | atm_scale |  | 
+|  |  |  | atm_transform |  | 
+|  |  |  | atm_translate |  | 
+|  |  |  | atm_xroll |  | 
+|  |  |  | atm_yroll |  | 
+|  |  |  | blobtofile |  | 
+|  |  |  | bufferoptions_reset |  | 
+|  |  |  | bufferoptions_setendcapstyle |  | 
+|  |  |  | bufferoptions_setjoinstyle |  | 
+|  |  |  | bufferoptions_setmitrelimit |  | 
+|  |  |  | bufferoptions_setquadrantsegments |  | 
+|  |  |  | changeedgegeom |  | 
+|  |  |  | changelinkgeom |  | 
+|  |  |  | compressgeometry |  | 
+|  |  |  | discardfdogeometrycolumn |  | 
+|  |  |  | discardgeometrycolumn |  | 
+|  |  |  | drapeline |  | 
+|  |  |  | drapelineexceptions |  | 
+|  |  |  | dropnetwork |  | 
+|  |  |  | droptopology |  | 
+|  |  |  | dropvirtualgeometry |  | 
+|  |  |  | ensureclosedrings |  | 
+|  | st_expand | st_expand | expand |  | 
+|  |  |  | gcp_transform |  | 
+|  |  |  | gcp2atm |  | 
+|  |  |  | geosdensify |  | 
+|  |  |  | geosmakevalid |  | 
+|  |  |  | gpkginsertepsgsrid |  | 
+|  |  |  | inittopogeo |  | 
+|  |  |  | inittoponet |  | 
+|  | st_line_substring |  | line_substring |  | 
+|  | st_linemerge | st_linemerge | linemerge |  | 
+|  |  |  | linescutatnodes |  | 
+|  |  |  | loginetfromtgeo |  | 
+|  | link:https://postgis.net/docs/ST_MakeValid.html[st_makevalid]  | st_makevalid | makevalid | link:++https://occt3d.com/dev/doc/refman/html/class_shape_fix___shape.html++[ShapeFix_Shape] (healing to OCC requirements) | link:++https://doc.cgal.org/latest/Polygon_repair/group__PkgPolygonRepairFunctions.html#gac19cf27226df0fae15e4c1b3f9065a9a++[Polygon_repair::repair] (2D polygons)
+|  |  |  | makevaliddiscarded |  | 
+|  |  |  | modedgeheal |  | 
+|  |  |  | modedgesplit |  | 
+|  |  |  | modgeolinksplit |  | 
+|  |  |  | modlinkheal |  | 
+|  |  |  | modloglinksplit |  | 
+|  |  |  | moveisonetnode |  | 
+|  |  |  | moveisonode |  | 
+|  |  |  | newedgeheal |  | 
+|  |  |  | newedgessplit |  | 
+|  |  |  | newgeolinksplit |  | 
+|  |  |  | newlinkheal |  | 
+|  |  |  | newloglinksplit |  | 
+|  |  |  | offestcurve |  | 
+|  |  |  | reduceprecision |  | 
+|  |  |  | reflectcoordinates |  | 
+|  |  |  | reflectcoords |  | 
+|  |  |  | remedgemodface |  | 
+|  |  |  | remedgenewface |  | 
+|  |  |  | remisoedge |  | 
+|  |  |  | remisonetnode |  | 
+|  |  |  | remisonode |  | 
+|  |  |  | removelink |  | 
+|  | link:https://postgis.net/docs/ST_RemovePoint.html[st_removepoint] |  | removepoint |  | 
+|  |  |  | ringscutatnodes |  | 
+|  |  |  | rotatecoordinates |  | 
+|  |  |  | rotatecoords |  | 
+|  |  |  | sanitizegeometry |  | 
+|  |  |  | scalecoordinates |  | 
+|  |  |  | scalecoords |  | 
+|  | st_segmentize |  | segmentize |  | 
+|  |  |  | setdecimalprecision |  | 
+|  |  |  | setendpoint |  | 
+|  |  |  | setmultiplepoints |  | 
+|  | link:https://postgis.net/docs/ST_SetPoint.html[st_setpoint] |  | setpoint |  | 
+|  |  |  | setstartpoint |  | 
+|  |  |  | shiftcoordinates |  | 
+|  |  |  | shiftcoords |  | 
+|  | st_simplify | st_simplify | simplify |  | 
+|  | link:https://postgis.net/docs/CG_Simplify.html[CG_Simplify] | | |  | link:++https://doc.cgal.org/latest/Polyline_simplification_2/group__PkgPolylineSimplification2Functions.html#ga99791f32d185db9a6e529aacba87e676++[Polyline_simplification_2::simplify] (2D) + link:++https://doc.cgal.org/latest/Surface_mesh_simplification/group__PkgSurfaceMeshSimplificationRef.html#ga9efb9a78f5138d74ed6e456e6190a99a++[edge_collapse] (3D triangle mesh decimation)
+|  | st_simplifypreservetopology | st_simplifypreservetopology | simplifypreservetopology |  | 
+|  |  |  | singlesidedbuffer |  | 
+|  |  | st_snap | snap |  | 
+|  |  |  | snapandsplit |  | 
+|  | link:https://postgis.net/docs/ST_SnapToGrid.html[st_snaptogrid] |  | snaptogrid |  | link:++https://doc.cgal.org/latest/Snap_rounding_2/group__PkgSnapRounding2Ref.html#gabf9cbdb9bfcfd83513d30908e9679bbe++[snap_rounding_2] (snap rounding of 2D segment arrangements)
+|  |  | st_split | split | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___splitter.html++[BRepAlgoAPI_Splitter] | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__clip__grp.html#ga642520055888a41a3e1a76965a1f9fbb++[split] (corefinement of meshes, in place)
+|  |  |  | splitleft |  | 
+|  |  |  | splitright |  | 
+|  |  |  | st_cutter |  | 
+|  | link:https://postgis.net/docs/ST_Node.html[st_node] | st_node | st_node |  | 
+|  |  |  | st_subdivide |  | 
+|  | link:https://postgis.net/docs/ST_Translate.html[st_translate] | st_translate | st_translate |  | 
+|  | link:https://postgis.net/docs/CG_3DTranslate.html[CG_3DTranslate] |  | | link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]
+|  |  |  | swapcoordinates |  | 
+|  | link:https://postgis.net/docs/ST_SwapOrdinates.html[swapordinates] | | |  | 
+|  |  |  | swapcoords |  | 
+|  |  |  | transformxy |  | 
+|  |  |  | transformxyz |  | 
+|  | link:https://postgis.net/docs/ST_UnaryUnion.html[st_UnaryUnion] |  | unaryunion |  | 
+|  |  | st_densify | |  | 
+|  |  | st_explode | |  | 
+|  |link:https://postgis.net/docs/ST_FlipCoordinates.html[ST_FlipCoordinates]  | st_flipcoordinates | |  | 
+|  |  | st_normalize | |  | 
+|  |  | st_precisionreducer | |  | 
+|  |  | st_removeduplicatedcoordinates | |  | 
+|  |  | st_removeholes | |  | 
+|  |  | st_removepoints | |  | 
+|  | link:https://postgis.net/docs/ST_RemoveRepeatedPoints.html[ST_RemoveRepeatedPoints]  | st_removerepeatedpoints | |  | 
+|  | link:https://postgis.net/docs/ST_Rotate.html[st_rotate] | st_rotate | |  | 
+|  | link:https://postgis.net/docs/CG_3DRotate.html[CG_3DRotate] || | link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]
+|  | link:https://postgis.net/docs/ST_RotateX.html[st_rotatex] |  | |  | 
+|  | link:https://postgis.net/docs/CG_RotateX.html[CG_RotateX] |  | |  | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]
+|  | link:https://postgis.net/docs/CG_RotateY.html[CG_RotateY] |  | |  | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]
+|  | link:https://postgis.net/docs/CG_RotateZ.html[CG_RotateZ] |  | |  | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]
+|  | link:https://postgis.net/docs/ST_RotateY.html[st_rotatey] |  | |  | 
+|  | link:https://postgis.net/docs/ST_RotateZ.html[st_rotatez] |  | |  | 
+|  | link:https://postgis.net/docs/ST_Scale.html[st_scale] | st_scale | |  | 
+|  | link:https://postgis.net/docs/CG_3DScale.html[CG_3DScale] |  | | link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform] (uniform scaling) | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3] (uniform scaling, or general matrix)
+|  | link:https://postgis.net/docs/CG_3DScaleAroundCenter.html[CG_3DScaleAroundCenter] |  | |  | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3] (composition of translation and scaling)
+|  |  | st_split | |  | 
+|  | link:https://postgis.net/docs/ST_Affine.html[st_affine] |  | | link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform] (similarity transformations only) | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__2.html++[Aff_transformation_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]
+|  | link:https://postgis.net/docs/ST_Dump.html[st_dump] |  | |  | 
+|  | link:https://postgis.net/docs/ST_DumpPoints.html[st_DumpPoints] |  | |  | 
+|  | link:https://postgis.net/docs/ST_DumpRings.html[st_dumprings] |  | |  | 
+|  | link:https://postgis.net/docs/ST_DumpSegments.html[st_dumpsegments] |  | |  | 
+|  | link:https://postgis.net/docs/ST_MemUnion.html[st_memunion] |  | |  | 
+|  | link:https://postgis.net/docs/ST_TransScale.html[st_transscale] |  | |  | 
+|  |  |  |  | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___sewing.html++[BRepBuilderAPI_Sewing] | link:++https://doc.cgal.org/latest/PMP_Mesh_repair/group__PMP__combinatorial__repair__grp.html#gaa0ca177eb85fafc4be1f88c5b27c25bd++[stitch_borders]
 |===
 
 === Topological Relations
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-| geof:sfContains | st_contains | st_contains | contains
-| geof:ehCoveredBy | st_coveredby |  | coveredby
-| geof:ehCovers | st_covers | st_covers | covers
-| geof:sfCrosses | st_crosses | st_crosses | crosses
-| geof:sfDisjoint | st_disjoint | st_disjoint | mbrdisjoint
-| geof:sfEquals | st_equals | st_equals | equals
-|  | link:https://postgis.net/docs/TG_Equals.html[TG_Equals] | | 
-| geof:intersection | link:https://postgis.net/docs/ST_Intersection.html[st_intersection] | st_intersection | intersection
-|  |link:https://postgis.net/docs/CG_3DIntersection.html[CG_3DIntersection]  |  | 
-| geof:sfIntersects | st_intersects | st_intersects | intersects
-|  | link:https://postgis.net/docs/TG_Intersects.html[tg_intersects] | | 
-|  |link:https://postgis.net/docs/ST_3DIntersects.html[ST_3DIntersects]  | |
-| geof:sfOverlaps | st_overlaps | st_overlaps | overlaps
-|  | link:https://postgis.net/docs/geometry_overlaps_nd.html[&&&] |  | 
-|  | link:https://postgis.net/docs/overlaps_nd_geometry_gidx.html[&&&(geometry,gidx)] |  | 
-|  | link:https://postgis.net/docs/overlaps_nd_gidx_geometry.html[&&&(gidx, geometry)]|  | 
-|  | link:https://postgis.net/docs/overlaps_nd_gidx_gidx.html[&&&(gidx,gidx)] | | 
-| geof:sfTouches | st_touches | st_touches | touches
-| geof:sfWithin | st_within | st_within | within
-|  | st_dfullywithin |  |
-|  | link:https://postgis.net/docs/ST_3DDFullyWithin.html[st_3DDFullyWithin] |  |
-| geof:ehContains |  |  |
-| geof:ehDisjoint |  |  |
-| geof:ehEquals |  |  |
-| geof:ehInside |  |  |
-| geof:ehMeet |  |  |
-| geof:ehOverlap |  |  |
-| geof:rcc8dc |  |  |
-| geof:rcc8ec |  |  |
-| geof:rcc8eq |  |  |
-| geof:rcc8ntpp |  |  |
-| geof:rcc8ntppi |  |  |
-| geof:rcc8po |  |  |
-| geof:rcc8tpp |  |  |
-| geof:rcc8tppi |  |  |
-| geof:relate | st_relate | st_relate | relate
-|  | link:https://postgis.net/docs/ST_CPAWithin.html[st_CPAWithin] |  |
-|  |  |  | buildmbrfilter
-|  | st_closestpoint | st_closestpoint | closestpoint
-|  | link:https://postgis.net/docs/ST_ClosestPointOfApproach.html[ST_ClosestPointOfApproach] |  | 
-|  | link:https://postgis.net/docs/ST_3DClosestPoint.html[ST_3DClosestPoint] |  | 
-|  |  | st_envelopesintersect | envelopesintersects
-|  |  |  | filtermbrcontains
-|  |  |  | filtermbrintersects
-|  |  |  | filtermbrwithin
-|  |  |  | garsmbr
-|  |  |  | getfacebypoint
-|  |  |  | getfaceedges
-|  |  |  | getfacegeometry
-|  |  |  | getlinkbypoint
-|  |  |  | getnetnodebypoint
-|  |  |  | getnodebypoint
-|  |  |  | ptdistwithin
-|  |  |  | relatematch
-|  | st_setsrid | st_setsrid | setsrid
-|  |  |  | sharedpaths
-|  |  |  | validatetopogeo
-|  |  |  | validlogicalnet
-|  |  |  | validspatialnet
-|  | st_dwithin | st_dwithin |
-|  |  | st_lineintersector |
-|  |  | st_orderingequals |
-|  | @ |  |
-|  | && |  |
-|  | &< |  |
-|  | &<\| |  |
-|  | &> |  |
-|  | << |  |
-|  | <<\| |  |
-|  | = |  |
-|  | >> |  |
-|  | \|&> |  |
-|  | \|>> |  |
-|  | ~ |  |
-|  | ~= |  |
-|  | st_containsproperly |  |
-|  | st_linecrossingdirection |  |
-|  | st_orderingequals |  |
-|  | st_point_inside_circle |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:sfContains | st_contains | st_contains | contains | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class3d___solid_classifier.html++[BRepClass3d_SolidClassifier] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class___face_classifier.html++[BRepClass_FaceClassifier] (point in solid / face only) | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html++[Side_of_triangle_mesh] (point in closed triangle mesh) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator>=, set superset)
+| geof:ehCoveredBy | st_coveredby |  | coveredby |  | 
+| geof:ehCovers | st_covers | st_covers | covers |  | 
+| geof:sfCrosses | st_crosses | st_crosses | crosses |  | 
+| geof:sfDisjoint | st_disjoint | st_disjoint | mbrdisjoint |  | 
+| geof:sfEquals | st_equals | st_equals | equals |  | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator==)
+|  | link:https://postgis.net/docs/TG_Equals.html[TG_Equals] | | |  | 
+| geof:intersection | link:https://postgis.net/docs/ST_Intersection.html[st_intersection] | st_intersection | intersection | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___common.html++[BRepAlgoAPI_Common] (Boolean intersection) + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___section.html++[BRepAlgoAPI_Section] (intersection curves and points) | link:++https://doc.cgal.org/latest/Kernel_23/group__intersection__linear__grp.html#gade00253914ac774cce3d2031c07d74fe++[intersection] (kernel primitives) + link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__intersection.html++[intersection] (2D polygons, regularized)
+|  |link:https://postgis.net/docs/CG_3DIntersection.html[CG_3DIntersection]  |  | |  | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga3ff96d36cad8f37efcdada916c46fbbe++[corefine_and_compute_intersection] (closed triangle meshes)
+| geof:sfIntersects | st_intersects | st_intersects | intersects | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html++[BRepExtrema_DistShapeShape] (distance within tolerance, or InnerSolution) | link:++https://doc.cgal.org/latest/Kernel_23/group__do__intersect__linear__grp.html#ga9514a218a097ac392d21775368d3dd0d++[do_intersect] (kernel primitives)
+|  | link:https://postgis.net/docs/TG_Intersects.html[tg_intersects] | | |  | 
+|  |link:https://postgis.net/docs/ST_3DIntersects.html[ST_3DIntersects]  | | |  | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga362b69dbf22a03e5a852e5b2efe47e12++[do_intersect] (triangle meshes) + link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html#a36b4cfa21c223461bde0da2b020a67d1++[AABB_tree::do_intersect]
+| geof:sfOverlaps | st_overlaps | st_overlaps | overlaps |  | 
+|  | link:https://postgis.net/docs/geometry_overlaps_nd.html[&&&] |  | |  | 
+|  | link:https://postgis.net/docs/overlaps_nd_geometry_gidx.html[&&&(geometry,gidx)] |  | |  | 
+|  | link:https://postgis.net/docs/overlaps_nd_gidx_geometry.html[&&&(gidx, geometry)]|  | |  | 
+|  | link:https://postgis.net/docs/overlaps_nd_gidx_gidx.html[&&&(gidx,gidx)] | | |  | 
+| geof:sfTouches | st_touches | st_touches | touches |  | 
+| geof:sfWithin | st_within | st_within | within |  | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator<=, set subset)
+|  | st_dfullywithin |  | |  | 
+|  | link:https://postgis.net/docs/ST_3DDFullyWithin.html[st_3DDFullyWithin] |  | |  | 
+| geof:ehContains |  |  | |  | 
+| geof:ehDisjoint |  |  | |  | 
+| geof:ehEquals |  |  | |  | 
+| geof:ehInside |  |  | |  | 
+| geof:ehMeet |  |  | |  | 
+| geof:ehOverlap |  |  | |  | 
+| geof:rcc8dc |  |  | |  | 
+| geof:rcc8ec |  |  | |  | 
+| geof:rcc8eq |  |  | |  | 
+| geof:rcc8ntpp |  |  | |  | 
+| geof:rcc8ntppi |  |  | |  | 
+| geof:rcc8po |  |  | |  | 
+| geof:rcc8tpp |  |  | |  | 
+| geof:rcc8tppi |  |  | |  | 
+| geof:relate | st_relate | st_relate | relate |  | 
+|  | link:https://postgis.net/docs/ST_CPAWithin.html[st_CPAWithin] |  | |  | 
+|  |  |  | buildmbrfilter |  | 
+|  | st_closestpoint | st_closestpoint | closestpoint | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html++[BRepExtrema_DistShapeShape] | link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html#abe3e1ab4a89de2623b6930324343b2fa++[AABB_tree::closest_point] (closest point to a query point)
+|  | link:https://postgis.net/docs/ST_ClosestPointOfApproach.html[ST_ClosestPointOfApproach] |  | |  | 
+|  | link:https://postgis.net/docs/ST_3DClosestPoint.html[ST_3DClosestPoint] |  | |  | 
+|  |  | st_envelopesintersect | envelopesintersects |  | 
+|  |  |  | filtermbrcontains |  | 
+|  |  |  | filtermbrintersects |  | 
+|  |  |  | filtermbrwithin |  | 
+|  |  |  | garsmbr |  | 
+|  |  |  | getfacebypoint |  | 
+|  |  |  | getfaceedges |  | 
+|  |  |  | getfacegeometry |  | 
+|  |  |  | getlinkbypoint |  | 
+|  |  |  | getnetnodebypoint |  | 
+|  |  |  | getnodebypoint |  | 
+|  |  |  | ptdistwithin |  | 
+|  |  |  | relatematch |  | 
+|  | st_setsrid | st_setsrid | setsrid |  | 
+|  |  |  | sharedpaths |  | 
+|  |  |  | validatetopogeo |  | 
+|  |  |  | validlogicalnet |  | 
+|  |  |  | validspatialnet |  | 
+|  | st_dwithin | st_dwithin | |  | 
+|  |  | st_lineintersector | |  | 
+|  |  | st_orderingequals | |  | 
+|  | @ |  | |  | 
+|  | && |  | |  | 
+|  | &< |  | |  | 
+|  | &<\| |  | |  | 
+|  | &> |  | |  | 
+|  | << |  | |  | 
+|  | <<\| |  | |  | 
+|  | = |  | |  | 
+|  | >> |  | |  | 
+|  | \|&> |  | |  | 
+|  | \|>> |  | |  | 
+|  | ~ |  | |  | 
+|  | ~= |  | |  | 
+|  | st_containsproperly |  | |  | 
+|  | st_linecrossingdirection |  | |  | 
+|  | st_orderingequals |  | |  | 
+|  | st_point_inside_circle |  | |  | 
 |===
 
 === Measure
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-| geof:area | st_area | st_area | area
-|  | link:https://postgis.net/docs/CG_3DArea.html[CG_3DArea] | link:https://h2gis.readthedocs.io/en/latest/ST_3DArea.html[st_3darea] |
-| geof:perimeter | st_perimeter | st_perimeter | perimeter
-|  | st_perimeter2d |  |
-|  | link:https://postgis.net/docs/ST_3DPerimeter.html[st_perimeter3d] | link:https://h2gis.readthedocs.io/en/latest/ST_3DPerimeter.html[st_3dperimeter] |
-| geof:metricPerimeter |  |  |
-| geof:length | st_length | st_length | length
-|  |link:https://postgis.net/docs/ST_3DLength.html[ST_3DLength]  | link:https://h2gis.readthedocs.io/en/latest/ST_3DLength.html[ST_3DLength] |3dlength
-| geof:metricArea |  |  |
-| geof:metricLength |  |  |
-|  |  |  | geodesic length
-|  |  |  | geodesicarcarea
-|  |  |  | geodesicarcheight
-|  |  |  | geodesicarclength
-|  |  |  | geodesiccentralangle
-|  |  |  | geodesicchordlength
-|  |  |  | great circle length
-|  |  |  | linestringavgsegmentlength
-|  | link:https://postgis.net/docs/ST_Length_Spheroid.html[st_length_spheroid] |  |
-|  | st_length2d |  |
-|  | st_length2d_spheroid |  |
-|  | st_length3d_spheroid |  |
-|  |  |  | linestringminsegmentlength
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_SVF.html[st_svf] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_SunPosition.html[st_sunposition] |
-| geof:distance | st_distance | st_distance | distance
-|  | link:https://postgis.net/docs/ST_DistanceCPA.html[st_distanceCPA] | | 
-| geof:metricDistance |  |  |
-|  | link:https://postgis.net/docs/ST_3DDistance.html[ST_3DDistance] |  | 3ddistance
-|  | link:https://postgis.net/docs/CG_Volume.html[CG_Volume] |  | 
-|  | link:https://postgis.net/docs/ST_GeometricMedian.html[ST_GeometricMedian] |  | 
-|  |  |  | abs
-|  |  |  | acos
-|  |  |  | asin
-|  |  |  | atan
-|  |  |  | atan2
-|  | st_azimuth | st_azimuth | azimuth
-|  |  |  | ceil
-|  |  |  | ceiling
-|  |  |  | centimeter
-|  |  |  | circularity
-|  |  |  | cos
-|  |  |  | cot
-|  |  |  | curvosityindex
-|  |  |  | dd to dms
-|  |  |  | decimeter
-|  |  |  | degrees
-|  |  |  | distancewithin
-|  |  |  | dms to dd
-|  |  |  | downhillheight
-|  |  |  | exp
-|  | st_extent | st_extent | extent
-|  | link:https://postgis.net/docs/ST_3DExtent.html[ST_3DExtent] |  | 
-|  |  |  | floor
-|  |  |  | frechetdistance
-|  |  |  | gcp_compute
-|  |  |  | geosmaximuminscribedcircle
-|  |  |  | geosminimumboundingcenter
-|  |  |  | geosminimumboundingcircle
-|  |  |  | geosminimumboundingradius
-|  |  |  | geosminimumclearance
-|  |  |  | geosminimumclearanceline
-|  |  |  | geosminimumrotatedrectangle
-|  |  |  | geosminimumwidth
-|  |  |  | getlayerextent
-|  |  |  | getvirtualtableextent
-|  | st_hausdorffdistance |  | hausdorffdistance
-|  | st_line_locate_point |  | line_locate_point
-|  | st_locate_along_measure |  | locatealongmeasure
-|  | st_locate_between_measures |  | locatebetweenmeasures
-|  | st_maxdistance | st_maxdistance | maxdistance
-|  | link:https://postgis.net/docs/ST_3DMaxDistance.html[3DMaxDistance] |  | 3dmaxdistance
-|  | st_shortestline | st_shortestline | shortestline
-|  | link:https://postgis.net/docs/ST_3DShortestLine.html[st_3dshortestline] |  | 
-|  |  |  | updownheight
-|  |  |  | uphillheight
-|  |  | st_closestcoordinate |
-|  |  | st_furthestcoordinate |
-|  |  | st_locatealong |
-|  | st_longestline | st_longestline |
-|  | link:https://postgis.net/docs/ST_3DLongestLine.html[st_3DLongestLine] |  |
-|  | st_distance_sphere |  |
-|  | st_distance_spheroid |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:area | st_area | st_area | area | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (SurfaceProperties)] | 
+|  | link:https://postgis.net/docs/CG_3DArea.html[CG_3DArea] | link:https://h2gis.readthedocs.io/en/latest/ST_3DArea.html[st_3darea] | |  | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gadcc6926cfa00708e48d006074ce69c22++[area] (triangle meshes)
+| geof:perimeter | st_perimeter | st_perimeter | perimeter |  | 
+|  | st_perimeter2d |  | |  | 
+|  | link:https://postgis.net/docs/ST_3DPerimeter.html[st_perimeter3d] | link:https://h2gis.readthedocs.io/en/latest/ST_3DPerimeter.html[st_3dperimeter] | |  | 
+| geof:metricPerimeter |  |  | |  | 
+| geof:length | st_length | st_length | length | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (LinearProperties)] | 
+|  |link:https://postgis.net/docs/ST_3DLength.html[ST_3DLength]  | link:https://h2gis.readthedocs.io/en/latest/ST_3DLength.html[ST_3DLength] |3dlength |  | 
+| geof:metricArea |  |  | |  | 
+| geof:metricLength |  |  | |  | 
+|  |  |  | geodesic length |  | 
+|  |  |  | geodesicarcarea |  | 
+|  |  |  | geodesicarcheight |  | 
+|  |  |  | geodesicarclength |  | 
+|  |  |  | geodesiccentralangle |  | 
+|  |  |  | geodesicchordlength |  | 
+|  |  |  | great circle length |  | 
+|  |  |  | linestringavgsegmentlength |  | 
+|  | link:https://postgis.net/docs/ST_Length_Spheroid.html[st_length_spheroid] |  | |  | 
+|  | st_length2d |  | |  | 
+|  | st_length2d_spheroid |  | |  | 
+|  | st_length3d_spheroid |  | |  | 
+|  |  |  | linestringminsegmentlength |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_SVF.html[st_svf] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_SunPosition.html[st_sunposition] | |  | 
+| geof:distance | st_distance | st_distance | distance | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html++[BRepExtrema_DistShapeShape] | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared distance)
+|  | link:https://postgis.net/docs/ST_DistanceCPA.html[st_distanceCPA] | | |  | 
+| geof:metricDistance |  |  | |  | 
+|  | link:https://postgis.net/docs/ST_3DDistance.html[ST_3DDistance] |  | 3ddistance |  | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) + link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html++[AABB_tree] (point to geometry)
+|  | link:https://postgis.net/docs/CG_Volume.html[CG_Volume] |  | | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (VolumeProperties)] (closed shapes) | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#ga1190f04c4b91b33cbb13f4f429c50005++[volume] (closed triangle meshes)
+|  | link:https://postgis.net/docs/ST_GeometricMedian.html[ST_GeometricMedian] |  | |  | 
+|  |  |  | abs |  | 
+|  |  |  | acos |  | 
+|  |  |  | asin |  | 
+|  |  |  | atan |  | 
+|  |  |  | atan2 |  | 
+|  | st_azimuth | st_azimuth | azimuth |  | 
+|  |  |  | ceil |  | 
+|  |  |  | ceiling |  | 
+|  |  |  | centimeter |  | 
+|  |  |  | circularity |  | 
+|  |  |  | cos |  | 
+|  |  |  | cot |  | 
+|  |  |  | curvosityindex |  | 
+|  |  |  | dd to dms |  | 
+|  |  |  | decimeter |  | 
+|  |  |  | degrees |  | 
+|  |  |  | distancewithin |  | 
+|  |  |  | dms to dd |  | 
+|  |  |  | downhillheight |  | 
+|  |  |  | exp |  | 
+|  | st_extent | st_extent | extent |  | 
+|  | link:https://postgis.net/docs/ST_3DExtent.html[ST_3DExtent] |  | | link:++https://occt3d.com/dev/doc/refman/html/class_bnd___box.html++[Bnd_Box] | link:++https://doc.cgal.org/latest/Principal_component_analysis/group__PkgPrincipalComponentAnalysisDbb.html#ga7674a40dcf2ee64bebc89d97bf801c1d++[bounding_box] (of points)
+|  |  |  | floor |  | 
+|  |  |  | frechetdistance |  | link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#gab0789ef2aabf03a767ffe99b31664656++[bounded_error_Frechet_distance] (interval enclosing the exact distance)
+|  |  |  | gcp_compute |  | 
+|  |  |  | geosmaximuminscribedcircle |  | 
+|  |  |  | geosminimumboundingcenter |  | 
+|  |  |  | geosminimumboundingcircle |  | link:++https://doc.cgal.org/latest/Bounding_volumes/classCGAL_1_1Min__circle__2.html++[Min_circle_2]
+|  |  |  | geosminimumboundingradius |  | 
+|  |  |  | geosminimumclearance |  | 
+|  |  |  | geosminimumclearanceline |  | 
+|  |  |  | geosminimumrotatedrectangle |  | 
+|  |  |  | geosminimumwidth |  | 
+|  |  |  | getlayerextent |  | 
+|  |  |  | getvirtualtableextent |  | 
+|  | st_hausdorffdistance |  | hausdorffdistance |  | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__distance__grp.html#ga035fdbf660615b036cb3f47f7997b739++[approximate_symmetric_Hausdorff_distance] (triangle meshes)
+|  | st_line_locate_point |  | line_locate_point |  | 
+|  | st_locate_along_measure |  | locatealongmeasure |  | 
+|  | st_locate_between_measures |  | locatebetweenmeasures |  | 
+|  | st_maxdistance | st_maxdistance | maxdistance |  | 
+|  | link:https://postgis.net/docs/ST_3DMaxDistance.html[3DMaxDistance] |  | 3dmaxdistance |  | 
+|  | st_shortestline | st_shortestline | shortestline |  | 
+|  | link:https://postgis.net/docs/ST_3DShortestLine.html[st_3dshortestline] |  | |  | 
+|  |  |  | updownheight |  | 
+|  |  |  | uphillheight |  | 
+|  |  | st_closestcoordinate | |  | 
+|  |  | st_furthestcoordinate | |  | 
+|  |  | st_locatealong | |  | 
+|  | st_longestline | st_longestline | |  | 
+|  | link:https://postgis.net/docs/ST_3DLongestLine.html[st_3DLongestLine] |  | |  | 
+|  | st_distance_sphere |  | |  | 
+|  | st_distance_spheroid |  | |  | 
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Surface_mesh_shortest_path/classCGAL_1_1Surface__mesh__shortest__path.html++[Surface_mesh_shortest_path] (geodesic distance on a mesh)
 |===
 
 === Count
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-| geof:numGeometries | link:https://postgis.net/docs/ST_NumGeometries.html[st_numgeometries] | st_numgeometries | numgeometries
-| geof:numPoints | st_numpoints | st_numpoints | numpoints
-|  | link:https://postgis.net/docs/ST_NumPatches.html[st_numpatches] |  | 
-| geof:numInteriorRing |  |  |
-| geof:numPatches |  |  |
-|  | link:https://postgis.net/docs/ST_LineSubstring.html[ST_NumCurves] |  |
-|  | link:https://postgis.net/docs/ST_NPoints.html[st_npoints] | st_npoints | npoints
-|  | link:https://postgis.net/docs/ST_NRings.html[st_nrings] |  | nrings
-|  | st_numinteriorring | st_numinteriorring | numinteriorring
-|  | st_numinteriorrings | st_numinteriorrings | numinteriorrings
-|  | link:https://postgis.net/docs/ST_LocateBetweenElevations.html[st_locatebetweenelevations] |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:numGeometries | link:https://postgis.net/docs/ST_NumGeometries.html[st_numgeometries] | st_numgeometries | numgeometries |  | 
+| geof:numPoints | st_numpoints | st_numpoints | numpoints |  | 
+|  | link:https://postgis.net/docs/ST_NumPatches.html[st_numpatches] |  | |  | 
+| geof:numInteriorRing |  |  | |  | 
+| geof:numPatches |  |  | |  | 
+|  | link:https://postgis.net/docs/ST_LineSubstring.html[ST_NumCurves] |  | |  | 
+|  | link:https://postgis.net/docs/ST_NPoints.html[st_npoints] | st_npoints | npoints |  | 
+|  | link:https://postgis.net/docs/ST_NRings.html[st_nrings] |  | nrings |  | 
+|  | st_numinteriorring | st_numinteriorring | numinteriorring |  | 
+|  | st_numinteriorrings | st_numinteriorrings | numinteriorrings |  | 
+|  | link:https://postgis.net/docs/ST_LocateBetweenElevations.html[st_locatebetweenelevations] |  | |  | 
 |===
 
 
 === Properties
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Is3D.html[st_is3d] | is3d
-| geof:x | link:https://postgis.net/docs/ST_X.html[st_x] | st_x | x
-| geof:maxX | link:https://postgis.net/docs/ST_XMax.html[st_xmax] | st_xmax |
-| geof:minX | link:https://postgis.net/docs/ST_XMin.html[st_xmin] | st_xmin |
-| geof:y | link:https://postgis.net/docs/ST_Y.html[st_y] | st_y | y
-| geof:maxY | link:https://postgis.net/docs/ST_YMax.html[st_ymax] | st_ymax |
-| geof:minY | link:https://postgis.net/docs/ST_YMin.html[st_ymin] | st_ymin |
-| geof:z | link:https://postgis.net/docs/ST_Z.html[st_z] | link:https://h2gis.readthedocs.io/en/latest/ST_Z.html[st_z] | z
-| geof:maxZ | link:https://postgis.net/docs/ST_ZMax.html[st_zmax] | link:https://h2gis.readthedocs.io/en/latest/ST_ZMax.html[st_zmax] | maxz
-| geof:minZ | link:https://postgis.net/docs/ST_ZMin.html[st_zmin] | link:https://h2gis.readthedocs.io/en/latest/ST_ZMin.html[st_zmin] | minz
-| geof:m | link:https://postgis.net/docs/ST_M.html[st_m] |link:https://h2gis.readthedocs.io/en/latest/ST_M.html[ST_M] | m
-| geof:centroid | st_centroid | st_centroid | centroid
-| geof:geometryN | st_geometryn | st_geometryn | geometryn
-| geof:getSRID | st_srid | st_srid | srid |
-| geof:isEmpty | st_isempty | st_isempty | isempty
-| geof:isSimple | link:https://postgis.net/docs/ST_IsSimple.html[st_issimple] | st_issimple | issimple
-| geof:endPoint | link:https://postgis.net/docs/ST_EndPoint.html[st_endpoint] | st_endpoint | endpoint
-| geof:exteriorRing | link:https://postgis.net/docs/ST_ExteriorRing.html[st_exteriorring] | st_exteriorring | exteriorring
-| geof:interiorRingN | link:https://postgis.net/docs/ST_InteriorRingN.html[st_interiorringn] | st_interiorringn | interiorringn
-| geof:isRing | st_isring | st_isring | isring
-| geof:pointN | link:https://postgis.net/docs/ST_PointN.html[st_pointn] | st_pointn | pointn
-| geof:startPoint | link:https://postgis.net/docs/ST_StartPoint.html[st_startpoint] | st_startpoint | startpoint
-| geof:easting |  |  |
-| geof:northing |  |  |
-| geof:isClosed | link:https://postgis.net/docs/ST_IsClosed.html[st_isclosed] | st_isclosed | isclosed
-|  | link:https://postgis.net/docs/CG_IsPlanar.html[CG_IsPlanar] |  | 
-|  | link:https://postgis.net/docs/CG_IsSolid.html[CG_IsSolid] |  | 
-|  | link:https://postgis.net/docs/ST_IsCollection.html[ST_IsCollection] |  | 
-|  |  |  | atm_determinant
-|  |  |  | atm_isinvertible
-|  |  |  | atm_isvalid
-|  |  |  | bufferoptions_getendcapstyle
-|  |  |  | bufferoptions_getjoinstyle
-|  |  |  | bufferoptions_getmitrelimit
-|  |  |  | bufferoptions_getquadrantsegments
-|  |  |  | checkwithoutrowid
-|  |  |  | checkspatialindex
-|  |  |  | checkspatialmetadata
-|  | link:https://postgis.net/docs/ST_CoordDim.html[st_coorddim] | st_coorddim | coorddimension
-|  | st_dimension | st_dimension | dimension
-|  |  |  | gcp_isvalid
-|  | st_geohash |  | geohash
-|  | link:https://postgis.net/docs/GeometryType.html[Geometrytype] |  | geometrytype
-|  |  |  | getdecimalprecision
-|  |  |  | getgpkgamphibiousmode
-|  |  |  | getgpkgmode
-|  |  |  | getisometadataid
-|  |  |  | getpointindex
-|  |  |  | gpkg_isassignable
-|  |  |  | gpkggetimagetype
-|  |  |  | gpkggetnormalrow
-|  |  |  | gpkggetnormalzoom
-|  |  |  | hasepsg
-|  |  |  | hasfreexl
-|  |  |  | hasgcp
-|  |  |  | hasgeocallbacks
-|  |  |  | hasgeopackage
-|  |  |  | hasgeos
-|  |  |  | hasgeos3100
-|  |  |  | hasgeos3110
-|  |  |  | hasgeosadvanced
-|  |  |  | hasgeosonlyreentrant
-|  |  |  | hasgeosreentrant
-|  |  |  | hasgeostrunk
-|  |  |  | hasiconv
-|  |  |  | hasknn
-|  |  |  | haslibxml2
-|  |  |  | hasmathsql
-|  |  |  | hasminizip
-|  |  |  | hasproj
-|  |  |  | hasproj6
-|  |  |  | hasrouting
-|  |  |  | hasrttopo
-|  |  |  | hastopology
-|  |  |  | isgeometryblob
-|  |  |  | iscompressedgeometryblob
-|  |  |  | ismeasured
-|  |link:https://postgis.net/docs/ST_IsPolygonCCW.html[ST_IsPolygonCCW]  |  | ispolygonccw
-|  | link:https://postgis.net/docs/ST_IsPolygonCW.html[ST_IsPolygonCW] |  | ispolygoncw
-|  | st_isvalid | st_isvalid | isvalid
-|  | link:https://postgis.net/docs/ST_IsValidTrajectory.html[st_IsValidTrajectory] | |
-|  |  | st_isvaliddetail | isvaliddetail
-|  | st_isvalidreason | st_isvalidreason | isvalidreason
-|  |  |  | isvalidtrajectory
-|  |  |  | maxm
-|  |  |  | mbrmaxx
-|  |  |  | mbrmaxy
-|  |  |  | mbrminx
-|  |  |  | mbrminy
-|  |  |  | minm
-|  | link:https://postgis.net/docs/ST_NDims.html[st_ndims] |  | ndims
-|  |  |  | selfintersections
-|  |  | st_compactnessratio |
-|  | st_geometrytype | st_geometrytype |
-|  |  | st_geometrytypecode |
-|  |  | st_holes |
-|  |  | st_isrectangle |
-|  | link:https://postgis.net/docs/Box3D.html[box3d] |  |
-|  | link:https://postgis.net/docs/ST_CurveN.html[st_curveN] |  |
-|  | st_estimated_extent |  |
-|  | st_extent3d |  |
-|  | link:https://postgis.net/docs/ST_HasArc.html[st_hasarc] |  |
-|  | link:https://postgis.net/docs/ST_HasM.html[st_hasM] |  |
-|  | link:https://postgis.net/docs/ST_HasZ.html[st_hasZ] |  |
-|  | st_summary |  |
-|  | link:https://postgis.net/docs/ST_Zmflag.html[st_zmflag] |  |
-
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Is3D.html[st_is3d] | is3d |  | 
+| geof:x | link:https://postgis.net/docs/ST_X.html[st_x] | st_x | x |  | 
+| geof:maxX | link:https://postgis.net/docs/ST_XMax.html[st_xmax] | st_xmax | |  | 
+| geof:minX | link:https://postgis.net/docs/ST_XMin.html[st_xmin] | st_xmin | |  | 
+| geof:y | link:https://postgis.net/docs/ST_Y.html[st_y] | st_y | y |  | 
+| geof:maxY | link:https://postgis.net/docs/ST_YMax.html[st_ymax] | st_ymax | |  | 
+| geof:minY | link:https://postgis.net/docs/ST_YMin.html[st_ymin] | st_ymin | |  | 
+| geof:z | link:https://postgis.net/docs/ST_Z.html[st_z] | link:https://h2gis.readthedocs.io/en/latest/ST_Z.html[st_z] | z |  | 
+| geof:maxZ | link:https://postgis.net/docs/ST_ZMax.html[st_zmax] | link:https://h2gis.readthedocs.io/en/latest/ST_ZMax.html[st_zmax] | maxz |  | 
+| geof:minZ | link:https://postgis.net/docs/ST_ZMin.html[st_zmin] | link:https://h2gis.readthedocs.io/en/latest/ST_ZMin.html[st_zmin] | minz |  | 
+| geof:m | link:https://postgis.net/docs/ST_M.html[st_m] |link:https://h2gis.readthedocs.io/en/latest/ST_M.html[ST_M] | m |  | 
+| geof:centroid | st_centroid | st_centroid | centroid | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp] + link:++https://occt3d.com/dev/doc/refman/html/class_g_prop___g_props.html++[GProp_GProps] (centre of mass) | link:++https://doc.cgal.org/latest/Kernel_23/group__centroid__grp.html++[centroid] (points, triangles, tetrahedra) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gae1b5dbd88bbd5b58517e685ee4e0172c++[centroid] (closed triangle mesh)
+| geof:geometryN | st_geometryn | st_geometryn | geometryn |  | 
+| geof:getSRID | st_srid | st_srid | srid |  | 
+| geof:isEmpty | st_isempty | st_isempty | isempty |  | 
+| geof:isSimple | link:https://postgis.net/docs/ST_IsSimple.html[st_issimple] | st_issimple | issimple |  | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html#ab7de18b12db6bf7f02a5dc9a419635ee++[Polygon_2::is_simple] (2D) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga28affb9bdf1b38765479609084cd1e94++[does_self_intersect] (triangle meshes)
+| geof:endPoint | link:https://postgis.net/docs/ST_EndPoint.html[st_endpoint] | st_endpoint | endpoint |  | 
+| geof:exteriorRing | link:https://postgis.net/docs/ST_ExteriorRing.html[st_exteriorring] | st_exteriorring | exteriorring |  | 
+| geof:interiorRingN | link:https://postgis.net/docs/ST_InteriorRingN.html[st_interiorringn] | st_interiorringn | interiorringn |  | 
+| geof:isRing | st_isring | st_isring | isring |  | 
+| geof:pointN | link:https://postgis.net/docs/ST_PointN.html[st_pointn] | st_pointn | pointn |  | 
+| geof:startPoint | link:https://postgis.net/docs/ST_StartPoint.html[st_startpoint] | st_startpoint | startpoint |  | 
+| geof:easting |  |  | |  | 
+| geof:northing |  |  | |  | 
+| geof:isClosed | link:https://postgis.net/docs/ST_IsClosed.html[st_isclosed] | st_isclosed | isclosed | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep___tool.html#a1549736105619ed89c278cdcb40a1fd4++[BRep_Tool::IsClosed] (edges, wires, shells) | link:++https://doc.cgal.org/latest/BGL/group__PkgBGLHelperFct.html#gae04c8044cf1eee6a84baa5b79ab99fef++[is_closed] (meshes without border edges)
+|  | link:https://postgis.net/docs/CG_IsPlanar.html[CG_IsPlanar] |  | | link:++https://occt3d.com/dev/doc/refman/html/class_geom_lib___is_planar_surface.html++[GeomLib_IsPlanarSurface] (Geom_Surface, tolerance-based) | 
+|  | link:https://postgis.net/docs/CG_IsSolid.html[CG_IsSolid] |  | |  | link:++https://doc.cgal.org/latest/BGL/group__PkgBGLHelperFct.html#gae04c8044cf1eee6a84baa5b79ab99fef++[is_closed] + link:++https://doc.cgal.org/latest/PMP_Mesh_repair/group__PMP__orientation__grp.html#ga2fab7b3c952c86de66de2fef9fe83d74++[does_bound_a_volume] (closed triangle meshes)
+|  | link:https://postgis.net/docs/ST_IsCollection.html[ST_IsCollection] |  | |  | 
+|  |  |  | atm_determinant |  | 
+|  |  |  | atm_isinvertible |  | 
+|  |  |  | atm_isvalid |  | 
+|  |  |  | bufferoptions_getendcapstyle |  | 
+|  |  |  | bufferoptions_getjoinstyle |  | 
+|  |  |  | bufferoptions_getmitrelimit |  | 
+|  |  |  | bufferoptions_getquadrantsegments |  | 
+|  |  |  | checkwithoutrowid |  | 
+|  |  |  | checkspatialindex |  | 
+|  |  |  | checkspatialmetadata |  | 
+|  | link:https://postgis.net/docs/ST_CoordDim.html[st_coorddim] | st_coorddim | coorddimension |  | 
+|  | st_dimension | st_dimension | dimension |  | 
+|  |  |  | gcp_isvalid |  | 
+|  | st_geohash |  | geohash |  | 
+|  | link:https://postgis.net/docs/GeometryType.html[Geometrytype] |  | geometrytype |  | 
+|  |  |  | getdecimalprecision |  | 
+|  |  |  | getgpkgamphibiousmode |  | 
+|  |  |  | getgpkgmode |  | 
+|  |  |  | getisometadataid |  | 
+|  |  |  | getpointindex |  | 
+|  |  |  | gpkg_isassignable |  | 
+|  |  |  | gpkggetimagetype |  | 
+|  |  |  | gpkggetnormalrow |  | 
+|  |  |  | gpkggetnormalzoom |  | 
+|  |  |  | hasepsg |  | 
+|  |  |  | hasfreexl |  | 
+|  |  |  | hasgcp |  | 
+|  |  |  | hasgeocallbacks |  | 
+|  |  |  | hasgeopackage |  | 
+|  |  |  | hasgeos |  | 
+|  |  |  | hasgeos3100 |  | 
+|  |  |  | hasgeos3110 |  | 
+|  |  |  | hasgeosadvanced |  | 
+|  |  |  | hasgeosonlyreentrant |  | 
+|  |  |  | hasgeosreentrant |  | 
+|  |  |  | hasgeostrunk |  | 
+|  |  |  | hasiconv |  | 
+|  |  |  | hasknn |  | 
+|  |  |  | haslibxml2 |  | 
+|  |  |  | hasmathsql |  | 
+|  |  |  | hasminizip |  | 
+|  |  |  | hasproj |  | 
+|  |  |  | hasproj6 |  | 
+|  |  |  | hasrouting |  | 
+|  |  |  | hasrttopo |  | 
+|  |  |  | hastopology |  | 
+|  |  |  | isgeometryblob |  | 
+|  |  |  | iscompressedgeometryblob |  | 
+|  |  |  | ismeasured |  | 
+|  |link:https://postgis.net/docs/ST_IsPolygonCCW.html[ST_IsPolygonCCW]  |  | ispolygonccw |  | 
+|  | link:https://postgis.net/docs/ST_IsPolygonCW.html[ST_IsPolygonCW] |  | ispolygoncw |  | 
+|  | st_isvalid | st_isvalid | isvalid | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_check___analyzer.html++[BRepCheck_Analyzer] (OCC validity, not OGC validity) | 
+|  | link:https://postgis.net/docs/ST_IsValidTrajectory.html[st_IsValidTrajectory] | | |  | 
+|  |  | st_isvaliddetail | isvaliddetail |  | 
+|  | st_isvalidreason | st_isvalidreason | isvalidreason |  | 
+|  |  |  | isvalidtrajectory |  | 
+|  |  |  | maxm |  | 
+|  |  |  | mbrmaxx |  | 
+|  |  |  | mbrmaxy |  | 
+|  |  |  | mbrminx |  | 
+|  |  |  | mbrminy |  | 
+|  |  |  | minm |  | 
+|  | link:https://postgis.net/docs/ST_NDims.html[st_ndims] |  | ndims |  | 
+|  |  |  | selfintersections |  | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga6c5bed399d14ddbba820ce50d3145712++[self_intersections] (intersecting face pairs of triangle meshes)
+|  |  | st_compactnessratio | |  | 
+|  | st_geometrytype | st_geometrytype | |  | 
+|  |  | st_geometrytypecode | |  | 
+|  |  | st_holes | |  | 
+|  |  | st_isrectangle | |  | 
+|  | link:https://postgis.net/docs/Box3D.html[box3d] |  | |  | 
+|  | link:https://postgis.net/docs/ST_CurveN.html[st_curveN] |  | |  | 
+|  | st_estimated_extent |  | |  | 
+|  | st_extent3d |  | |  | 
+|  | link:https://postgis.net/docs/ST_HasArc.html[st_hasarc] |  | |  | 
+|  | link:https://postgis.net/docs/ST_HasM.html[st_hasM] |  | |  | 
+|  | link:https://postgis.net/docs/ST_HasZ.html[st_hasZ] |  | |  | 
+|  | st_summary |  | |  | 
+|  | link:https://postgis.net/docs/ST_Zmflag.html[st_zmflag] |  | |  | 
 |===
 
 === Topography
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Drape.html[st_drape] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleAspect.html[st_triangleaspect] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleContouring.html[st_trianglecontouring] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleDirection.html[st_triangledirection] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleSlope.html[st_triangleslope] |
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Voronoi.html[st_voronoi] |
-|  | link:https://postgis.net/docs/CG_ApproximateMedialAxis.html[CG_ApproximateMedialAxis]  | | 
-|  | link:https://postgis.net/docs/CG_Orientation.html[CG_Orientation] |  | 
-|  | link:https://postgis.net/docs/CG_StraightSkeleton.html[CG_StraightSkeleton] |  | 
-|  | link:https://postgis.net/docs/CG_Visibility.html[CG_Visibility] |  | 
-|  |  |  | geoslargestemptycircle
-|  | link:https://postgis.net/docs/ST_MemSize.html[st_mem_size] |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Drape.html[st_drape] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleAspect.html[st_triangleaspect] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleContouring.html[st_trianglecontouring] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleDirection.html[st_triangledirection] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_TriangleSlope.html[st_triangleslope] | |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Voronoi.html[st_voronoi] | |  | link:++https://doc.cgal.org/latest/Voronoi_diagram_2/classCGAL_1_1Voronoi__diagram__2.html++[Voronoi_diagram_2] (2D; unbounded cells)
+|  | link:https://postgis.net/docs/CG_ApproximateMedialAxis.html[CG_ApproximateMedialAxis]  | | |  | 
+|  | link:https://postgis.net/docs/CG_Orientation.html[CG_Orientation] |  | |  | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#gad1cb4044f1c59db27c1a06cb47957acb++[orientation_2] + link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html#a1347a73f2e798a074618834cf40dd72a++[Polygon_2::orientation] (simple 2D polygons)
+|  | link:https://postgis.net/docs/CG_StraightSkeleton.html[CG_StraightSkeleton] |  | |  | link:++https://doc.cgal.org/latest/Straight_skeleton_2/group__PkgStraightSkeleton2SkeletonFunctions.html#gae1eec4fe2422502d32906f11306a4979++[create_interior_straight_skeleton_2]
+|  | link:https://postgis.net/docs/CG_Visibility.html[CG_Visibility] |  | |  | link:++https://doc.cgal.org/latest/Visibility_2/classCGAL_1_1Triangular__expansion__visibility__2.html++[Triangular_expansion_visibility_2] + link:++https://doc.cgal.org/latest/Visibility_2/classCGAL_1_1Simple__polygon__visibility__2.html++[Simple_polygon_visibility_2] (2D)
+|  |  |  | geoslargestemptycircle |  | 
+|  | link:https://postgis.net/docs/ST_MemSize.html[st_mem_size] |  | |  | 
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Surface_mesh_skeletonization/group__PkgSurfaceMeshSkeletonizationRef.html#gaf4b49adaa500340ce11630f91b320aec++[extract_mean_curvature_flow_skeleton] (3D curve skeleton of a closed triangle mesh)
 |===
 
 === Triangulation
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite
-
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_ConstrainedDelaunay.html[st_constraineddelaunay] | constraineddelaunaytriangulation
-|  | link:https://postgis.net/docs/ST_DelaunayTriangles.html[st_DelaunayTriangles] |  | 
-|  | link:https://postgis.net/docs/CG_ConstrainedDelaunayTriangles.html[CG_ConstrainedDelaunayTriangles] |  | 
-|  |  |  | delaunaytriangulation
-|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Delaunay.html[st_delaunay] | 
-|  | link:https://postgis.net/docs/CG_3DAlphaWrapping.html[CG_AlphaWrapping] |  | 
-
+ | OpenCASCADE | CGAL
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_ConstrainedDelaunay.html[st_constraineddelaunay] | constraineddelaunaytriangulation |  | 
+|  | link:https://postgis.net/docs/ST_DelaunayTriangles.html[st_DelaunayTriangles] |  | |  | link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Delaunay__triangulation__2.html++[Delaunay_triangulation_2] (2D)
+|  | link:https://postgis.net/docs/CG_ConstrainedDelaunayTriangles.html[CG_ConstrainedDelaunayTriangles] |  | |  | link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Constrained__Delaunay__triangulation__2.html++[Constrained_Delaunay_triangulation_2] (2D)
+|  |  |  | delaunaytriangulation |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Delaunay.html[st_delaunay] | |  | 
+|  | link:https://postgis.net/docs/CG_3DAlphaWrapping.html[CG_AlphaWrapping] |  | |  | link:++https://doc.cgal.org/latest/Alpha_wrap_3/group__AW3__free__functions__grp.html++[alpha_wrap_3] + link:++https://doc.cgal.org/latest/Alpha_wrap_2/group__AW2__free__functions__grp.html#ga7e2ae861d59c90de87d27ceb6197a4f2++[alpha_wrap_2]
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Triangulation_3/classCGAL_1_1Delaunay__triangulation__3.html++[Delaunay_triangulation_3]
+|  |  |  |  |  | link:++https://doc.cgal.org/latest/Constrained_triangulation_3/classCGAL_1_1Conforming__constrained__Delaunay__triangulation__3.html++[Conforming_constrained_Delaunay_triangulation_3]
 |===
 
 
@@ -747,194 +759,194 @@ multipointfromwkb"
 
 === Export/import
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-|  |  |  | exportdbf
-|  |  |  | exportdxf
-|  |  |  | exportgeojson2
-|  |  |  | exportkml
-|  |  |  | exportshp
-|  |  |  | importdbf
-|  |  |  | importdxf
-|  |  |  | importdxffromdir
-|  |  |  | importgeojson
-|  |  |  | importshp
-|  |  |  | importwfs
-|  |  |  | importxls
-|  |  |  | importzipdbf
-|  |  |  | importzipshp
-|  |  |  | initfdospatialmetadata
-|  |  |  | initspatialmetadata
-|  |  |  | initspatialmetadatafull
-|  |  |  | insertepsgsrid
-|  |  |  | topogeo_exporttopolayer
-|  |  |  | topogeo_fromgeotable
-|  |  |  | topogeo_fromgeotableext
-|  |  |  | topogeo_fromgeotablenoface
-|  |  |  | topogeo_fromgeotablenofaceext
-|  |  |  | topogeo_togeotable
-|  |  |  | topogeo_togeotablegeneralize
-|  |  |  | toponet_fromgeotable
-|  |  |  | toponet_togeotable
-|  |  |  | toponet_togeotablegeneralize
-|  | find_srid |  |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | exportdbf |  | 
+|  |  |  | exportdxf |  | 
+|  |  |  | exportgeojson2 |  | 
+|  |  |  | exportkml |  | 
+|  |  |  | exportshp |  | 
+|  |  |  | importdbf |  | 
+|  |  |  | importdxf |  | 
+|  |  |  | importdxffromdir |  | 
+|  |  |  | importgeojson |  | 
+|  |  |  | importshp |  | 
+|  |  |  | importwfs |  | 
+|  |  |  | importxls |  | 
+|  |  |  | importzipdbf |  | 
+|  |  |  | importzipshp |  | 
+|  |  |  | initfdospatialmetadata |  | 
+|  |  |  | initspatialmetadata |  | 
+|  |  |  | initspatialmetadatafull |  | 
+|  |  |  | insertepsgsrid |  | 
+|  |  |  | topogeo_exporttopolayer |  | 
+|  |  |  | topogeo_fromgeotable |  | 
+|  |  |  | topogeo_fromgeotableext |  | 
+|  |  |  | topogeo_fromgeotablenoface |  | 
+|  |  |  | topogeo_fromgeotablenofaceext |  | 
+|  |  |  | topogeo_togeotable |  | 
+|  |  |  | topogeo_togeotablegeneralize |  | 
+|  |  |  | toponet_fromgeotable |  | 
+|  |  |  | toponet_togeotable |  | 
+|  |  |  | toponet_togeotablegeneralize |  | 
+|  | find_srid |  | |  | 
 |===
 
 === Other
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
-|  |  |  | autofdostart
-|  |  |  | autofdostop
-|  |  |  | autogpkgstart
-|  |  |  | autogpkgstop
-|  |  |  | check_strict_sql_quoting
-|  |  |  | checkduplicaterows
-|  |  |  | checkgeopackagemetadata
-|  |  |  | checkshadowedrowid
-|  |  |  | clonetable
-|  |  |  | countunsafetriggers
-|  |  |  | createclonedtable
-|  |  |  | createisometadatatables
-|  |  |  | creatembrcache
-|  |  |  | createmetacatalogtables
-|  |  |  | createmissingrasterlite2columns
-|  |  |  | createmissingsystemtables
-|  |  |  | createrastercoveragestable
-|  |  |  | createrouting
-|  |  |  | createrouting_getlasterror
-|  |  |  | createspatialindex
-|  |  |  | createstylingtables
-|  |  |  | createtemporaryspatialindex
-|  |  |  | createtopotables
-|  |  |  | createuuid
-|  |  |  | createvectorcoveragestables
-|  |  |  | decodeurl
-|  |  |  | dirnamefrompath
-|  |  |  | disablegpkgamphibiousmode
-|  |  |  | disablegpkgmode
-|  |  |  | disablepause
-|  |  |  | disablespatialindex
-|  |  |  | disabletinypoint
-|  |  |  | droptable
-|  |  |  | enablegpkgamphibiousmode
-|  |  |  | enablegpkgmode
-|  |  |  | enablepause
-|  |  |  | enabletinypoint
-|  |  |  | encodeurl
-|  |  |  | eval
-|  |  |  | fileextfrompath
-|  |  |  | filenamefrompath
-|  |  |  | freexl_version
-|  |  |  | fullfilenamefrompat
-|  |  |  | geos_version
-|  |  |  | getcuttermessage
-|  |  |  | getdbobjectscope
-|  |  |  | getlastnetworkexception
-|  |  |  | getlasttopologyexception
-|  |  |  | getmimetype
-|  |  |  | gpkgcreatebasetables
-|  |  |  | gpkgcreatetilestable
-|  |  |  | gpkgcreatetileszoomlevel
-|  |  |  | indian chain
-|  |  |  | indian foot
-|  |  |  | indian yard
-|  |  |  | international chain
-|  |  |  | international fathom
-|  |  |  | international foot
-|  |  |  | international inch
-|  |  |  | international link
-|  |  |  | international nautical mile
-|  |  |  | international statute mile
-|  |  |  | international yard
-|  |  |  | invalidatelayerstatistics
-|  |  |  | isdecimalnumber
-|  |  |  | isexifblob
-|  |  |  | isexifgpsblob
-|  |  |  | isgifblob
-|  |  |  | isinteger
-|  |  |  | isjp2blob
-|  |  |  | isjpegblob
-|  |  |  | islowascii
-|  |  |  | isnumber
-|  |  |  | ispauseenabled
-|  |  |  | ispdfblob
-|  |  |  | ispngblob
-|  |  |  | istiffblob
-|  |  |  | istinypointblob
-|  |  |  | istinypointenabled
-|  |  |  | isvalidgpb
-|  |  |  | iswebpblob
-|  |  |  | iszipblob
-|  |  |  | kilometer
-|  |  |  | libxml2_version
-|  |  |  | ln
-|  |  |  | log
-|  |  |  | log10
-|  |  |  | log2
-|  |  |  | makestringlist
-|  |  |  | md5checksum
-|  |  |  | md5totalchecksum
-|  |  |  | millimeter
-|  |  |  | pause
-|  |  |  | pi
-|  |  |  | pow
-|  |  |  | power
-|  |  |  | proj_getdatabasepath
-|  |  |  | proj_guesssridfromshp
-|  |  |  | proj_guesssridfromwkt
-|  |  |  | proj_guesssridfromzipshp
-|  |  |  | proj_setdatabasepath
-|  |  |  | proj_version
-|  |  |  | radians
-|  |  |  | rebuildgeometrytriggers
-|  |  |  | recoverfdogeometrycolumn
-|  |  |  | recovergeometrycolumn
-|  |  |  | recoverspatialindex
-|  |  |  | recreateisometarefstriggers
-|  |  |  | recreaterastercoveragestriggers
-|  |  |  | recreatestylingtriggers
-|  |  |  | recreatetopotriggers
-|  |  |  | recreatevectorcoveragestriggers
-|  |  |  | registerdatalicense
-|  |  |  | registerisometadata
-|  |  |  | registervirtualgeometry
-|  |  |  | removeduplicaterows
-|  |  |  | removeextraspaces
-|  |  |  | renamecolumn
-|  |  |  | renamedatalicense
-|  |  |  | renametable
-|  |  |  | rl2_mapconfigurationabstractn
-|  |  |  | rl2_mapconfigurationnamen
-|  |  |  | rl2_mapconfigurationtitlen
-|  |  |  | rl2_nummapconfigurations
-|  |  |  | rl2_registermapconfiguration
-|  |  |  | rl2_reloadmapconfiguration
-|  |  |  | rl2_unregistermapconfiguration
-|  |  |  | rttopo_version
-|  |  |  | sequence_currval
-|  |  |  | sequence_lastval
-|  |  |  | sequence_nextval
-|  |  |  | sequence_setval
-|  |  |  | setdatalicenseurl
-|  |  |  | sign
-|  |  |  | sin
-|  |  |  | spatialite_target_cpu
-|  |  |  | spatialite_version
-|  |  |  | sqrt
-|  |  |  | stddev_pop
-|  |  |  | stddev_samp
-|  |  |  | tan
-|  |  |  | u.s. chain
-|  |  |  | u.s. foot
-|  |  |  | u.s. inch
-|  |  |  | u.s. statute mile
-|  |  |  | u.s. yard
-|  |  |  | unregisterdatalicense
-|  |  |  | upgradegeometrytriggers
-|  |  |  | var_pop
-|  |  |  | var_samp
-|  | st_accum | st_accum |
-|  |  | st_googlemaplink |
-|  |  | st_osmmaplink |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | autofdostart |  | 
+|  |  |  | autofdostop |  | 
+|  |  |  | autogpkgstart |  | 
+|  |  |  | autogpkgstop |  | 
+|  |  |  | check_strict_sql_quoting |  | 
+|  |  |  | checkduplicaterows |  | 
+|  |  |  | checkgeopackagemetadata |  | 
+|  |  |  | checkshadowedrowid |  | 
+|  |  |  | clonetable |  | 
+|  |  |  | countunsafetriggers |  | 
+|  |  |  | createclonedtable |  | 
+|  |  |  | createisometadatatables |  | 
+|  |  |  | creatembrcache |  | 
+|  |  |  | createmetacatalogtables |  | 
+|  |  |  | createmissingrasterlite2columns |  | 
+|  |  |  | createmissingsystemtables |  | 
+|  |  |  | createrastercoveragestable |  | 
+|  |  |  | createrouting |  | 
+|  |  |  | createrouting_getlasterror |  | 
+|  |  |  | createspatialindex |  | 
+|  |  |  | createstylingtables |  | 
+|  |  |  | createtemporaryspatialindex |  | 
+|  |  |  | createtopotables |  | 
+|  |  |  | createuuid |  | 
+|  |  |  | createvectorcoveragestables |  | 
+|  |  |  | decodeurl |  | 
+|  |  |  | dirnamefrompath |  | 
+|  |  |  | disablegpkgamphibiousmode |  | 
+|  |  |  | disablegpkgmode |  | 
+|  |  |  | disablepause |  | 
+|  |  |  | disablespatialindex |  | 
+|  |  |  | disabletinypoint |  | 
+|  |  |  | droptable |  | 
+|  |  |  | enablegpkgamphibiousmode |  | 
+|  |  |  | enablegpkgmode |  | 
+|  |  |  | enablepause |  | 
+|  |  |  | enabletinypoint |  | 
+|  |  |  | encodeurl |  | 
+|  |  |  | eval |  | 
+|  |  |  | fileextfrompath |  | 
+|  |  |  | filenamefrompath |  | 
+|  |  |  | freexl_version |  | 
+|  |  |  | fullfilenamefrompat |  | 
+|  |  |  | geos_version |  | 
+|  |  |  | getcuttermessage |  | 
+|  |  |  | getdbobjectscope |  | 
+|  |  |  | getlastnetworkexception |  | 
+|  |  |  | getlasttopologyexception |  | 
+|  |  |  | getmimetype |  | 
+|  |  |  | gpkgcreatebasetables |  | 
+|  |  |  | gpkgcreatetilestable |  | 
+|  |  |  | gpkgcreatetileszoomlevel |  | 
+|  |  |  | indian chain |  | 
+|  |  |  | indian foot |  | 
+|  |  |  | indian yard |  | 
+|  |  |  | international chain |  | 
+|  |  |  | international fathom |  | 
+|  |  |  | international foot |  | 
+|  |  |  | international inch |  | 
+|  |  |  | international link |  | 
+|  |  |  | international nautical mile |  | 
+|  |  |  | international statute mile |  | 
+|  |  |  | international yard |  | 
+|  |  |  | invalidatelayerstatistics |  | 
+|  |  |  | isdecimalnumber |  | 
+|  |  |  | isexifblob |  | 
+|  |  |  | isexifgpsblob |  | 
+|  |  |  | isgifblob |  | 
+|  |  |  | isinteger |  | 
+|  |  |  | isjp2blob |  | 
+|  |  |  | isjpegblob |  | 
+|  |  |  | islowascii |  | 
+|  |  |  | isnumber |  | 
+|  |  |  | ispauseenabled |  | 
+|  |  |  | ispdfblob |  | 
+|  |  |  | ispngblob |  | 
+|  |  |  | istiffblob |  | 
+|  |  |  | istinypointblob |  | 
+|  |  |  | istinypointenabled |  | 
+|  |  |  | isvalidgpb |  | 
+|  |  |  | iswebpblob |  | 
+|  |  |  | iszipblob |  | 
+|  |  |  | kilometer |  | 
+|  |  |  | libxml2_version |  | 
+|  |  |  | ln |  | 
+|  |  |  | log |  | 
+|  |  |  | log10 |  | 
+|  |  |  | log2 |  | 
+|  |  |  | makestringlist |  | 
+|  |  |  | md5checksum |  | 
+|  |  |  | md5totalchecksum |  | 
+|  |  |  | millimeter |  | 
+|  |  |  | pause |  | 
+|  |  |  | pi |  | 
+|  |  |  | pow |  | 
+|  |  |  | power |  | 
+|  |  |  | proj_getdatabasepath |  | 
+|  |  |  | proj_guesssridfromshp |  | 
+|  |  |  | proj_guesssridfromwkt |  | 
+|  |  |  | proj_guesssridfromzipshp |  | 
+|  |  |  | proj_setdatabasepath |  | 
+|  |  |  | proj_version |  | 
+|  |  |  | radians |  | 
+|  |  |  | rebuildgeometrytriggers |  | 
+|  |  |  | recoverfdogeometrycolumn |  | 
+|  |  |  | recovergeometrycolumn |  | 
+|  |  |  | recoverspatialindex |  | 
+|  |  |  | recreateisometarefstriggers |  | 
+|  |  |  | recreaterastercoveragestriggers |  | 
+|  |  |  | recreatestylingtriggers |  | 
+|  |  |  | recreatetopotriggers |  | 
+|  |  |  | recreatevectorcoveragestriggers |  | 
+|  |  |  | registerdatalicense |  | 
+|  |  |  | registerisometadata |  | 
+|  |  |  | registervirtualgeometry |  | 
+|  |  |  | removeduplicaterows |  | 
+|  |  |  | removeextraspaces |  | 
+|  |  |  | renamecolumn |  | 
+|  |  |  | renamedatalicense |  | 
+|  |  |  | renametable |  | 
+|  |  |  | rl2_mapconfigurationabstractn |  | 
+|  |  |  | rl2_mapconfigurationnamen |  | 
+|  |  |  | rl2_mapconfigurationtitlen |  | 
+|  |  |  | rl2_nummapconfigurations |  | 
+|  |  |  | rl2_registermapconfiguration |  | 
+|  |  |  | rl2_reloadmapconfiguration |  | 
+|  |  |  | rl2_unregistermapconfiguration |  | 
+|  |  |  | rttopo_version |  | 
+|  |  |  | sequence_currval |  | 
+|  |  |  | sequence_lastval |  | 
+|  |  |  | sequence_nextval |  | 
+|  |  |  | sequence_setval |  | 
+|  |  |  | setdatalicenseurl |  | 
+|  |  |  | sign |  | 
+|  |  |  | sin |  | 
+|  |  |  | spatialite_target_cpu |  | 
+|  |  |  | spatialite_version |  | 
+|  |  |  | sqrt |  | 
+|  |  |  | stddev_pop |  | 
+|  |  |  | stddev_samp |  | 
+|  |  |  | tan |  | 
+|  |  |  | u.s. chain |  | 
+|  |  |  | u.s. foot |  | 
+|  |  |  | u.s. inch |  | 
+|  |  |  | u.s. statute mile |  | 
+|  |  |  | u.s. yard |  | 
+|  |  |  | unregisterdatalicense |  | 
+|  |  |  | upgradegeometrytriggers |  | 
+|  |  |  | var_pop |  | 
+|  |  |  | var_samp |  | 
+|  | st_accum | st_accum | |  | 
+|  |  | st_googlemaplink | |  | 
+|  |  | st_osmmaplink | |  | 
 |===
 
 

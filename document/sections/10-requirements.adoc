@@ -3,6 +3,7 @@
 This section provides an overview of feedback received on the current version of the GeoSPARQL standard (version 1.1) regarding 3D usage. 
 It helps to identify some of the barriers to use, and to outline requirements that have not been addressed that may encourage greater uptake.
 
+[[ext_1]]
 === Extension {counter:ext}: 3D representations
 
 **GitHub Issue URI**
@@ -40,6 +41,7 @@ image::../figures/LBD_Server_GUI.png[align="center"]
 - OntoBREP
 - LBD Server/IFC2LBD
 
+[[ext_2]]
 === Extension {counter:ext}: Topological relations of 3D geometries
 
 **GitHub Issue URI**
@@ -147,6 +149,7 @@ image::../figures/Topological_relations_3D.png[align="center"]
 - Topological Relationships and Their Use 
 - Extension of RCC*-9 to Complex and Three-Dimensional Features and Its Reasoning System
 
+[[ext_3]]
 === Extension {counter:ext}: Directional relations of 3D geometries
 
 **GitHub Issue URI**
@@ -159,7 +162,7 @@ Semantic improvement
 
 **Description**
 
-Topological relations describe the relationships between objects independently of perspective. 
+Topological relations describe the relationships between objects independently of rotation, translation or change of coordinate axes. 
 Relative directional relations, on the other hand, describe relationships between objects that depend on a reference frame or viewpoint. 
 Directional relationships distinguishes different perspectives
 
@@ -167,15 +170,13 @@ Directional relationships distinguishes different perspectives
 - object-centered, intrisic perspective (object orientation as reference frame)
 - extrinsic, external perspective (universal reference systems like gravity vector, coordinate systems, axes, linear reference elements)
 
-In 2D, relations such as left of, above (north of), and beside are often sufficient. In 3D, additional relations become relevant, such as above (on top of)/below and in front of/behind.
+Directional spatial relations exist, as well as topological relations in 2D and 3D whereby the dimension influences the degrees of freedom but not the concept.
 
-Relative directional relations can also provide context in 2D, but many spatial situations can already be described using topology (e.g., inside, touching, overlapping). 
-In 3D environments, however, directional relations become more important because height and depth introduce additional dimensions that cannot be distinguished by topology alone.
+However, due to the additional degree of freedom in 3D environment directional relations become more important and for most use cases, topological relations alone are too imprecise. This effect is further amplified when describing spatial relationships between elements that differ greatly in size.
 
-For example, describing that a "damage location is underneath a bridge deck" requires both a topological relation (e.g., a 3D contains relation) 
-and a relative directional relation (e.g., below).
-
-This combination of relative location and topological relations has been described by Anne Göbels and Jakob Beetz in the Reloc ontology. https://annegoebels.github.io/reloc/[Reloc ontology].
+An example of a spatial relation in a 3D environment including big size differences exists between components and its damages such as investigated by Anne Göbels and Jakob Beetz.
+The presented Reloc ontology https://annegoebels.github.io/reloc/[Reloc ontology] decomposes the spatial relations into a topological and directional component and ultimatively
+describes spatial relations such as a "damage location underneath a bridge deck" as a combination of the topological adjacent and the relative directional under relation..
 
 This ontology brings natural language closer to the 3D model by formalizing descriptions of relative directions and topological relationships.
 
@@ -188,6 +189,7 @@ image::../figures/Topological_and_directional_relation_combined.png[align="cente
 - Reloc Ontology 
 - SpatialOT Ontology
 
+[[ext_4]]
 === Extension {counter:ext}: Routing
 
 **GitHub Issue URI**
@@ -214,6 +216,7 @@ image::../figures/Space-node-Door-node-and-Edge.png[align="center", width="50%"]
 - Topologic
 
 
+[[ext_5]]
 === Extension {counter:ext}: Appearance of 3D geometries
 
 **GitHub Issue URI**
@@ -248,6 +251,7 @@ image::../figures/OntoPreHer3D.jpeg[align="center"]
 - IFC
 - CityRDF
 
+[[ext_6]]
 === Extension {counter:ext}: Multi-component 3D geometries
 
 **Github Issue URI**
@@ -280,6 +284,7 @@ image::../figures/IFC_To_CityGML_Use_Case_Bridge.png[align="center"]
 - BOT
 
 
+[[ext_7]]
 === Extension {counter:ext}: Positioning of 3D geometries
 
 **Github Issue URI**
@@ -310,6 +315,7 @@ Similar operations are needed for the relative positioning of 3D objects in GeoS
 - OntoBREP 
 - OpenCASCADE
 
+[[ext_8]]
 === Extension {counter:ext}: Alignments of GeoSPARQL 3D
 
 **Github Issue URI**
@@ -337,6 +343,7 @@ Especially alignments to https://technical.buildingsmart.org/standards/ifc/ifc-f
 - FOG
 - CityGML
 
+[[ext_9]]
 === Extension {counter:ext}: Alignments of Engineering CRS to Geospatial CRS
 
 **Github Issue URI**
@@ -363,6 +370,7 @@ While this work might only be partially done within the scope of GeoSPARQL itsel
 - IFC
 - CityGML
 
+[[ext_10]]
 === Extension {counter:ext}: Geometry Extrusion
 
 **Github Issue URI**
@@ -384,6 +392,7 @@ GeoSPARQL 3D should provide the opportunity to extrude 2D geometries to 3D geome
 - OpenCASCADE 
 - BRep vs mesh/polyhedron
 
+[[ext_11]]
 === Extension {counter:ext}: Geometry Attributes
 
 **Github Issue URI**
@@ -406,6 +415,7 @@ GeoSPARQL 3D should provide functions and properties that describe essential pro
 - CGAL &#8594; SFCGAL &#8594; PostGIS
 - BIMSPARQL
 
+[[ext_12]]
 === Extension {counter:ext}: Non-topological Query Functions - 3D Extension
 
 **Github Issue URI**
@@ -429,6 +439,7 @@ GeoSPARQL 3D should provide the opportunity to execute non-topological query fun
 - BIMSPARQL
 - stSPARQL
 
+[[ext_13]]
 === Extension {counter:ext}: 3D Geometry available in Open BIM (IFC)
 
 **Github Issue URI**
@@ -476,6 +487,7 @@ A questionnaire was conducted to identify which types of geometry different stak
 - OMG/FOG
 - OntoSTEP
 
+[[ext_14]]
 === Extension {counter:ext}: Ratios Between Geometry Properties
 
 **GitHub Issue URI**
@@ -495,6 +507,7 @@ GeoSPARQL 3D should provide means to assess ratios between geometry properties. 
 - BIMSPARQL
 - CGAL → SFCGAL → PostGIS
 
+[[ext_15]]
 === Extension {counter:ext}: 3D Geometry Analysis
 
 **GitHub Issue URI**
@@ -519,6 +532,7 @@ GeoSPARQL 3D should provide functions useful for 3D geometry analysis. An exampl
 - BIMSPARQL
 - CityGML
 
+[[ext_16]]
 === Extension {counter:ext}: Geometry Transformations
 
 **GitHub Issue URI**
@@ -545,4 +559,91 @@ GeoSPARQL 3D should provide functions useful for geometry transformations and co
 === Concluding overview of requirements for 3D geometry in the semantic web
 The requirements indicate that a GeoSPARQL extension for 3D should provide a common semantic and query layer for heterogeneous 3D representations. Such an extension should support the representation and semantic linking of 3D geometries, 3D topological and directional relations, spatial analysis and measurement, positioning and coordinate reference systems, visualisation, as well as routing. The standard should interoperate with established geometry formats and domain-specific models. This would allow specialised formats to retain their detailed geometric, visual, and domain-specific capabilities, while GeoSPARQL provides a common framework for representing, linking, discovering, and querying their spatial semantics in the Semantic Web. In this role, GeoSPARQL 3D would function primarily as an interoperability layer between geospatial, BIM, and other 3D domains.
 
+=== Overview of use cases
 
+<<tab_usecases>> summarises the open GitHub issues labelled https://github.com/opengeospatial/ogc-geosparql/issues?q=is%3Aissue+state%3Aopen+label%3A%22Use+Case%22[Use Case] that describe a practical scenario. For each use case, it indicates whether it can be realised with GeoSPARQL 1.1, what is missing, and which of the extensions described above it requires; the numbers refer to the extension numbers. Issues that propose individual functions are referenced in the descriptions of the extensions themselves.
+
+[[tab_usecases]]
+.Use cases and the extensions they require
+[cols="1,4,2,4,3",options="header"]
+|===
+| Issue | Use case | GeoSPARQL 1.1 | Missing in GeoSPARQL 1.1 | Required extensions
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/606[#606] | Placing underground waste containers near trees | Partial (2D) | Solids for root zone, crown and clearance space; 3D disjoint; 3D buffer; "above" relation | <<ext_1,1>>, <<ext_2,2>>, <<ext_3,3>>, <<ext_10,10>>, <<ext_11,11>>; not covered: 3D buffer
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/595[#595] | Aggregating disjoint IFC spaces into one volume | Partial (2D) | 3D buffer (Minkowski sum); 3D union | <<ext_1,1>>, <<ext_2,2>>, <<ext_6,6>>, <<ext_10,10>>, <<ext_13,13>>; not covered: 3D Boolean operations, 3D buffer
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/597[#597] | Spatial subsets of large building models | Partial (2D) | 3D clipping/intersection; bounding-box primitive | <<ext_1,1>>, <<ext_6,6>>; not covered: 3D Boolean operations
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/596[#596] | Spatially relating aspect models from different sources | No | 3D relations with tolerances | <<ext_2,2>>, <<ext_13,13>>; not covered: tolerances
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/581[#581] | Municipality Rotterdam: sewer clashes with cables, pipes and tree roots | Partial (2D) | 3D disjoint; 3D maximum distance | <<ext_1,1>>, <<ext_2,2>>, <<ext_12,12>>, <<ext_13,13>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/582[#582] | Municipality Rotterdam: digital permit checks | Partial (2D) | Overhang checks; direction of exits | <<ext_1,1>>, <<ext_2,2>>, <<ext_3,3>>, <<ext_13,13>>, <<ext_15,15>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/580[#580] | Volumetric analyses for multiple intersecting parcels | No | 3D intersection; volume | <<ext_1,1>>, <<ext_15,15>>; not covered: 3D Boolean operations
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/579[#579] | 3D model for volumetric survey plans | No | True 3D solids instead of 2.5D extrusions | <<ext_1,1>>, <<ext_15,15>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/572[#572] | Kadaster: route identification through 3D spaces | Partial | Shortest route through connected spaces | <<ext_4,4>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/570[#570] | Kadaster: shared boundary analysis | No | Shared boundary surface and its area | Not covered
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/583[#583] | Support for glTF and other 3D formats | No | 3D literal types; property linking a feature to a 3D model | <<ext_1,1>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/584[#584] | Support for textures | No | Link between geometry and texture, including mapping | <<ext_5,5>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/592[#592] | Visualisation settings for 3D data | No | Styling per object type; transparency | <<ext_5,5>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/591[#591] | Interaction affordances for 3D data | Partial | Decomposition into addressable parts | <<ext_6,6>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/593[#593] | Same information at different levels of detail | No | Level of detail concept | Not covered: level of detail
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/585[#585] | Applying a 3D CRS | Partial | 3D CRS in the geometry literal or as a property | <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/586[#586] | Aligning an engineering CRS to a geospatial CRS | No | CRS alignment | <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/587[#587] | Correct height of BIM models | No | Vertical placement on terrain | <<ext_7,7>>, <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/588[#588] | Correct angle of BIM models | No | Rotation relative to the map | <<ext_7,7>>, <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/589[#589] | Correct size of BIM models | No | Unit conversion | <<ext_7,7>>, <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/594[#594] | Coordinate resolution per axis | No | Spatial resolution per dimension | <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/599[#599] | Finding a 3D CRS | No | Metadata stating the dimensions of a CRS | <<ext_9,9>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/590[#590] | GeoSPARQL profile for IFC | No | Checkable profile for placement data | <<ext_8,8>>, <<ext_13,13>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/598[#598] | Semantic overlays for design intent and reverse engineering | No | Procedural semantics alongside explicit geometry | <<ext_8,8>>, <<ext_13,13>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/574[#574] | Linking IFC, GML and game engines | No | Alignment between domains | <<ext_8,8>>, <<ext_13,13>>
+
+| https://github.com/opengeospatial/ogc-geosparql/issues/604[#604] | Generic transformation matrix | No | Matrix transformation of 2D and 3D coordinates | <<ext_7,7>>, <<ext_16,16>>
+|===
+
+=== Prioritisation of requirements
+
+[[tab_prioritisation]]
+.Prioritisation of the proposed extensions
+[cols="3,1,1,1,1,5",options="header"]
+|===
+| Extension | Issues | Relevance | Feasibility | Priority | Rationale
+
+| 3D representations | | | | | 
+| Topological relations of 3D geometries | | | | | 
+| Directional relations of 3D geometries | | | | | 
+| Routing | | | | | 
+| Appearance of 3D geometries | | | | | 
+| Multi-component 3D geometries | | | | | 
+| Positioning of 3D geometries | | | | | 
+| Alignments of GeoSPARQL 3D | | | | | 
+| Alignments of Engineering CRS to Geospatial CRS | | | | | 
+| Geometry Extrusion | | | | | 
+| Geometry Attributes | | | | | 
+| Non-topological Query Functions - 3D Extension | | | | | 
+| 3D Geometry available in Open BIM (IFC) | | | | | 
+| Ratios Between Geometry Properties | | | | | 
+| 3D Geometry Analysis | | | | | 
+| Geometry Transformations | | | | | 
+|===

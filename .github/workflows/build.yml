@@ -24,6 +24,7 @@ jobs:
           fontist update
           fontist install --formula "google/fira_code" --accept-all-licenses
           fontist install --formula "google/lato" --accept-all-licenses
+          fontist install "Lato Light" --accept-all-licenses
           fontist install "Source Han Sans Normal" --accept-all-licenses
 
       - uses: actions-mn/setup@main

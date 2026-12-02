@@ -19,9 +19,14 @@ jobs:
 
       - name: Install Fira Code (all formulas/styles)
         run: |
+          mkdir -p ~/snap/metanorma/current/.fontist
+          export FONTIST_PATH=~/snap/metanorma/current/.fontist
           fontist update
-          fontist install --formula fira_code --accept-all-licenses
-          fontist status "Fira Code"
+          fontist install --formula "google/fira_code" --accept-all-licenses
+          fontist install --formula "google/lato" --accept-all-licenses
+          fontist install "Lato Light" --accept-all-licenses
+          fontist install "Fira Code" --accept-all-licenses
+          fontist install "Source Han Sans Normal" --accept-all-licenses
 
       - uses: actions-mn/setup@main
 

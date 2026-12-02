@@ -21,6 +21,7 @@ jobs:
         run: |
           fontist update
           fontist install --formula fira_code --accept-all-licenses
+          fontist install --formula "google/lato" --accept-all-licenses
           fontist install 'Lato Light'
           fontist install 'Fira Code'
           fontist status "Fira Code"

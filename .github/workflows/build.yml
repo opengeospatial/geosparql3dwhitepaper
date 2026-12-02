@@ -22,6 +22,7 @@ jobs:
           fontist update
           fontist install --formula fira_code --accept-all-licenses
           fontist install 'Lato Light'
+          fontist install 'Fira Code'
           fontist status "Fira Code"
 
       - uses: actions-mn/setup@main

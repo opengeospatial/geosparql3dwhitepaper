@@ -20,7 +20,7 @@ jobs:
       - name: Install Fira Code (all formulas/styles)
         run: |
           fontist update
-          fontist install --formula fira_code --accept-all-licenses
+          fontist install --formula "google/fira_code" --accept-all-licenses
           fontist install --formula "google/lato" --accept-all-licenses
           fontist install 'Lato Light'
           fontist install 'Fira Code'

@@ -17,9 +17,23 @@
 </organization></contributor><contributor><role type="author"/><organization>
 <name>Eindhoven University of Technology</name>
 </organization></contributor><contributor><role type="editor"/><person>
-<name><completename>Editor One</completename></name>
+<name><completename>Timo Homburg</completename></name>
 </person></contributor><contributor><role type="editor"/><person>
-<name><completename>Editor Two</completename></name>
+<name><completename>Rolf Jonker</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Nicholas J. Car</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Lu&#xED;s de Sousa</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Frans Knibbe</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Arkadiusz Chadzynski</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Thomas Krijnen</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Pieter Pauwels</completename></name>
+</person></contributor><contributor><role type="author"><description>contributor</description></role><person>
+<name><completename>Ina Heise</completename></name>
 </person></contributor><contributor><role type="author"><description>committee</description></role><organization>
 <name>Open Geospatial Consortium</name>
 <subdivision type="Committee">

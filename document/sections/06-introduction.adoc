@@ -6,12 +6,20 @@ Although not specifically bound, GeoSPARQL 1.1 is mainly geared towards spatial 
 
 Two new versions of GeoSPARQL are in development: 1.2 and 1.3. GeoSPARQL 1.2 will be an adaption of GeoSPARQL 1.1 which enables GeoSPARQL to be published as an ISO standard. Version 1.2 will have no substantive changes with respect to version 1.1. GeoSPARQL 1.3 is expected to have extended capabilities supporting three-dimensional (3D) space. Not only would that make GeoSPARQL more useful for 3D geospatial data, it would also help in industries and knowledge domains that are not mainly focused on geospatial data, like Building Information Modelling (BIM) and Computer Graphics (CG). This paper describes which extensions to GeoSPARQL for 3D are possible, which are most desirable, and how they could be achieved.
 
-This paper consists of three main parts. The first section describes current capabilities of GeoSPARQL: in its current state, GeoSPARQL does allow modelling three-dimensional objects, but with relevant limitations. The second section describes requirements for extended 3D capabilities in GeoSPARQL. This is based on a market consultation, which resulted in a collection of use cases for additional 3D capabilities. By analysing those use cases, as well as current developments within and outside the OGC, insight in the most needed extensions to GeoSPARQL can be obtained. Requirements are then weighed against feasibility; some extensions are easier to achieve than others. The third and final section describes the expected benefits for additional 3D capabilities in GeoSPARQL for different domains and different roles.
+This paper consists of four main parts:
+
+* Chapter 8 describes current capabilities of GeoSPARQL: in its current state, GeoSPARQL does allow modelling three-dimensional objects, but with relevant limitations.
+* Chapter 9 describes related work: GeoSPARQL is not developed in isolation, but is part of a wide body of standards and research.
+* Chapter 10 describes requirements for extended 3D capabilities in GeoSPARQL. This is based on a market consultation, which resulted in a collection of use cases for additional 3D capabilities. By analysing those use cases, as well as current developments within and outside the OGC, insight in the most needed extensions to GeoSPARQL can be obtained. Requirements are then weighed against feasibility; some extensions are easier to achieve than others.
+* Chapter 11 describes the expected benefits for additional 3D capabilities in GeoSPARQL for different domains and different stakeholders.
 
 This paper should be interesting for the following audiences:
 
-* Current and prospective users of GeoSPARQL;
-* Current and prospective implementers of GeoSPARQL;
-* Members of related OGC working groups.
+* current and prospective users of GeoSPARQL;
+* current and prospective implementers of GeoSPARQL;
+* people and organisations considering contributing to GeoSPARQL, possibly as part of the GeoSPARQL Standards Working Group;
+* members of related OGC working groups.
 
-A deep understanding of the Semantic Web and graph technologies is not required for readers of this white paper, but some interest in those topics is assumed, as well as familiarity with the aformentioned white paper https://docs.ogc.org/wp/19-078r1/19-078r1.html[Benefits of Representing Spatial Data Using Semantic and Graph Technologies]. This paper focuses on specifically on 3D capabilities of GeoSPARQL, not its general benefits.
+A deep understanding of the Semantic Web and graph technologies is not required for readers of this white paper, but some interest in those topics is assumed, as well as familiarity with the aformentioned white paper https://docs.ogc.org/wp/19-078r1/19-078r1.html[Benefits of Representing Spatial Data Using Semantic and Graph Technologies].
+
+This paper focuses on specifically on 3D capabilities of GeoSPARQL, not its general benefits.

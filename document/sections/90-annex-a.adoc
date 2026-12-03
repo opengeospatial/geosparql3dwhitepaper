@@ -12,6 +12,8 @@ OpenCASCADE: https://occt3d.com/dev/doc/refman/html/ (B-rep geometry kernel)
 CGAL: https://doc.cgal.org/latest/Manual/packages.html (computational geometry library, basis of SFCGAL)
 
 === Formatting functions
+
+.Alignment of formatting functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | http://www.opengis.net/def/function/geosparql/asGeoJSON[geof:asGeoJSON] | link:https://postgis.net/docs/ST_AsGeoJSON.html[st_asgeojson] | link:https://h2gis.readthedocs.io/en/latest/ST_AsGeoJson.html[ST_AsGeoJson] | asgeojson |  | 
@@ -38,6 +40,8 @@ CGAL: https://doc.cgal.org/latest/Manual/packages.html (computational geometry l
 |===
 
 === Convert geometries
+
+.Alignment of functions to convert geometries
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  | link:https://postgis.net/docs/ST_Force2D.html[st_Force2d] | st_force2d | |  | 
@@ -80,6 +84,8 @@ CGAL: https://doc.cgal.org/latest/Manual/packages.html (computational geometry l
 |===
 
 === Create geometries
+
+.Alignment of functions to create geometries
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |st_extrude  | link:https://h2gis.readthedocs.io/en/latest/ST_Extrude.html[st_extrude] | |  | 
@@ -246,6 +252,8 @@ multipointfromwkb" |  |
 |===
 
 === Edit geometries
+
+.Alignment of functions to edit geometries
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | link:https://h2gis.readthedocs.io/en/latest/ST_AddZ.html[st_addz] | |  | 
@@ -422,6 +430,8 @@ multipointfromwkb" |  |
 |===
 
 === Topological Relations
+
+.Alignment of topological relations
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | geof:sfContains | st_contains | st_contains | contains | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class3d___solid_classifier.html++[BRepClass3d_SolidClassifier] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class___face_classifier.html++[BRepClass_FaceClassifier] (point in solid / face only) | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html++[Side_of_triangle_mesh] (point in closed triangle mesh) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator>=, set superset)
@@ -506,6 +516,8 @@ multipointfromwkb" |  |
 |===
 
 === Measure
+
+.Alignment of measurement functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | geof:area | st_area | st_area | area | link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (SurfaceProperties)] | 
@@ -595,6 +607,8 @@ multipointfromwkb" |  |
 |===
 
 === Count
+
+.Alignment of count functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | geof:numGeometries | link:https://postgis.net/docs/ST_NumGeometries.html[st_numgeometries] | st_numgeometries | numgeometries |  | 
@@ -612,6 +626,8 @@ multipointfromwkb" |  |
 
 
 === Properties
+
+.Alignment of property functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Is3D.html[st_is3d] | is3d |  | 
@@ -723,6 +739,8 @@ multipointfromwkb" |  |
 |===
 
 === Topography
+
+.Alignment of topography functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Drape.html[st_drape] | |  | 
@@ -741,6 +759,8 @@ multipointfromwkb" |  |
 |===
 
 === Triangulation
+
+.Alignment of triangulation functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite
  | OpenCASCADE | CGAL
@@ -758,6 +778,8 @@ multipointfromwkb" |  |
 
 
 === Export/import
+
+.Alignment of export and import functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  |  | exportdbf |  | 
@@ -792,6 +814,8 @@ multipointfromwkb" |  |
 |===
 
 === Other
+
+.Alignment of other functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  |  | autofdostart |  | 

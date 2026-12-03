@@ -52,6 +52,7 @@ Based on the preceding BIM-related paragraphs, the following questions could be 
 
 === Overview of IFC geometry concepts
 
+.Overview of IFC geometry concepts
 [cols="1,2,1,3,3",options="header"]
 |===
 | Level
@@ -298,6 +299,7 @@ A random sample of 1_000 files (dataset 1) is taken from a collection of models 
 
 For performance reasons we don't use an IFC parser for testing the prevalence of entities. Therefore, in theory it is possible that we match fragments of comments or human readable text in the model, but this is given the patterns highly unlikely. We use ripgrep `rg` to query the model as text files on disk. Due to the text-based parsing we cannot fully asses the context in which entities are used - in particular entities like IfcRelAggregates are discussed here in an building-element context, but are also found in the spatial structure and therefore the prevalence is reported higher.
 
+.Prevalence of IFC entities in the sampled models
 [cols="3,1,1,1",options="header"]
 |===
 | Query string

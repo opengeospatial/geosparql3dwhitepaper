@@ -1,5 +1,5 @@
 = GeoSPARQL 3D White Paper
-:doctype: white-paper
+:doctype: technical-paper
 :language: en
 :status: draft
 :committee: technical

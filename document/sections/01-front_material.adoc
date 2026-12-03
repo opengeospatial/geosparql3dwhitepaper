@@ -26,7 +26,7 @@ The paper is intended as a basis for discussion within the OGC community and amo
 |===
 |Name |Affiliation |OGC member
 
-|Nicholas J. Car | KurrawongAI | Yes
+|Car N. J. | KurrawongAI | Yes
 |Homburg T. | i3mainz | Yes
 |de Sousa L. | Universidade de Lisboa | Yes
 |Knibbe F. | Triply | No

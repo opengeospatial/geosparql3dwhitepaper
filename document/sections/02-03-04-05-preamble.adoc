@@ -11,7 +11,7 @@ This document is an informative OGC White Paper and does not define conformance 
 The following documents contain provisions that are referenced by this document and are necessary for its understanding and application:
 
 * [[[OGC-GeoSPARQL,OGC 22-047r1]]], Open Geospatial Consortium: _OGC GeoSPARQL 1.1_, 2024.
-* [[[OGC-SF,OGC 06-103r5]]], Open Geospatial Consortium: _OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture_.
+* [[[OGC-SF,OGC 06-103r4]]], Open Geospatial Consortium: _OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture_.
 
 == Terms and Definitions
 

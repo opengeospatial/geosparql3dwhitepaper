@@ -17,55 +17,8 @@ Each part closes with a summary table. The section ends with an overview of impl
 
 ==== Generic 3D geometry and shape ontologies
 
-<<<<<<< HEAD
 ===== X3D Ontology
 The X3D Ontology maps the full X3D standard (see <<_extensible_3d_x3d>>) via its unified object model (X3DUOM), providing classes and properties for nodes, geometry, appearance, animation, and scene graph structure, enabling query and reasoning over X3D scenes <<FlotynskiWalczak2017>> <<georgieva2023transforming>> <<Sikos2017>> <<BrutzmanFlotynski2020>> <<flotynski2020recent>> <<flotynski2020bot>>. 
-=======
-==== Wavefront OBJ Format (OBJ)
-
-The https://paulbourke.net/dataformats/obj/[OBJ format] is a file format developed by Wavefront Technologies for the Advanced 3D Visualizer animation package.
-Its roots therefore lie in the world of 3D animation.
-The format represents vertex coordinates, texture coordinates, as well as vertex normals, parameter space vertices and faces of a 3D model.
-These are all elements which would need to be considered and supported in an upcoming GeoSPARQL 3D release.
-
-==== Polygon File Format (PLY)
-
-The https://paulbourke.net/dataformats/ply/[Polygon File Format] is a format which was designed to store 3D data from 3D scanning environments, which makes it especially widespread in the Cultural Heritage application area.
-The format consists of a vertex list and a faces list with optional parameters per vertex.
-Like the OBJ format, supporting PLY would imply including support for vertices and faces of a 3D model and their relationships in a knowledge graph.
-
-
-=== Geometry metadata and linking 
-
-The usefulness of 3D geometries in a knowledge graph will depend on the quality of the metadata which is used to describe the geometries.
-The reason is that we can expect users to select 3D geometries based on their attributes, since querying over greater 3D models is likely to be inefficient.
-Hence, we investigate already existing vocabularies for 3D geometry metadata representation.
-
-==== Geometry Metadata Ontology (GOM)
-The https://www.w3id.org/gom[Geometry Metadata Ontology (GOM)] introduces classes for surfaces which are common in the 3D world, but uncommon for 3D geometries, for instance Meshes or NURBS surfaces.
-The ontology can serve as an inspiration for extensions in GeoSPARQL 3D and may or may not be fully or partly adopted in the process of standardization.
-
-==== Ontology for Managing Geometry (OMG)
-The https://www.w3id.org/omg[Ontology for Managing Geometry (OMG)] describes states and derivation of geometries which may be useful to the description of data in GeoSPARQL 3D.
-For example. an extrusion in 3D from a 2D geometry template would have a derivation relation from the 2D geometry which one might want to see modeled in GeoSPARQL 3D.
-
-==== File Ontology for Geometry Formats (FOG)
-The https://w3id.org/fog#[File Ontology for Geometry Formats (FOG)] provides a bridge between ontology descriptions of geometries and data file descriptions of 3D contents.
-Since many 3D datasets are of considerable size, their inclusion into the knowledge graph as String literals might hinder the query performance of said knowledge graph.
-It therefore stands to reason whether to adopt the same or a similar method of geometry access that FOG provides for GeoSPARQL 3D.
-
-
-=== Generic 3D representation and semantic models 
-
-This section highlights 3D representations and in particular 3D formats which may need to be considered for a GeoSPARQL 3D extension.
-We describe the features of each format, their use cases and their potential challenges.
-
-==== X3D Ontology
-
-Extensible 3D (X3D) Graphics is an open standard to declaratively represent interactive 3D computer graphics for publishing, viewing, printing and archiving 3D models on the Web. X3D was eventually approved by ISO (ISO/IEC 19775-19777) and become a computer graphics industry standard. It was first proposed in 1997 and has since been subject to various updates. More recently it has been developed towards the Semantic Web, in order to gain interoperability and enable intelligent 3D operations and reasoning. Development has been hosted by the Web3D Consortium.
-
-Currently in its version 4, the X3D Ontology maps the full X3D standard (X3DUOM) into OWL 2, providing classes and properties for nodes, geometry, appearance, animation, and scene graph structure, enabling query and reasoning over X3D scenes <<FlotynskiWalczak2017>> <<georgieva2023transforming>> <<Sikos2017>> <<BrutzmanFlotynski2020>> <<flotynski2020recent>> <<8975906>>.  X3D version 4 is regarded as a comprehensive and formally grounded 3D ontology, adding fundamental concepts and roles of the 3D modelling industry not covered in previous versions.
->>>>>>> c09623e37b77ab8da03dbda665d8968adb715cde
 
 The X3D Ontology has also been used to transform non-semantic 3D file formats into RDF with languages such as RML or XSLT <<georgieva2023transforming>> <<BrutzmanFlotynski2020>>.
 
@@ -78,12 +31,14 @@ The Common Shape Ontology classifies digital shape representations, such as mani
 ===== OntoBREP
 OntoBREP describes CAD models in OWL by representing their boundary representation (B-Rep) semantically, for example a circle by its coordinate frame and radius instead of a set of polygons, including geometric constraints between faces and edges <<ontobrep>>. It shows how geometry can be expressed as RDF at a deep semantic level, which supports reasoning but results in large and complex knowledge graphs.
 
+[[_ontostep]]
 ===== OntoSTEP
 OntoSTEP translates STEP schemas and their instances, originally defined in EXPRESS, into OWL to enable reasoning and querying over existing CAD and product data <<barbau2012ontostep>> <<ontostep>>. Initially developed at NIST, it remains a research approach rather than an established standard, and, like OntoBREP, leads to large knowledge graphs.
 
 ===== ENVON
 ENVON is an ontology for 3D environments in which robotic manipulation tasks take place, describing both rigid bodies and the free space between them at three integrated levels of abstraction: geometric, topological and contextual <<zhao2024envon>>. For GeoSPARQL 3D, it is relevant as an example of linking geometry and topology to context-dependent semantics, so that the same geometric model can be reused across applications by changing only the contextual layer.
 
+[[_meshsparql]]
 ===== MeshSPARQL
 https://situx.github.io/mesh-sparql/[MeshSPARQL]: A vocabulary to describe essential mesh elements. It has been developed in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>).
 
@@ -98,14 +53,8 @@ The work described in the paper https://www.mdpi.com/2220-9964/13/1/25[Extension
 ===== Relative Location Ontology (Reloc)
 The https://annegoebels.github.io/reloc/[Relative Location Ontology (RELOC)] <<Goebel2024>> expresses the relative location of two objects by combining directional properties (e.g. front, center, rear) with topological properties (e.g. meet, contained in, intersect) into properties such as `containedInFront`, reflecting statements like 'A is in the front part of B'. It was developed to convert natural-language location descriptions, such as those in existing bridge damage documentation, into structured spatial graphs.
 
-<<<<<<< HEAD
 ===== InfraspatialOT
 The https://www.researchgate.net/publication/394086571_infraspatialOT_An_Ontology_for_the_Representation_of_Spatial_Relationships_in_Road_Infrastructure[infraspatialOT] ontology <<Heise2024infraspatialOT>> represents road infrastructure elements and their spatial relationships to reference elements, so that these can be queried consistently with SPARQL. It distinguishes between localisation, which describes where an element is located along a reference element, and positioning, which describes its relative horizontal and vertical position, optionally including a distance.
-=======
-The proposed CityRDF model, even though focused on CityGML and 3D building contents, contains valuable data descriptions which could be generalized in a GeoSPARQL 3D approach.
-One such element is the description of the appearance of a 3D-modeled building using colors or textures, so-called surface materials.
-In addition, CityGML includes relations of 3D primitives between each other, which could serve as an inspiration for similarly-named functions or properties in the GeoSPARQL 3D ontology model. Improved CityRDF, based on CityGML 3.0, is currently awaiting standardization in the OGC incubator as one of the outcomes of the ACCORD project described in <<Atkinson2026>>.
->>>>>>> c09623e37b77ab8da03dbda665d8968adb715cde
 
 ==== Domain ontologies with 3D aspects
 
@@ -118,12 +67,8 @@ Geometry, topology, scene structure, and domain semantics are often represented 
 ====== CityRDF
 <<ijgi12090351>> formalises the CityGML data model as an OWL ontology, which forms the basis for the CityRDF standardisation group working towards an RDF representation of CityGML. Besides Level of Detail and appearance, such as surface materials, it contains relations between 3D primitives that could inspire similarly named functions or properties in GeoSPARQL 3D. <<hansson2024citygml>> showed that CityGML data stored in a 3DCityDB database can be queried as a virtual knowledge graph using Ontop, but left spatial operations to future work, which is a possible field for GeoSPARQL 3D. Improved CityRDF, based on CityGML 3.0, is currently awaiting standardization in the OGC incubator as one of the outcomes of the ACCORD project described in <<Atkinson2026>>.
 
-<<<<<<< HEAD
 ====== OntoCityGML
 <<CHADZYNSKI2021100106>> proposed OntoCityGML, an extension of the CityGML ontology based on CityGML 2.0. <<chadzynski2023semantic>> builds on it to represent 3D city models in dynamic geospatial knowledge graphs. It improves on the CityGML 2.0 domain model to meet the requirements of The World Avatar Project. While such an extension may be too specific to be directly adopted in generic representations of 3D objects in the Semantic Web, this work is relevant in identifying possible gaps in CityGML. As demonstrated on the example of LOD 2 CityGML for Berlin, it also allows producing large-scale web visualisations of city models with all the geometries (including 3D) faithful to the original CityGML 2.0 models. For GeoSPARQL 3D, this work is of interest as it demonstrates the storage of full 3D CityGML geometries (including solids) in a knowledge graph at city scale, and thereby illustrates requirements for 3D geometry types and their lossless representation that GeoSPARQL 1.1 does not currently address.
-=======
-Finally, <<CHADZYNSKI2021100106>> proposed OntoCityGML, an extension to the CityGML ontology. It improves on the CityGML 2.0 domain model to meet testing requirements in The World Avatar Project. Whereas such extension may be too specific to be directly regarded in generic representations of 3D objects in the Semantic Web, this work is relevant in identifying possible gaps in CityGML. As demonstrated on the example of LOD 2 CityGML for Berlin, it also allows to produce large scale city models' web visualisatons with all the geometries (including 3D) faithul to the original CityGML 2.0 models.
->>>>>>> c09623e37b77ab8da03dbda665d8968adb715cde
 
 ===== BIM and Buildings
 
@@ -148,10 +93,11 @@ The Building-conservation ontology for 3D annotations <<messaoudi2018heritage>> 
 
 ====== 3D Annotation ontologies
 In cultural heritage, 3D models are seen as the subject of a research question in the absence of the original artefact for political, practical or other restrictive reasons. Of all known methods of representing cultural heritage artefacts, 3D models provide the most detail when delivered as a digital artefact and are therefore very often preferred in a research context.
-Researchers mark noteworthy aspects of the cultural artefact as 3D annotations <<bestpractices3d>>, which may include surface descriptions, volumes of the 3D model or 3D models which are created and placed adjacent to the to-be-annotated 3D model <<mara2024annotation>>. Annotated areas are also used as training data for machine learning classification <<Stotzner_2023_ICCV>> <<10.2312:gch.20231157>>. In addition, objects of a specific collection always exist in a spatio-temporal context. It is important to relate these representations via meaningful relations, so that relevant objects of a collection can be retrieved more easily. With the advent of more 3D models being published, the relevance of their creation parameters <<homburgheritagescience2021>>, their contents and their object metadata increases for the use cases of filtering them and also for the possibly automated selection of suitable cultural heritage metadata for, e.g., machine learning classifications. Currently, many metadata standards fulfil parts of the description chain and a unified vocabulary to describe data types seems to be missing.
+Researchers mark noteworthy aspects of the cultural artefact as 3D annotations <<bestpractices3d>>, which may include surface descriptions, volumes of the 3D model or 3D models which are created and placed adjacent to the to-be-annotated 3D model <<mara2024annotation>>. Annotated areas are also used as training data for machine learning classification <<Stotzner_2023_ICCV>> <<gch20231157>>. In addition, objects of a specific collection always exist in a spatio-temporal context. It is important to relate these representations via meaningful relations, so that relevant objects of a collection can be retrieved more easily. With the advent of more 3D models being published, the relevance of their creation parameters <<homburgheritagescience2021>>, their contents and their object metadata increases for the use cases of filtering them and also for the possibly automated selection of suitable cultural heritage metadata for, e.g., machine learning classifications. Currently, many metadata standards fulfil parts of the description chain and a unified vocabulary to describe data types seems to be missing.
 
 For GeoSPARQL 3D, these use cases call for the ability to reference parts of a 3D geometry, to express annotations in the local coordinate system of the model rather than a geospatial CRS, and to describe spatial relations between 3D objects and their annotations.
 
+[[_3d_models_of_cuneiform_tablets]]
 ====== 3D models of cuneiform tablets
 
 Cuneiform tablets from ancient Iran provide an interesting research area, since they combine a 3D artefact with textual imprints that are of interest to a variety of research communities including Assyriologsts, Digital Humanists, Computational Linguists and last but not least Computer Scientists.
@@ -165,7 +111,7 @@ In the context of this project, the MeshSPARQL, Gigamesh Metadata and 3DCAP voca
 <<yang2023knowledge>> propose the Grottoes & heritage ontology, focusing on enhancing 3D models of Chinese grottoes by adding semantic information. These authors further develop a knowledge graph that links 3D elements—such as caves, Buddha statues, walls, and decorations—to their properties and spatial relationships, making the 3D models more meaningful, understandable, and useful for cultural heritage documentation and analysis. The ontology combines CIDOC CRM for the heritage semantics of grotto components with GeoSPARQL for their geometry and spatial relations; for GeoSPARQL 3D, it shows an application that already builds on GeoSPARQL but requires 3D spatial relations.
 
 ====== OntPreHer3D
-OntPreHer3D is an extension of the CIDOC CRM ontology <<10_24072_pcjournal_608>>. It is designed to support the FAIR preservation and documentation of 3D cultural heritage models. The ontology captures relationships between 3D models, their components, and real-world counterparts, while also documenting the reasoning, uncertainties, and decisions behind hypothetical reconstructions. A case study of the Speyer Synagogue demonstrates how differences in modelling processes can affect final 3D models, highlighting the importance of detailed documentation for the long-term preservation, reproducibility, and reuse of digital cultural heritage.
+OntPreHer3D is an extension of the CIDOC CRM ontology <<pcjournal608>>. It is designed to support the FAIR preservation and documentation of 3D cultural heritage models. The ontology captures relationships between 3D models, their components, and real-world counterparts, while also documenting the reasoning, uncertainties, and decisions behind hypothetical reconstructions. A case study of the Speyer Synagogue demonstrates how differences in modelling processes can affect final 3D models, highlighting the importance of detailed documentation for the long-term preservation, reproducibility, and reuse of digital cultural heritage.
 
 
 ==== Query-language extensions
@@ -195,6 +141,7 @@ Ontologies whose main role is linking objects to their geometry descriptions (e.
 
 The last column states what each work contributes to the design of GeoSPARQL 3D.
 
+.Summary of ontologies and vocabularies
 [cols="2,2,2,2,4",options="header"]
 |===
 | Name | Domain | Role | Status | Contribution to GeoSPARQL 3D
@@ -394,6 +341,7 @@ https://www.steptools.com/stds/step/[STEP (Standard for the Exchange of Product 
 
 ==== Scene/graphics formats
 
+[[_extensible_3d_x3d]]
 ===== Extensible 3D (X3D)
 
 Extensible 3D (X3D) Graphics is an open standard to declaratively represent interactive 3D computer graphics for publishing, viewing, printing and archiving 3D models on the Web. X3D was eventually approved by ISO (ISO/IEC 19775-19777) and became a computer graphics industry standard. It was first proposed in 1997 and has since been subject to various updates. More recently it has been developed towards the Semantic Web, in order to gain interoperability and enable intelligent 3D operations and reasoning. Development has been hosted by the Web3D Consortium.
@@ -434,6 +382,7 @@ Building Information Modelling (BIM) is a paradigm in which machine-interpretabl
 
 The last column states what each format contributes to the design of GeoSPARQL 3D.
 
+.Summary of data and file schemas
 [cols="2,2,2,2,4",options="header"]
 |===
 | Format | Representation | Encoding | CRS support | Contribution to GeoSPARQL 3D
@@ -493,8 +442,10 @@ The last column states what each format contributes to the design of GeoSPARQL 3
 | Concepts: multiple representations, placement, tolerances; interoperability: BIM-GIS integration.
 |===
 
+[[_metadata_vocabularies_for_linking_and_alignment]]
 === Metadata vocabularies for linking and alignment
 
+[[_geometry_linking_patterns]]
 ==== Geometry linking patterns
 
 Different ontologies handle geometry in the Semantic Web in different ways. This section describes how 3D geometry is handled by different ontologies, rather than by GeoSPARQL. It compares approaches such as BOT, OMG, FOG, BIMSPARQL, GEOM, OntoBREP, and OntoSTEP, highlighting how each ontology represents, links, or manages geometric information within the Semantic Web.
@@ -555,9 +506,11 @@ The https://github.com/openPMD/openPMD-standard[openPMD standard], short for ope
 
 <<huebl_2018_1167843>>
 
+[[_gigamesh_metadata_vocabulary]]
 ===== Gigamesh Metadata Vocabulary
 https://www.gigamesh.eu/ont/[Gigamesh Metadata Vocabulary]: A vocabulary which describes metadata of a 3D model. The metadata can be generated using the https://www.gigamesh.eu/[Gigamesh Software Framework], which has been extended to provide metadata about 3D processing steps such as mesh cleaning and 2D image generation <<homburgheritagescience2021>>. GigaMesh is an open-source framework for displaying, processing and visualising large meshes, typically acquired with 3D scanning techniques such as Structure from Motion or structured light scanning. It has been developed in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>).
 
+[[_3dcap_vocabularies]]
 ===== 3DCAP Vocabularies
 https://mainzed.pages.gitlab.rlp.net/homepages/mainzedmetadata/[3DCAP Vocabularies]: An ontology model to describe the creation of a 3D model, which divides the 3D capturing workflow into common steps from placing the object in front of a 3D scanner to the preparation and publication of the 3D datasets and derived images, and is compatible with CIDOC CRM <<homburgheritagescience2021>>. Its metadata covers the project and captured object, the measurement depending on the capturing device and software, and properties of the final 3D model such as the number of points or the resolution, making scanning processes transparent and comparable across projects; it has been applied to different scanning software in the context of the cuneiform studies project (see <<_3d_models_of_cuneiform_tablets>>). For GeoSPARQL 3D, it is of interest that the model covers 3D scans with and without georeference, and that future extensions are foreseen for reference point coordinate systems and for metadata on the alignment of 3D models, such as the transformation method and its deviation.
 
@@ -578,6 +531,7 @@ A GeoSPARQL 3D standard might need to be compatible with, or include a compatibi
 
 The last column states what each vocabulary contributes to the design of GeoSPARQL 3D.
 
+.Summary of metadata vocabularies
 [cols="2,2,2,2,4",options="header"]
 |===
 | Vocabulary | Describes | Geometry | Status | Contribution to GeoSPARQL 3D
@@ -665,7 +619,7 @@ To make Building Information Modelling (BIM) data accessible on the web, the Lin
 [#img_LBD_Server_connectivity_GLTF_LD, reftext='{figure-caption} {counter:figure-num}']
 .LBD_Server_connectivity_GLTF_LD.
 image::../figures/Schema_of_connectivity_between_glTF_mesh_geometry_and_graph_data.png[align="center"]
-source: <<03e4260b3605459b8ce220cfb42a3525>>
+source: <<lbdserver_03e4260b>>
 
 IFC2LBD makes the semantic transformation itself a central component. It converts IFC into RDF using LBD ontologies such as BOT, PRODUCT and PROPS. The result is a graph representation that can be queried and linked on the web. The original IFC-to-LBD work explicitly aimed to produce a simpler, modular representation than directly using the full ifcOWL structure. IFC2LBD-Neo takes this further by redesigning the converter as a modular, staged pipeline. It additionally uses ontologies as BEO, bSDD and OMG/FOG. The geometry is generated separately as glTF, Fragments or Parquet outputs.
 

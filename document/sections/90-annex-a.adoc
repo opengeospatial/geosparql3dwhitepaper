@@ -762,8 +762,7 @@ multipointfromwkb" |  |
 
 .Alignment of triangulation functions
 |===
-| GeoSPARQL | PostGIS | H2GIS | Spatialite
- | OpenCASCADE | CGAL
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | link:https://h2gis.readthedocs.io/en/latest/ST_ConstrainedDelaunay.html[st_constraineddelaunay] | constraineddelaunaytriangulation |  | 
 |  | link:https://postgis.net/docs/ST_DelaunayTriangles.html[st_DelaunayTriangles] |  | |  | link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Delaunay__triangulation__2.html++[Delaunay_triangulation_2] (2D)
 |  | link:https://postgis.net/docs/CG_ConstrainedDelaunayTriangles.html[CG_ConstrainedDelaunayTriangles] |  | |  | link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Constrained__Delaunay__triangulation__2.html++[Constrained_Delaunay_triangulation_2] (2D)

@@ -6,11 +6,12 @@ Existing 2D GeoSPARQL capabilities are considered where they are relevant to ext
 == Conformance
 This document is an informative OGC White Paper and does not define conformance classes or conformance requirements.
 
+[bibliography]
 == Normative References
 The following documents contain provisions that are referenced by this document and are necessary for its understanding and application:
 
-* [[[OGC-GeoSPARQL,OGC 22-047r1]]], Open Geospatial Consortium: *OGC GeoSPARQL 1.1*, 2024.
-* [[[OGC-SF,OGC 06-103r5]]], Open Geospatial Consortium: *OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture*.
+* [[[OGC-GeoSPARQL,OGC 22-047r1]]], Open Geospatial Consortium: _OGC GeoSPARQL 1.1_, 2024.
+* [[[OGC-SF,OGC 06-103r5]]], Open Geospatial Consortium: _OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture_.
 
 == Terms and Definitions
 

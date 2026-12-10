@@ -36,7 +36,16 @@ jobs:
           python scripts/processbibtex.py
           mkdir -p ~/snap/metanorma/current
           cp -r ~/.fontist ~/snap/metanorma/current/.fontist
-          metanorma site generate --agree-to-terms -o site
+          # Fontist can miss fonts it has just installed, because it reuses an outdated font index.
+          # If the build fails, remove that index and try once more with the fonts already on disk.
+          metanorma site generate --agree-to-terms -o site || {
+            rm -f ~/snap/metanorma/*/.fontist/*_index.*.yml
+            set -o pipefail
+            metanorma site generate --agree-to-terms --continue-without-fonts -o site 2>&1 | tee "$RUNNER_TEMP/metanorma.log"
+            # Show a warning on the run page for every font that was replaced.
+            { grep -o "'[^']*' font is missing" "$RUNNER_TEMP/metanorma.log" || true; } | sort -u |
+              sed 's/.*/::warning title=Font not found::&. The PDF uses a substitute font./'
+          }
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

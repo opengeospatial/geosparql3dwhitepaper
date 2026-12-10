@@ -33,6 +33,7 @@ The paper is intended as a basis for discussion within the OGC community and amo
 |Chadzynski A. | Graphwise/Ontotext | No
 |Krijnen T. | AECgeeks | No 
 |Pauwels P. |Eindhoven University of Technology | No 
+|Heise. I   | RWTH Aachen University | Yes
 |Jonker R. | Geonovum | Yes 
 
 |===

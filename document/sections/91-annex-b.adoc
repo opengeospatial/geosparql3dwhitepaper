@@ -19,6 +19,8 @@ Two kinds of 3D support are distinguished:
 Each table shows the rows that contain at least one function with real 3D functionality. The remaining rows are listed in a collapsed block below the table, which can be opened in the HTML version.
 
 === Formatting functions
+
+.Alignment of formatting functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | http://www.opengis.net/def/function/geosparql/asGeoJSON[geof:asGeoJSON] | **link:https://postgis.net/docs/ST_AsGeoJSON.html[st_asgeojson]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_AsGeoJson.html[ST_AsGeoJson]** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asgeojson] |  | 
@@ -53,6 +55,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Convert geometries
+
+.Alignment of functions to convert geometries
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  | **link:https://postgis.net/docs/ST_ForceCurve.html[st_ForceCurve]** td-style:[background-color: #a9c8ea] | | |  | 
@@ -103,6 +107,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Create geometries
+
+.Alignment of functions to create geometries
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |st_extrude  | **link:https://h2gis.readthedocs.io/en/latest/ST_Extrude.html[st_extrude]** td-style:[background-color: #a9c8ea] | |  | 
@@ -273,6 +279,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Edit geometries
+
+.Alignment of functions to edit geometries
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_AddZ.html[st_addz]** td-style:[background-color: #a9c8ea] | |  | 
@@ -457,6 +465,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Topological Relations
+
+.Alignment of topological relations
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | geof:sfContains | st_contains | st_contains | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[contains] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class3d___solid_classifier.html++[BRepClass3d_SolidClassifier] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class___face_classifier.html++[BRepClass_FaceClassifier] (point in solid / face only)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html++[Side_of_triangle_mesh] (point in closed triangle mesh) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator>=, set superset)** td-style:[background-color: #a9c8ea] 
@@ -549,6 +559,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Measure
+
+.Alignment of measurement functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 | geof:area | st_area | st_area | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p8[area] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (SurfaceProperties)]** td-style:[background-color: #a9c8ea] | 
@@ -646,6 +658,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Count
+
+.Alignment of count functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  | **link:https://postgis.net/docs/ST_LocateBetweenElevations.html[st_locatebetweenelevations]** td-style:[background-color: #a9c8ea] |  | |  | 
@@ -670,6 +684,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Properties
+
+.Alignment of property functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Is3D.html[st_is3d]** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[is3d]** td-style:[background-color: #a9c8ea] |  | 
@@ -789,6 +805,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Topography
+
+.Alignment of topography functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Drape.html[st_drape]** td-style:[background-color: #a9c8ea] | |  | 
@@ -815,6 +833,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Triangulation
+
+.Alignment of triangulation functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_ConstrainedDelaunay.html[st_constraineddelaunay]** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[constraineddelaunaytriangulation] |  | 
@@ -836,6 +856,8 @@ Each table shows the rows that contain at least one function with real 3D functi
 ====
 
 === Export/import
+
+.Alignment of export and import functions
 |===
 | GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
 |  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importdxf]** td-style:[background-color: #a9c8ea] |  | 

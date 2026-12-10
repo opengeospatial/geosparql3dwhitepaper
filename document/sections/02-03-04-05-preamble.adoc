@@ -13,16 +13,5 @@ The following documents contain provisions that are referenced by this document 
 * [[[OGC-GeoSPARQL,OGC 22-047r1]]], Open Geospatial Consortium: _OGC GeoSPARQL 1.1_, 2024.
 * [[[OGC-SF,OGC 06-103r4]]], Open Geospatial Consortium: _OpenGIS Implementation Specification for Geographic information - Simple feature access - Part 1: Common architecture_.
 
-== Terms and Definitions
-
-=== Geodimension 
-This is the number of perpendicalar directions in which a geometry extends. A point, for example, extends in no direction, so its topological dimension is 0. A line has a length, but no width or height. Its topological dimension is 1. A cube has a topological dimension of 3.
-
-=== coordinatedimension
-In the geometric model that GeoSPARQL uses, points are the basic building blocks of geometry. A point geometry can have a different number of coordinates, depending on the space in which it is placed. A point on a flat map, or on the surface of a sphere, needs two coordinates. The __coordinate dimension__ is the number of coordinates in the points that define a Geometry. 
-
-=== spatialDimension
-In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space. The __spatial dimension__, therefore, can be used to denote the number of coordinates in a point, excluding the measurement value.
-
 == Conventions
 RDF classes, properties, and functions are represented using prefixed names. For example, geo:Geometry denotes a GeoSPARQL class, geo:hasGeometry a GeoSPARQL property, and geof:distance a GeoSPARQL function. Geometry examples are expressed using established encodings such as WKT where appropriate. 

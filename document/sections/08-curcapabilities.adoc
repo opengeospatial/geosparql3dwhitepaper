@@ -1,6 +1,6 @@
-== Current capabilities
+== Current capabilities of GeoSPARQL 1.1
 
-Realizing the motivation described above requires technical and semantic support for the standardized representation, integration, and querying of 3D spatial information. GeoSPARQL could provide such a foundation. First it is necessary to understand the current capabilities of the standard. This provides the basis for considering where additional capbilities or extensions may be needed. 
+Realizing the motivation described above requires technical and semantic support for the standardized representation, integration, and querying of 3D spatial information. GeoSPARQL could provide such a foundation. First it is necessary to understand the current capabilities of the standard, as well as its limitations with regard to 3D. Both form the basis for considering where additional capabilities or extensions may be needed.
 
 === GeoSPARQL
 
@@ -8,11 +8,9 @@ GeoSPARQL is arguably the most common geospatial extension of SPARQL. It was acc
 
 According to the standard document, "The OGC GeoSPARQL standard supports representing and querying geospatial data on the Semantic Web. GeoSPARQL defines a vocabulary for representing geospatial data in RDF, and it defines an extension to the SPARQL query language for processing geospatial data".
 
-==== Requirements addressed
+In order to define which capabilities GeoSPARQL needs to adopt for full 3D compatibility, we first take a look at the current capabilities of GeoSPARQL 1.1 with regard to 3D. GeoSPARQL version 1.1 consists of a Core module, a Topology Vocabulary extension, a Geometry extension, a Geometry Topology extension, an RDFS Entailment extension, and a Query Rewrite extension. Each of these modules will be briefly explained below.
 
-In order to define which capabilities GeoSPARQL needs to adopt for full 3D compatibility, we first take a look at GeoSPARQL 1.1 current capabilities with regards to 3D.
-
-===== Dimensionality
+==== Dimensionality
 
 In this white paper, when we discuss three dimensional data, we mean three dimensional geometries; instances of the class https://docs.ogc.org/is/22-047r1/22-047r1.html#_84414e8b-8ccc-407d-85b0-f3b474bba54d[geo:Geometry]. GeoSPARQL 1.1 defines three different properties for geometry that have to do with dimensionality:
 
@@ -40,14 +38,10 @@ The extended capabilities for GeoSPARQL discussed in this white paper concern th
 | point ZM (4 15 3 60) | 0 | 4 | 3
 |=== 
 
-===== Vocabulary
-GeoSPARQL version 1.1 consists of a Core module, a Topology Vocabulary extension, a Geometry extension, a Geometry Topology extension, an RDFS Entailment extension, and a Query Rewrite extension.
-Each of these modules will be briefly explained below.
-
-===== Core Module
+==== Core Module
 GeoSPARQL version 1.1 includes a CORE module. This defines the basic classes, relationships, and literals. These classes are suitable for both 2D and 3D.
 
-====== Topology Vocabulary Extension
+==== Topology Vocabulary Extension
 This extension provides standard definitions for spatial relationships that can exist between one spatial object and another. 
 
 Relations between geometries have been defined using three different sets of rules:
@@ -58,7 +52,7 @@ Relations between geometries have been defined using three different sets of rul
 
 These topological definitions specify topological relations in a 2D-context.
 
-====== Geometry Extension
+==== Geometry Extension
 GeoSPARQL 1.1 geometry module defines a class `Geometry` as a subclass of `SpatialObject`.
 
 An instance of `Geometry` is not restricted to two dimensions.  
@@ -82,9 +76,9 @@ image::../figures/3DinIFC_FIG01.png[align="center"]
 
 In addition, while boundary representations are supported in principle, their relation to aggregations of boundary surfaces is unsufficiently supported. Boundary surface aggregations may only be treated as GeometryCollections.
 
-====== Geometry Metadata
+==== Properties of spatial object
 
-Concerning metadata of 3D models, GeoSPARQL 1.1 provides properties which can be reused in 3D contexts.
+Concerning properties of spatial objects, GeoSPARQL 1.1 provides properties which can be reused in 3D contexts.
 In particular, the properties are:
 
 -  http://www.opengis.net/ont/geosparql#hasVolume[`geo:hasVolume`]
@@ -130,7 +124,7 @@ For example, a tree in the real world may be represented in databases with both 
 This should not require duplication of the tree entity — there can be one tree instance with both geometries linked, avoiding redundancy in the data model.
 
 
-===== Query functions with 3D support
+==== Query functions with 3D support
 
 GeoSPARQL 1.1 functions currently do not offer fully-featured 3D support. 
 However, the functions listed in <<tab_queryfuncs3d>> are functions which may take into account the Z coordinate, if they are available.
@@ -150,7 +144,7 @@ These functions check for the presence of Z coordinates or filter out maximum an
 Other query functions such as geof:intersection may exhibit an undefined und hence unwanted behavior when executed with 3D geometries, i.e. ignore the Z coordinate, reduce the 3D geometry to a (faulty) 2D geometry among others.
 The behavior currently depends on the specific implementation and has not been spelled out in the GeoSPARQL 1.1 specification.
 
-===== Geometry Topology Extension
+==== Geometry Topology Extension
 Another extension is the Geometry Topology extension. This provides query functions that return relationships between different geometries based on the topology vocabulary extension.
 
 The Geometry Topology Extension describes three sets of geometry relation functions, akin to the properties which were previously defined in the Topology Vocabulary extension.
@@ -161,38 +155,38 @@ It might be desirable to even use different sets of relations which will be avai
 
 Hence, the extension of the Geometry Topology extension with 3D topology functionality might be needed and its compatibility with the already available 2D topological relations would need to be examined.
 
-===== RDFS Entailment Extension
+==== RDFS Entailment Extension
 The RDFS Entailment extension provides rules for reasoning over geometries. Based on specific statements, additional information can be inferred.
 This kind of logical inference can also be applied to geometry. GeoSPARQL includes logic for reasoning over simple features geometries.
 
 All elements of the RDFS entailment extensions do not provide 3D capabilities either.
 
-===== Geometry Class Hierarchy
+==== Geometry Class Hierarchy
 
 As described in the Geometry Extension part, the Geometry class hierarchy will need to be extended to include 3D primitives and 3D specific types so that reasoners may take advantage of 3D types in reasoning tasks.
 This may need to be done for 3D serializations that are not equal to WKT and GML, since only for these two serializations, the RDFS Entailment was defined in GeoSPARQL 1.1.
 
-===== Query Rewrite Extension
+==== Query Rewrite Extension
 GeoSPARQL allows queries such as whether “Feature A” is located within “Feature B” using its vocabulary. The Query Rewrite extension specifies a RIF <<Boley:13:ROE>> rule that enables query rewriting. However, this extension does not support the rewriting of 3D queries.
 
 3D compatibility of the Query Rewrite extension would depend similarly on the 3D relations defined, since the Query Rewrite Extension would merely apply the graph patterns defined in the other extensions.
 
-==== Adoption of GeoSPARQL 1.1
+=== Adoption of GeoSPARQL 1.1
 The article "A GeoSPARQL Compliance Benchmark", Jovanovik, Homburg and Spasić <<ijgi10070487>> describes the results of a GeoSPARQL compliance benchmark. The measure of the extent of GeoSPARQL support in GeoSPARQL-enabled RDF triplestores was done in 2021. The article concludes that the GeoSPARQL standard, almost nine years after its initial release, is often only partially supported by major triplestore vendors. This raises the question of whether adding functionality to a standard increases implementation complexity, or whether new and more powerful capabilities can instead stimulate adoption by enabling new and more valuable use cases for software developers and users.
 
 On the https://portal.ogc.org/public_ogc/compliance/implementing.php?&specid=528[OGC Implementation Database] there is no organisation compliant with the OGC GeoSPARQL standard. There are four organisations that are implementing the GeoSPARQL (v 1.0) standard. 
 
-==== GeoSPARQL Aligments
+=== GeoSPARQL Alignments
 GeoSPARQL is aligned with a range of established ontologies and vocabularies covering different aspects of geospatial information, metadata, provenance, time, sensors, and linked data. See https://docs.ogc.org/is/22-047r1/22-047r1.html#_6f67539d-8b79-4a2b-b7b9-9b4a54e710d0[Annex E of the GeoSPARQL Standard]. Alignments with additional ontologies may be relevant for a broader 3D context. As an example, ontologies such as Reloc <<Goebel2024>>, BOT <<rasmussen2020bot>> and ifcOWL <<pauwels2016ifcowl>> can be interesting.
 
 
-==== GeoSPARQL functionality and geometries comparison
+=== GeoSPARQL functionality and geometries comparison
 GeoSPARQL functionality can be compared with established spatial database extensions such as PostGIS H2GIS and SpatiaLite. The alligment offers a useful basis for comparing common spatial operations and capabilities with those defined by GeoSPARQL. The selection for spatial databases is not intended to be exhaustive. Other spatial databases, libraries and systems could also be included, depending on the scope of the comparison. The selected systems should therefore be regarded as representative reference implementations rather than a complete overview of available spatial technologies.
 
 The comparison with existing open-source spatial technologies is intended to identify gaps between the functionality currently provided by GeoSPARQL and the capabilities available in established spatial databases. This provides an indication of the development potential of GeoSPARQL. The comparison can therefore be used to identify potential areas for further development and to assess which capabilities could add value to future versions of the standard.
 
 When focusing specifically on 3D functionality, the largest differences in the comparison are found in geometry creation and editing, spatial measurements, and operations related to triangulation and topographic geometry. Also the topological functions shows some gaps between GeoSPARQL and the functionality in the spatial databases. These areas contain functionality available in the compared spatial technologies that is not represented in GeoSPARQL. They therefore provide the clearest areas for investigating potential further development of 3D functionality in GeoSPARQL.
-See <<annex_alignments>> Annex A: Alignment GeoSPARQL and Open Source Relational Databases with Geospatial Support
+See <<annex_alignments>>.
 
-Besides the available functions, the geometry representations used by GeoSPARQL, such as WKT and GML, can also be compared with geometry representations used in other standards and technologies, such as IFC, STEP and Open CASCADE. The comparison shows that the largest differences in 3D geometry representation occur beyond basic points, curves and surfaces. IFC, STEP and OpenCascade provide more extensive representations for solids, volumes, boolean and constructive geometry, swept and revolved geometry and 3D transformations and spatial operations. These areas therefore provide relevant starting points for investigating potential extensions of GeoSPARQL for more comprehensive 3D geometry representation and processing. See Annex B: Allignment of Geometry
+Besides the available functions, the geometry representations used by GeoSPARQL, such as WKT and GML, can also be compared with geometry representations used in other standards and technologies, such as IFC, STEP and Open CASCADE. The comparison shows that the largest differences in 3D geometry representation occur beyond basic points, curves and surfaces. IFC, STEP and OpenCascade provide more extensive representations for solids, volumes, boolean and constructive geometry, swept and revolved geometry and 3D transformations and spatial operations. These areas therefore provide relevant starting points for investigating potential extensions of GeoSPARQL for more comprehensive 3D geometry representation and processing. See <<annex_geometry_alignment>>.
 

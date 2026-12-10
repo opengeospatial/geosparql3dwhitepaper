@@ -1,620 +1,1062 @@
 [appendix]
-== Alignment of Geometry Types
+[[annex_alignments]]
+== Alignment GeoSPARQL and Open Source Relational Databases with Geospatial Support .
 
-This annex gives an overview of geometry types in ISO 19107, GML, IFC, STEP, OpenCASCADE, CGAL and WKT. It shows which geometry types are similar to one another; the alignment is not a 100% match. OpenCASCADE and CGAL are included as representative geometry kernels: OpenCASCADE is a B-rep kernel used in practice to process IFC and STEP geometry, for example by IfcOpenShell, while CGAL, through SFCGAL, provides the 3D functions of PostGIS (see <<annex_alignments>>). Kernel entries marked as operation are functions rather than geometry types.
+Based on: 
 
+- GeoSPARQL: https://docs.ogc.org/is/22-047r1/22-047r1.html#_a246f459-3a54-431d-90eb-d0f9ad18a47c[GeoSPARQL Specification]
+- PostGIS: https://postgis.net/docs/PostGIS_Special_Functions_Index.html#PostGIS_3D_Functions[PostGIS Functions that support 3D]
+- H2GIS: https://h2gis.readthedocs.io/en/latest/geometry-conversion-3D.html#[paragraph Geometry 3D/4D functions]
+- Spatiallite: https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html[overview of Spatiallite]
+- OpenCASCADE: https://occt3d.com/dev/doc/refman/html/[OpenCASCADE]
+- CGAL: https://doc.cgal.org/latest/Manual/packages.html[CGAL Manual]
 
-=== Points
+Two kinds of 3D support are distinguished:
 
-A Point is a 0-dimensional geometric object that represents a single location in a coordinate space.
+* Functions shown in *bold* on a blue background offer real 3D functionality: their result contains Z values, or they use the Z values in their computation.
+* Functions shown on a light blue background accept 3D geometries, but ignore or drop the Z values. They are 2D functions applied to 3D geometries.
 
-.Aligment of Points
+Each table shows the rows that contain at least one function with real 3D functionality. The remaining rows are listed in a collapsed block below the table, which can be opened in the HTML version.
+
+=== Formatting functions
+
+.Alignment of formatting functions
 |===
-| ISO 19107 | GML      | IFC | STEP | OpenCascade | CGAL | WKT 
-|||link:https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCartesianPoint.htm[IfcCartesianPoint] |  link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_point[cartesian_point] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___cartesian_point.html[Geom2d_CartesianPoint] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___cartesian_point.html[Geom_CartesianPoint] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__2.html++[Point_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__3.html++[Point_3] |
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Point[GM_Point]| link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:Point] |     | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___point.html[Geom2d_Point] + 
-link:https://dev.opencascade.org/doc/refman/html/class_geom___point.html[Geom_Point]| | link:https://www.ogc.org/standards/sfa/[POINT (x y (z)(m))] 
-
-|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_point[cylindrical_point] | | | 
-
-|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_point[spherical_point] | | | 
-
-|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.polar_point[polar_point] | | | 
-
-|||link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPointByDistanceExpression.htm[IfcPointByDistanceExpression] ||  | |
-
-|||link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPointOnCurve.htm[IfcPointOnCurve] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.point_on_curve[point_on_curve] | | |
-
-|||link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPointOnSurface.htm[IfcPointOnSurface] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.point_on_surface[point_on_surface] || |
-
-|||| https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.point_in_volum[point_in_volume]|| |
-
-|||| https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.point_replica[point_replica]|| |
-
-|||| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.degenerate_pcurve[degenerate_pcurve] || |
-
-|||| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.evaluated_degenerate_pcurv[evaluated_degenerate_pcurve] || |
-
-| | | | | | link:++https://doc.cgal.org/latest/Circular_kernel_3/classCGAL_1_1Circular__arc__point__3.html++[Circular_arc_point_3] (points on circles and arcs) | 
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| http://www.opengis.net/def/function/geosparql/asGeoJSON[geof:asGeoJSON] | **link:https://postgis.net/docs/ST_AsGeoJSON.html[st_asgeojson]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_AsGeoJson.html[ST_AsGeoJson]** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asgeojson] |  | 
+| http://www.opengis.net/def/function/geosparql/asGML[geof:asGML] | **link:https://postgis.net/docs/ST_AsGML.html[st_asgml]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_AsGML.html[st_asgml]** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asgml] |  | 
+| http://www.opengis.net/def/function/geosparql/asKML[geof:asKML] | **link:https://postgis.net/docs/ST_AsKML.html[st_askml]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_AsKML.html[ST_AsKML]** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[askml] |  | 
+| http://www.opengis.net/def/function/geosparql/asEWKB[geof:asEWKB] | **link:https://postgis.net/docs/ST_AsEWKB.html[st_asewkb]** td-style:[background-color: #a9c8ea] | link:https://h2gis.readthedocs.io/en/latest/ST_AsEWKB.html[AsEWKB] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asewkb] |  | 
+|  | **link:https://postgis.net/docs/ST_AsHEXEWKB.html[st_ashexewkb]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_AsX3D.html[ST_AsX3D]** td-style:[background-color: #a9c8ea] |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[asx3d]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_AsEWKT.html[st_asewkt]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asewkt] |  | 
+|  | **link:https://postgis.net/docs/ST_AsBinary.html[st_asbinary]** td-style:[background-color: #a9c8ea] | st_asbinary | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3[asbinary] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asfgf]** td-style:[background-color: #a9c8ea] |  | 
 |===
 
-=== Lines and Curves
-
-A Curve is an abstract geometry base class representing a 1-dimensional geometric object stored as a sequence of points.
-
-Lines are 1-dimensional curves formed by a sequence of two or more coordinate vertices connected by straight, linearly interpolated segments.
-
-.Alignment of Lines and Curves
+.Formatting functions: functions without 3D support
+[%collapsible]
+====
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|link:http://www.opengis.net/def/geometry/iso-19107/2003/gm_curve[GM_Curve] | link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:Curve] |  |  | | |
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_OrientableCurve[GM_OrientableCurve]| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:OrientableCurve] |  |  || | 
-
-|GM_Arc| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Arc] |  |  | | link:++https://doc.cgal.org/latest/Circular_kernel_2/classCGAL_1_1Circular__arc__2.html++[Circular_arc_2] + link:++https://doc.cgal.org/latest/Circular_kernel_3/classCGAL_1_1Circular__arc__3.html++[Circular_arc_3] (three-point constructor does not guarantee that the middle point lies on the arc) |link:https://www.ogc.org/standards/sfa/[CIRCULARSTRING(x y (z)(m))]
-
-|GM_ArcByBulge| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:ArcByBulge] |  |  | | |
-
-|GM_ArcString|link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:ArcString]  |  |  | | |
-
-|GM_ArcStringByBulge| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:ArcStringByBulge] |  |  | | |
-
-|| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:CircleByCenterPoint] |  |  | | |
-
-|| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:CubicSpline] |  |  | | |
-
-|| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Knot] |  |  | | |
-
-|| gml:AffinePlacement |  |  | | |
-
-|| gml:AbstractSurface |  |  | | |
-
-|| link:https://schemas.opengis.net/gml/3.2.1/geometryBasic2d.xsd[gml:Polygon] |  |  | | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html++[Polygon_2] + link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__with__holes__2.html++[Polygon_with_holes_2] (2D) |link:https://www.ogc.org/standards/sfa[POLYGON(x y (z)(m))]
-
-|GM_Polygon| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Polygonpatch] |  |  | | |
-
-| link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Ring[GM_Ring] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Ring] |  |  |  | |
-
-| | gml:AbstractRing|  |  | | |
-
-| | link:https://schemas.opengis.net/gml/3.2.1/geometryBasic2d.xsd[gml:LinearRing] |  |  | | |
-
-| | gml:Surface|  |  | | |
-
-| | gml:Patches|  |  || |
-
-| | gml:AbstractRing|  |  | | | 
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_OrientableSurface[GM_OrientableSurface] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:OrientableSurface] |  |  || |
-
-||link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Bspline] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBSplineCurveWithKnots.htm[IfcBSplineCurveWithKnots]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_curve_with_knots[B_spline_curve_with_knots] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___b_spline_curve.html[Geom2d_BSplineCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___b_spline_curve.html[Geom_BSplineCurve] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRationalBSplineCurveWithKnots.htm[IfcRationalBSplineCurveWithKnots]  | || |
-
-|GM_Bezier| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Bezier]|  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bezier_curve[bezier_curve] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___bezier_curve.html[Geom2D_BezierCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___bezier_curve.html[Geom_BezierCurve] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__Bezier__curve__traits__2.html++[Arr_Bezier_curve_traits_2] (2D; nested Curve_2) |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_b_spline_curve[rational_b_spline_curve] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.local_b_spline[local_b_spline] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.uniform_curve[uniform_curve] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.quasi_uniform_curve[quasi_uniform_curve] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.locally_refined_spline_curve[locally_refined_spline_curve]  || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_locally_refined_spline_curve[rational_locally_refined_spline_curve]  || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.trimmed_curve[trimmed_curve]   |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___trimmed_curve.html[Geom2d_TrimmedCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___trimmed_curve.html[Geom_TrimmedCurve] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCompositeCurveOnSurface.htm[IfcCompositeCurveOnSurface]  | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBoundaryCurve.htm[IfcBoundaryCurve] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.boundary_curve[boundary_curve]|| |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOuterBoundaryCurve.htm[IfcOuterBoundaryCurve] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.outer_boundary_curve[outer_boundary_curve] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcGradientCurve.htm[IfcGradientCurve]  | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSegmentedReferenceCurve.htm[IfcSegmentedReferenceCurve]  | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcIndexedPolyCurve.htm[IfcIndexedPolyCurve]  | || |
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_LineString[GM_LineString] | gml:LineStringSegment | | || link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__polyline__traits__2.html++[Arr_polyline_traits_2] (2D; nested Curve_2) |LINESTRING(x y (z)(m)) 
-
-||link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:LineString] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPolyline.htm[IfcPolyline]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.polyline[polyline] |link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___wire.html[TopoDS_Wire] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcTrimmedCurve.htm[IfcTrimmedCurve]  | || |
-
-|GM_Circle|link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Circle] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCircle.htm[IfcCircle] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.circle[circle] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___circle.html[Geom2d_Circle] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___circle.html[Geom_Circle] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Circle__2.html++[Circle_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Circle__3.html++[Circle_3] |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcEllipse.htm[IfcElipse] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.elipse[elipse] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___ellipse.html[Geom2d_Ellipse] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___ellipse.html[Geom_Ellipse] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcLine.htm[IfcLine]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.line[line] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___line.html[Geom2d_Line] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___line.html[Geom_Line] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Line__2.html++[Line_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Line__3.html++[Line_3] |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.hyperbola[hyperbola] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___hyperbola.html[Geom2d_Hyperbola] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___hyperbola.html[Geom_Hyperbola] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.parabola[parabola] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___parabola.html[Geom2d_Parabola] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___parabola.html[Geom_Parabola] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
-
-|| gml:OffsetCurve | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOffsetCurve2D.htm[IfcOffsetCurve2D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.offset_curve_2d[offset_curve_2d] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___offset_curve.html[Geom2d_OffsetCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___offset_curve.html[Geom_OffsetCurve] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOffsetCurve3D.htm[IfcOffsetCurve3D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.offset_curve_3d[offset_curve_3d] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOffsetCurveByDistances.htm[IfcOffsetCurveByDistances] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPcurve.htm[IfcPcurve] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.pcurve[pcurve]  || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bounded_pcurve[bounded_pcurve]  || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPolynomialCurve.htm[IfcPolynomialCurve] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcClothoid.htm[IfcClothoid] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.clothoid[clothoid] || |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.circular_involute[circular_involute] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCosineSpiral.htm[IfcCosineSpiral] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSecondOrderPolynomialSpiral.htm[IfcSecondOrderPolynomialSpiral] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcThirdOrderPolynomialSpiral.htm[IfcThirdOrderPolynomialSpiral] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSeventhOrderPolynomialSpiral.htm[IfcSeventhOrderPolynomialSpiral] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSineSpiral.htm[IfcSineSpiral] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSurfaceCurve.htm[IfcSurfaceCurve] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.surface_curve[surface_curve] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcIntersectionCurve.htm[ifcIntersectionCurve] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.intersection_curve[intersection_curve] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.seam_curve[seam_curve] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bounded_surface_curve[bounded_surface_curve] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.composite_curve_on_surface[composite_curve_on_surface] || |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.curve_replica[curve_replica] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSeamCurve.htm[IfcSeamCurve] | || |
-
-|| | |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___vector_with_magnitude.html[Geom2d_VectorWithMagnitude] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___vector_with_magnitude.html[Geom_VectorWithMagnitude]  || link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Vector__3.html++[Vector_3] |
-
-|| | | |link:https://dev.opencascade.org/doc/refman/html/class_shape_extend___complex_curve.html[shapeExtend_ComplexCurve] | |
-
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| http://www.opengis.net/def/function/geosparql/asWKT[geof:asWKT] |  | st_aswkt | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3[aswkt] |  | 
+|  | st_assvg |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[assvg] |  | 
+|  | st_astext | st_astext | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3[astext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[astwkb] |  | 
+| http://www.opengis.net/def/function/geosparql/asDGGS[geof:asDGGS] |  |  | |  | 
+| http://www.opengis.net/def/function/geosparql/asGeoCode[geof:asGeoCode] |  |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[asgpb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[asencodedpolyline] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_astext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[gcp_astext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_asprojstring] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_aswkt] |  | 
+|===
+====
+
+=== Convert geometries
+
+.Alignment of functions to convert geometries
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  | **link:https://postgis.net/docs/ST_ForceCurve.html[st_ForceCurve]** td-style:[background-color: #a9c8ea] | | |  | 
+|  | **link:https://postgis.net/docs/ST_Force_3D.html[st_force_3d]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_Force3D.html[st_force3d]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/ST_Force_3DZ.html[st_force_3dz]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_Force_4D.html[st_force_4d]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_Force4D.html[st_Force4D]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/ST_Force_Collection.html[st_force_collection]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_ForceRHR.html[st_forcerhr]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/CG_ForceLHR.html[CG_ForceLHR]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[forcelhr] |  | **link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html#a0c5101c40aedd3babdcf0abfa8f553c9++[Polygon_2::reverse_orientation] + link:++https://doc.cgal.org/latest/PMP_Mesh_repair/group__PMP__orientation__grp.html#gad8a3439883e3e76651f96d15ba58b2bc++[reverse_face_orientations] (reverses; check the orientation first)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_ForcePolygonCCW.html[ForcePolygonCCW]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[forcepolygonccw] |  | 
+|  | **link:https://postgis.net/docs/ST_ForcePolygonCW.html[ForcePolygonCW]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[forcepolygoncw] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[spatnetfromtgeo]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_ShiftLongitude.html[st_shift_longitude]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[st_shift_longitude] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[tinypointencode]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_CurveToLine.html[st_curvetoline]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_LineToCurve.html[st_linetocurve]** td-style:[background-color: #a9c8ea] |  | |  | 
 |===
 
-=== Surface
-
-A surface is a 2-dimensional geometric object that sits within the core geometry type hierarchy.
-
-.Alignment of Surfaces
+.Convert geometries: functions without 3D support
+[%collapsible]
+====
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Surfac[GM_Surface] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Surface] |  |  || |
-
-|GM_PolyhedralSurface | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:PolyhedralSurface] |  |  || link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] + link:++https://doc.cgal.org/latest/Polyhedron/classCGAL_1_1Polyhedron__3.html++[Polyhedron_3] |
-
-|GM_TriangulatedSurface | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:TriangulatedSurface] |  link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcTriangulatedFaceSet.htm[IfcTriangulatedFaceSet]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.triangulated_face[triangulated_face] || link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] (triangle mesh) |
-
-|GM_Tin | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Tin] |  |  || link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Delaunay__triangulation__2.html++[Delaunay_triangulation_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Projection__traits__xy__3.html++[Projection_traits_xy_3] (xy height field) |
-
-|GM_SurfacePatch | gml:AbstractSurfacePatch|  |  || |
-
-| | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Triangle] |  |  || link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Triangle__3.html++[Triangle_3] |
-
-| | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Rectangle] |  |  ||  |
-
-|GM_PointGrid| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:PointGrid] |  |  || |
-
-|GM_ParametricCurveSurface| gml:AbstractParametricCurveSurface|  |  || |
-
-|GM_GriddedSurface| gml:AbstractGriddedSurface|  |  || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPlane.htm[IfcPlane] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.plane[plane] |link:https://dev.opencascade.org/doc/refman/html/class_geom___plane.html[Geom_Plane] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Plane__3.html++[Plane_3] + link:++https://doc.cgal.org/latest/Shape_detection/classCGAL_1_1Shape__detection_1_1Plane.html++[Shape_detection::Plane] (detected surface, point clouds) |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCylindricalSurface.htm[IfcCylindricalSurface] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_surface[cylindrical_surface] |link:https://dev.opencascade.org/doc/refman/html/class_geom___cylindrical_surface.html[Geom_CylindricalSurface] | link:++https://doc.cgal.org/latest/Shape_detection/classCGAL_1_1Shape__detection_1_1Cylinder.html++[Shape_detection::Cylinder] (detected surface, point clouds) |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.conical_surface[conical_surface] |link:https://dev.opencascade.org/doc/refman/html/class_geom___conical_surface.html[Geom_ConicalSurface] | link:++https://doc.cgal.org/latest/Shape_detection/classCGAL_1_1Shape__detection_1_1Cone.html++[Shape_detection::Cone] (detected surface, point clouds) |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSphericalSurface.htm[IfcSphericalSurface] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_surface[spherical_surface] |link:https://dev.opencascade.org/doc/refman/html/class_geom___spherical_surface.html[Geom_SphericalSurface] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Sphere__3.html++[Sphere_3] + link:++https://doc.cgal.org/latest/Shape_detection/classCGAL_1_1Shape__detection_1_1Sphere.html++[Shape_detection::Sphere] (detected surface, point clouds) |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcToroidalSurface.htm[IfcToroidalSurface] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.toroidal_surface[toroidal_surface] |link:https://dev.opencascade.org/doc/refman/html/class_geom___toroidal_surface.html[Geom_ToroidalSurface] | link:++https://doc.cgal.org/latest/Shape_detection/classCGAL_1_1Shape__detection_1_1Torus.html++[Shape_detection::Torus] (detected surface, point clouds) |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.degenerate_toroidal_surface[degenerate_toroidal_surface] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.dupin_cyclide_surface[dupin_cyclide_surface] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBSplineSurface.htm[IfcBSplineSurface] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_surface[b_spline_surface]  |link:https://dev.opencascade.org/doc/refman/html/class_geom___b_spline_surface.html[Geom_BSplineSurface] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBSplineSurfaceWithKnots.htm[IfcBSplineSurfaceWithKnots] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_surface_with_knots[b_spline_surface_with_knots]  || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.uniform_surface[uniform_surface] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.uasi_uniform_surface[uasi_uniform_surface] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bezier_surface[bezier_surface]  |link:https://dev.opencascade.org/doc/refman/html/class_geom___bezier_surface.html[Geom_BezierSurface] | |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_b_spline_surface[rational_b_spline_surface]  || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.locally_refined_spline_surface[locally_refined_spline_surface]   || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_locally_refined_spline_surface[rational_locally_refined_spline_surface]  || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCurveBoundedPlane.htm[IfcCurveBoundedPlane] +
-link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCurveBoundedSurface.htm[IfcCurveBoundedSurface] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.curve_bounded_surface[curve_bounded_surface]  || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.surface_patch[surface_patch] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.offset_surface[offset_surface] |link:https://dev.opencascade.org/doc/refman/html/class_geom___offset_surface.html[Geom_OffsetSurface] | |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.oriented_surface[oriented_surface] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.surface_replica[surface_replica] || |
-
-|| | ||link:https://dev.opencascade.org/doc/refman/html/class_geom___surface.html[Geom_Surface] | |
-
-|| | ||link:https://dev.opencascade.org/doc/refman/html/class_geom___osculating_surface.html[Geom_OsculatingSurface] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRectangularTrimmedSurface.htm[IfcRectangularTrimmedSurface] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rectangular_trimmed_surface[rectangular_trimmed_surface] |link:https://dev.opencascade.org/doc/refman/html/class_geom___rectangular_trimmed_surface.html[Geom_RectangularTrimmedSurface] | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSectionedSurface.htm[IfcSectionedSurface] | || |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  | link:https://postgis.net/docs/ST_Force2D.html[st_Force2d] td-style:[background-color: #e6f0fa] | st_force2d td-style:[background-color: #e6f0fa] | |  | 
+|  | st_force_3dm | link:https://h2gis.readthedocs.io/en/latest/ST_Force3DM.html[st_force3dm] | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[forceasnull] |  | 
+|  | link:https://postgis.net/docs/ST_ForceSFS.html[st_forcerSFS] |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[normalizelonlat] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[project] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[spatnetfromgeom] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[sridfromauthcrs] |  | 
+|  | st_wkbtosql |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[st_wkbtosql] |  | 
+|  | st_wkttosql |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[st_wkttosql] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[togars] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#compress[uncompressgeometry] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#xmlBlob[xb_getgeometry] |  | 
+|  |  | st_projectpoint | |  | 
+|  |  | st_tomultipoint | |  | 
+|  |  | st_tomultisegments | |  | 
+|  | st_geogfromtext |  | |  | 
+|  | st_geogfromwkb |  | |  | 
+|  | st_geographyfromtext |  | |  | 
+|  | st_geometryfromtext |  | |  | 
+|  | st_gmltosql |  | |  | 
+|  | st_linefromwkb |  | |  | 
+|  | st_linestringfromwkb |  | |  | 
 |===
+====
 
-=== Primitives
+=== Create geometries
 
-A primitive (like a block or ellipsoid) can be defined with just a few parameters. It is more efficient than describing the same shape with triangles (mesh) or surfaces (B-rep). It keeps files smaller and mathematically exact.  
-
-.Alignment of Primitives
+.Alignment of functions to create geometries
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-| |  |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBlock.htm[IfcBlock] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.block[block] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
-link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_box.html[(BRepPrimAPI_MakeBox)] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Iso__cuboid__3.html++[Iso_cuboid_3] (axis-aligned only) |
-
-||  | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRectangularPyramid.htm[IfcRectangularPyramid] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.rectangular_pyramid[rectangular_pyramid] || |
-
-|GM_Cone| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Cone] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRightCircularCone.htm[IfcRightCircularCone] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.right_circular_cone[right_circular_cone] +
-link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.eccentric_cone[eccentric_cone] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
-link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_cone.html[(BRepPrimAPI_MakeCone)]  | |
-
-|GM_Cylinder| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Cylinder] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRightCircularCylinder.htm[IfcRightCircularCylinder] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.right_circular_cylinder[right_circular_cylinder] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
-link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_cylinder.html[(BRepPrimAPI_MakeCylinder)] | |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.ellipsoid[ellipsoid] |  | |
-
-|| |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_half_space.html[(BRepPrimAPI_MakeHalfSpace)] | |
-
-|| |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
-link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_prism.html[(BRepPrimAPI_MakePrism)] | |
-
-|| |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
-link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_revol.html[(BRepPrimAPI_MakeRevol)] | |
-
-|| |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_revolution.html[(BRepPrimAPI_MakeRevolution)] | |
-
-|GM_Sphere| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Sphere] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSphere.htm[IfcSphere] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.sphere[sphere] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_sphere.html[(BRepPrimAPI_MakeSphere)] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Sphere__3.html++[Sphere_3] (sphere surface; solid via bounded_side) |
-
- || |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- link:https://dev.opencascade.org/doc/refman/html/class_b_rep_offset_a_p_i___make_pipe.html[(BRepPrimAPI_MakePipe)] | |
-
-  || |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- link:https://dev.opencascade.org/doc/refman/html/class_b_rep_offset_a_p_i___make_pipe_shell.html[(BRepPrimAPI_MakePipeShell)] | |
-
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.torus[torus] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_torus.html[(BRepPrimAPI_MakeTorus)] | |
-
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.right_angular_wedge[right_angular_wedge] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
- link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_wedge.html[(BRepPrimAPI_MakeWedge)] | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.tetrahedron[tetrahedron] |  | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Tetrahedron__3.html++[Tetrahedron_3] |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.convex_hexahedron[convex_hexahedron] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.faceted_primitive[faceted_primitive] |  | |
-
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |st_extrude  | **link:https://h2gis.readthedocs.io/en/latest/ST_Extrude.html[st_extrude]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/CG_Extrude.html[CG_Extrude]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_prim_a_p_i___make_prism.html++[BRepPrimAPI_MakePrism]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/PMP_Remeshing/group__PMP__meshing__grp.html#gaf70b64f0ab2649785c14876a6ed328d6++[extrude_mesh] (surface meshes only; output may self-intersect)** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/boundary[geof:boundary] | **link:https://postgis.net/docs/ST_Boundary.html[st_boundary]** td-style:[background-color: #a9c8ea] | st_boundary | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[boundary] | **link:++https://occt3d.com/dev/doc/refman/html/class_shape_analysis___free_bounds.html++[ShapeAnalysis_FreeBounds] (free edges of open faces/shells)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (boundary())** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/boundingCircle[geof:boundingCircle] |  | st_boundingcircle | |  | **link:++https://doc.cgal.org/latest/Bounding_volumes/classCGAL_1_1Min__circle__2.html++[Min_circle_2] + link:++https://doc.cgal.org/latest/Bounding_volumes/classCGAL_1_1Min__sphere__of__spheres__d.html++[Min_sphere_of_spheres_d]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_BoundingDiagonal.html[st_BoundingDiagonal]** td-style:[background-color: #a9c8ea] |  | |  | 
+| http://www.opengis.net/def/function/geosparql/convexHull[geof:convexHull] | **link:https://postgis.net/docs/ST_ConvexHull.html[st_convexhull]** td-style:[background-color: #a9c8ea] | st_convexhull | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[convexhull] |  | link:++https://doc.cgal.org/latest/Convex_hull_2/group__PkgConvexHull2Functions.html#ga8241d43969ff61cb9be46811c2e9e176++[convex_hull_2] (2D points)
+|  | **link:https://postgis.net/docs/CG_3DConvexHull.html[CG_3DConvexHull]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/Convex_hull_3/group__PkgConvexHull3Functions.html#gadc8318947c2133e56b2e56171b2ecd7d++[convex_hull_3] (3D points)** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/difference[geof:difference] | **link:https://postgis.net/docs/ST_Difference.html[st_difference]** td-style:[background-color: #a9c8ea] | st_difference | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[difference] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___cut.html++[BRepAlgoAPI_Cut]** td-style:[background-color: #a9c8ea] | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__difference.html++[difference] (2D polygons, regularized)
+|  | **link:https://postgis.net/docs/CG_3DDifference.html[CG_3DDifference]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga02fa6ed9116a759ecfb87063392f5455++[corefine_and_compute_difference] (closed triangle meshes)** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/envelope[geof:envelope] | st_envelope | st_envelope | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[envelope] | **link:++https://occt3d.com/dev/doc/refman/html/class_bnd___box.html++[Bnd_Box] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_bnd_lib.html++[BRepBndLib] (3D; AddOptimal for a tight box)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Principal_component_analysis/group__PkgPrincipalComponentAnalysisDbb.html#ga7674a40dcf2ee64bebc89d97bf801c1d++[bounding_box] (of points) + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Bbox__2.html++[Bbox_2]** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/symDifference[geof:symDifference] | **link:https://postgis.net/docs/ST_SymDifference.html[st_symdifference]** td-style:[background-color: #a9c8ea] | st_symdifference | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[symdifference] |  | **link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__symmetric__difference.html++[symmetric_difference] (2D polygons, regularized) + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (symmetric_difference())** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/union[geof:union] | **link:https://postgis.net/docs/ST_Union.html[st_union]** td-style:[background-color: #a9c8ea] | st_union | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[gunion] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___fuse.html++[BRepAlgoAPI_Fuse]** td-style:[background-color: #a9c8ea] | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__join.html++[join] (2D polygons, regularized)
+|  | **link:https://postgis.net/docs/CG_3DUnion.html[CG_3DUnion]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga95f618914f8d54d840065204b029492f++[corefine_and_compute_union] (closed triangle meshes)** td-style:[background-color: #a9c8ea] 
+| http://www.opengis.net/def/function/geosparql/patchN[geof:patchN] | **link:https://postgis.net/docs/ST_PatchN.html[st_PatchN]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/CG_MakeSolid.html[CG_MakeSolid]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___sewing.html++[BRepBuilderAPI_Sewing] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___make_solid.html++[BRepBuilderAPI_MakeSolid] (from a closed shell; no coherence check)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (from a closed polygon mesh)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_LineSubstring.html[ST_LineSubstring]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_create]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_createscale]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_createtranslate]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#dims-cast[casttoxyz]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#dims-cast[casttoxyzm]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_Collect.html[st_collect]** td-style:[background-color: #a9c8ea] | st_collect | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[collect] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[createnetwork]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[createtopology]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_GeomFromEWKB.html[st_geomfromewkb]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[geomfromewkb] |  | 
+|  | **link:https://postgis.net/docs/ST_GeomFromEWKT.html[st_geomfromewkt]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[geomfromewkt] |  | 
+|  | **link:https://postgis.net/docs/ST_GeomFromGeoJSON.html[st_GeomFromGeoJSON]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[geomfromgeojson] |  | 
+|  | **link:https://postgis.net/docs/ST_GeomFromGML.html[st_geomfromgml]** td-style:[background-color: #a9c8ea] | **st_geomfromgml** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[geomfromgml] |  | 
+|  | **link:https://postgis.net/docs/ST_GeomFromKML.html[st_geomfromkml]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[geomfromkml] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgmakepointz]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgmakepointzm]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_MakeLine.html[st_makeline]** td-style:[background-color: #a9c8ea] | st_makeline | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makeline] |  | 
+|  | **link:https://postgis.net/docs/ST_MakePoint.html[st_makepoint]** td-style:[background-color: #a9c8ea] | **st_makepoint** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makepoint] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makepointz]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makepointzm]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_MakePolygon.html[st_makepolygon]** td-style:[background-color: #a9c8ea] | st_makepolygon | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[makepolygon] |  | 
+|  | **link:https://postgis.net/docs/ST_PointFromWKB.html[st_pointfromwkb]** td-style:[background-color: #a9c8ea] | st_pointfromwkb | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[pointfromwkb] |  | 
+|  | **link:https://postgis.net/docs/ST_PointOnSurface.html[st_pointonsurface]** td-style:[background-color: #a9c8ea] | st_pointonsurface  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[pointonsurface] |  | 
+|  | link:https://postgis.net/docs/ST_Points.html[st_point] | **st_point** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[st_point] |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Tesselate.html[st_tessellate]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/CG_Tesselate.html[CG_Tesselate]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_mesh___incremental_mesh.html++[BRepMesh_IncrementalMesh]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/PMP_Remeshing/group__PMP__meshing__grp.html#ga626f12385ac7fb10125772c3786b4ea8++[triangulate_faces] (polygon meshes, in place)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_LineFromMultiPoint.html[st_linefrommultipoint]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | st_makebox3d |  | |  | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Iso__cuboid__3.html++[Iso_cuboid_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_Polygon.html[st_polygon]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  |  | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_prim_a_p_i___make_revol.html++[BRepPrimAPI_MakeRevol] (revolution)** td-style:[background-color: #a9c8ea] | 
+|  |  |  |  | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_thick_solid.html++[BRepOffsetAPI_MakeThickSolid] (hollow solid)** td-style:[background-color: #a9c8ea] | 
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Poisson_surface_reconstruction_3/group__PkgPoissonSurfaceReconstruction3Ref.html#ga2470854cf03552ecee02f11c17024ddf++[poisson_surface_reconstruction_delaunay] (surface from a point cloud with oriented normals)** td-style:[background-color: #a9c8ea] 
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Polygonal_surface_reconstruction/classCGAL_1_1Polygonal__surface__reconstruction.html++[Polygonal_surface_reconstruction] (piecewise-planar surface from point cloud)** td-style:[background-color: #a9c8ea] 
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Straight_skeleton_2/group__PkgStraightSkeleton2Extrusion.html#ga0d1ccb10934bb54fb88a6174f30dfe49++[extrude_skeleton] (extrusion of a 2D polygon with sloped sides)** td-style:[background-color: #a9c8ea] 
+|  |  |  |  | **link:++https://occt3d.com/dev/doc/refman/html/class_bnd___o_b_b.html++[Bnd_OBB] (oriented 3D bounding box)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Optimal_bounding_box/group__PkgOptimalBoundingBox__Oriented__bounding__box.html#gac1917f59df722d338d44a63d3a8aa14a++[oriented_bounding_box] (approximate minimum-volume 3D box)** td-style:[background-color: #a9c8ea] 
 |===
 
-
-=== Boolean Geometry
-
-Defined constructively, not by its boundary. Boolean geometry is the representation of 3D shapes by combining or subtracting simpler solids using Boolean operations like union, intersection, and difference.
-
-.Alignement of Boolean Geometries
+.Create geometries: functions without 3D support
+[%collapsible]
+====
 |===
-| ISO 19107 | GML | IFC| STEP | OpenCascade | CGAL | WKT 
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCsgSolid.htm[IfcCsgSolid] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.csg_solid[Csg_solid] || |
-||  | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBooleanResult.htm[IfcBooleanResult]| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.boolean_result[boolean_result] |link:https://dev.opencascade.org/doc/refman/html/class_b_rep_algo_a_p_i___boolean_operation.html[BRepAlgoAPI_BooleanOperation]| link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#gaafa5e46c35c3fef461a47d73b4566961++[corefine_and_compute_boolean_operations] (operation; evaluated, no stored CSG) + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (evaluated) |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_GeometryShadow.html[st_geometryshadow] td-style:[background-color: #e6f0fa] | |  | 
+|  | st_minimumboundingcircle |  | |  | 
+| http://www.opengis.net/def/function/geosparql/concaveHull[geof:concaveHull] |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[concavehull] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_createrotate] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_createxroll] |  | 
+|  | st_bdmpolyfromtext |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[bdmpolyfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[bdmpolyfromwkb] |  | 
+|  | st_bdpolyfromtext |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[bdpolyfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[bdpolyfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[blobfromfile] |  | 
+|  | st_buildarea |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[buildarea] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[buildcirclembr] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[buildmbr] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[castautomagic] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[casttoblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[casttodouble] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttogeometycollection] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[casttointeger] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttolinestring] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttomulti] |  | 
+|  |  | st_tomultiline | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttomultilinestring] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttomultipoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttomultipolygon] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttopoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttopolygon] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#cast[casttosingle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[casttotext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#dims-cast[casttoxy] td-style:[background-color: #e6f0fa] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#dims-cast[casttoxym] |  | 
+|  | st_collectionextract | st_collectionextract | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[collectionextract] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[createroutingnodes] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[createtopogeo] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[dissolvepoints] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[dissolvesegments] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[elementarygeometries] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[extractmultilinestring] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[extractmultipoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[extractmultipolygon] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[geomcollfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[geomcollfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[geometrycollectionfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[geometrycollectionfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[geometrypointencode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[geomfromexifgpsblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[geomfromfgf] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[geomfromgpb] |  | 
+|  | st_geomfromtext | st_geomfromtext | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[geomfromtext] |  | 
+|  | st_geomfromwkb | st_geomfromwkb | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[geomfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosconcavehull] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgmakepoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgmakepointm] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[gunion] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[hexagonalgrid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[hilbertcode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p3misc[linefromencodedpolyline] |  | 
+|  | st_linefromtext | st_linefromtext | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[linefromtext] / link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[linestringfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[linefromwkb] / link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[linestringfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[linesfromrings] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[linestringfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[linestringfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makearc] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makecircle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makecircularsector] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makecircularstripe] |  | 
+|  |  | st_makeellipse | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makeellipse] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makeellipticarc] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makeellipticsector] |  | 
+|  | st_makepointm |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[makepointm] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[mlinefromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[mlinefromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[mpointfromtext] |  | 
+|  | st_mpointfromtext | st_mpointfromtext | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[mpointfromtext] / link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[multipointfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[mpointfromwkb] / link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[multipointfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[mpolyfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[mpolyfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[multilinestringfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[multilinestringfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[multipolygonfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[multipolygonfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[orientedenvelope] |  | 
+|  | st_pointfromtext | st_pointfromtext | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[pointfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[polyfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[polyfromwkb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p1[polygonfromtext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p2[polygonfromwkb] |  | 
+|  | st_polygonize | st_polygonize | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[polygonize] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[squaregrid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_polygonize] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[triangulargrid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[voronojdiagram] |  | link:++https://doc.cgal.org/latest/Voronoi_diagram_2/classCGAL_1_1Voronoi__diagram__2.html++[Voronoi_diagram_2] (2D; unbounded cells)
+|  |  | st_isovist | |  | 
+|  |  | st_linefromwkb | |  | 
+|  |  | st_makeenvelope | |  | 
+|  |  | st_makegrid | |  | 
+|  |  | st_makegridpoints | |  | 
+|  |  | st_minimumrectangle | |  | 
+|  | st_mlinefromtext | st_mlinefromtext | |  | 
+|  | st_mpolyfromtext | st_mpolyfromtext | |  | 
+|  |  | st_octogonalenvelope | |  | 
+|  | st_polygonfromtext | st_polyfromtext | |  | 
+|  |  | st_polyfromwkb | |  | 
+|  |  | st_ringbuffer | |  | 
+|  |  | st_ringsidebuffer | |  | 
+|  |  | st_sidebuffer | |  | 
+|  | st_makebox2d |  | |  | 
+|  | link:https://postgis.net/docs/ST_MakeEnvelope.html[ST_MakeEnvelope] |  | |  | 
+|  | link:https://postgis.net/docs/ST_Multi.html[ST_Multi] |  | |  | 
 |===
+====
 
+=== Edit geometries
 
-=== Solid/Shell
-
-A solid is a topological object that encloses a region of space and a shell is a set of connected surfaces that form a boundary. A Solid is a closed shell. 
-
-.Alignment of Solid/Shells
+.Alignment of functions to edit geometries
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|| gml:AbstractSolid |  |  | | |
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Solid[GM_Solid] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Solid] |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcFacetedBrep.htm[IfcFacetedBrep] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.manifold_solid_brep[manifold_solid_brep]  | TopoDS_Solid(TopoDS_Face)| link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] + link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] (closed, bounding a volume) |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcFacetedBrepWithVoids.htm[IfcFacetedBrepWithVoids] | || link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (voids by difference) |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAdvancedBrep.htm[IfcAdvancedBrep] |link:https://steptools.com/stds/stp_aim/html/t_advanced_brep_shape_representation.html[advanced_brep_shape_representation] || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAdvancedBrepWithVoids.htm[IfcAdvancedBrepWithVoids] | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSectionedSolidHorizontal.htm[IfcSectionedSolidHorizontal] | || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcFixedReferenceSweptAreaSolid.htm[IfcFixedReferenceSweptAreaSolid] | || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcDirectrixDerivedReferenceSweptAreaSolid.htm[IfcDirectrixDerivedReferenceSweptAreaSolid] | || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcExtrudedAreaSolid.htm[IfcExtrudedAreaSolid] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.extruded_area_solid[extruded_area_solid] || link:++https://doc.cgal.org/latest/PMP_Remeshing/group__PMP__meshing__grp.html#gaf70b64f0ab2649785c14876a6ed328d6++[extrude_mesh] (operation; surface mesh input; output may self-intersect) |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcExtrudedAreaSolidTapered.htm[IfcExtrudedAreaSolidTapered] | ||  |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRevolvedAreaSolid.htm[IfcRevolvedAreaSolid] | || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRevolvedAreaSolidTapered.htm[IfcRevolvedAreaSolidTapered] | || |
-
-
-|http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Shell[GM_Shell] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Shell] |  |  | | link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] (closed) |
-
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.solid_replica[solid_replica]   |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.brep_2d[brep_2d]  |  | |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSectionedSpine.htm[IfcSectionedSpine]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.sectioned_spine[sectioned_spine]  |  | |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBoxedHalfSpace.htm[IfcBoxedHalfSpace]  |  link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.boxed_half_space[boxed_half_space]  |  | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (half-space from link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Plane__3.html++[Plane_3], intersected with a box) |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPolygonalBoundedHalfSpace.htm[IfcPolygonalBoundedHalfSpace]  |    |  | |
-
-|| ||link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.tessellated_solid[tesselated_solid]     |  | link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] (closed) |
-
-| | | | | | link:++https://doc.cgal.org/latest/Alpha_wrap_3/group__AW3__free__functions__grp.html++[alpha_wrap_3] (operation, watertight wrap of a mesh, soup or point set) | 
-|===
-
-
-=== Swept Surface  
-
-A swept surface is a type of surface in geometric modeling created by moving a profile (curve) along a trajectory (path).
-
-.Alignment of Swept Surfaces
-|===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSurfaceCurveSweptAreaSolid.htm[IfcSurfaceCurveSweptAreaSolid] | || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSweptDiskSolid.htm[IfcSweptDiskSolid] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.swept_disk_solid[swept_disk_solid]  || |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSweptDiskSolidPolygonal.htm[IfcSweptDiskSolidPolygonal] | || |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.swept_face_solid[swept_face_solid]   |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.swept_area_solid[swept_area_solid]   |  | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSurfaceOfLinearExtrusion.htm[IfcSurfaceOfLinearExtrusion] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.surface_of_linear_extrusion[surface_of_linear_extrusion] |link:https://dev.opencascade.org/doc/refman/html/class_geom___surface_of_linear_extrusion.html[Geom_SurfaceOfLinearExtrusion] |  |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSurfaceOfRevolution.htm[IfcSurfaceOfRevolution] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.surface_of_revolution[surface_of_revolution] |link:https://dev.opencascade.org/doc/refman/html/class_geom___surface_of_revolution.html[Geom_SurfaceOfRevolution] | |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSweptSurface.htm[IfcSweptSurface] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.surface_curve_swept_surface[surface_curve_swept_surface] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.fixed_reference_swept_surface[fixed_reference_swept_surface]  || |
-
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.revolved_face_solid[revolved_face_solid]  || |
-
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.extruded_face_solid[extruded_face_solid]  || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.surface_curve_swept_face_solid[surface_curve_swept_area_solid]  || |
-
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.swept_disk_solid[swept_disk_solid]  || |
-
-|===
-
-=== Volume  
-
-A volume geometry is a way of representing a 3D object by directly defining the entire region of space it occupies, rather than just its boundary.
-
-.Alignment of Volumes
-|===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|| ||link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.block_volume[block_volume]
-  |   | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Iso__cuboid__3.html++[Iso_cuboid_3] |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.pyramid_volume[pyramid_volume]  |   | |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.eccentric_conical_volume[eccentric_conical_volume]  |   | |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_volume[spherical_volume]   |   |  |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.ellipsoid_volume[ellipsoid_volume] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_volume[cylindrical_volume]   |   | |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.wedge_volume[wedge_volume]  |   | |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.tetrahedron_volume[tetrahedron_volume]   |   | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Tetrahedron__3.html++[Tetrahedron_3] (signed volume()) |  
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.hexahedron_volume[hexadron_volume] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.toroidal_volume[toroidal_volume] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bezier_volume[bezier_volume] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.uniform_volume[uniform_volume] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.quasi_uniform_volume[quasi_uniform_volume]   |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_b_spline_volume[rational_b_spline_volume]  |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.trimmed_volume[trimmed_volume]  |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.locally_refined_spline_volume[locally_refined_spline_volume]  |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_locally_refined_spline_volume[rational_locally_refined_spline_volume]  |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_volume[b_spline_volume] |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_volume_with_knots[b_spline_volume_with_knots] |  | |
-|===
-
-=== Axis/Placement 
-
-Used to define orientation or alignment of objects, where to be placed and in what direction to extrude. 
-
-.Alignment of Axis/Placements
-|===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|||link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis1Placement.htm[IfcAxis1Placement] | axis1_placement  |link:https://dev.opencascade.org/doc/refman/html/class_geom___axis1_placement.html[Geom_Axis1Placement]| link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__3.html++[Point_3] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Direction__3.html++[Direction_3] |
-
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis2Placement2D.htm[IfcAxis2Placement2D] + 
-link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis2Placement3D.htm[IfcAxis2Placement3D]| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.axis2_placement_2d[axis2_placement_2d] + 
-link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.axis2_placement_3d[axis2_placement_3d] |link:https://dev.opencascade.org/doc/refman/html/class_geom___axis2_placement.html[Geom_Axis2Placement]| |
-|===
-
-=== Grids
-
-.Alignment of Grids
-|===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|| gml:RectifiedGrid|   ||| link:++https://doc.cgal.org/latest/Isosurfacing_3/classCGAL_1_1Isosurfacing_1_1Cartesian__grid__3.html++[Isosurfacing::Cartesian_grid_3] (axis-aligned uniform 3D grid, geometry only) |
-|| link:https://schemas.opengis.net/gml/3.2.1/coverage.xsd[gml:RectifiedGridCoverage] |   ||| |
-|| link:https://schemas.opengis.net/gml/3.2.1/coverage.xsd[gml:GridCoverage] |   ||| |
-|===
-
-
-=== Operators
-
-
-.Alignment of Operators
-|===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_transformation_operator[cartesian_transformation_operator]|| |
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator3D.htm[IfcCartesianTransformationOperator3D]|link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_transformation_operator_3d[cartesian_transformation_operator_3d] || link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3] |
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator2D.htm[IfcCartesianTransformationOperator2D] +
-link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator2DnonUniform.htm[IfcCartesianTransformationOperator2DnonUniform]|cartesian_transformation_operator_2d|gp_Trsf2d| link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__2.html++[Aff_transformation_2] |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_AddZ.html[st_addz]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/AddGeometryColumn.html[AddGeometryColumn]** td-style:[background-color: #a9c8ea] |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[addgeometrycolumn]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_AddMeasure.html[st_addmeasure]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14-[addmeasure] |  | 
+|  | **link:https://postgis.net/docs/ST_AddPoint.html[st_addpoint]** td-style:[background-color: #a9c8ea] | **st_addpoint** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[addpoint] |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Interpolate3DLine.html[st_interpolate3dline]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/ST_LineInterpolatePoint.html[ST_LineInterpolatePoint]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_LineInterpolatePoints.html[ST_LineInterpolatePoints]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_3DLineInterpolatePoint.html[ST_3DLineInterpolatePoint]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **st_line_interpolate_point** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[line_interpolate_point] |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_MultiplyZ.html[st_multiplyz]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/ST_Reverse.html[st_reverse]** td-style:[background-color: #a9c8ea] | st_reverse | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[reverse] |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Reverse3DLine.html[st_reverse3dline]** td-style:[background-color: #a9c8ea] | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_ZUpdateLineExtremities.html[st_zupdatelineextremities]** td-style:[background-color: #a9c8ea] | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_UpdateZ.html[st_updatez]** td-style:[background-color: #a9c8ea] | |  | 
+| geof:buffer | st_buffer | st_buffer | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[buffer] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_offset.html++[BRepOffsetAPI_MakeOffset] (2D: offset of the wires of a planar face) + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_offset_a_p_i___make_offset_shape.html++[BRepOffsetAPI_MakeOffsetShape] (3D: parallel offset of faces, shells and solids)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gaac8e82c4a600a12f11f65e9bcf7fbd31++[offset_polygon_2] (2D, exact) + link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gacf5b99f4a2d42658866f0fda2e26729b++[approximated_offset_2] (2D, approximation) + link:++https://doc.cgal.org/latest/Minkowski_sum_3/group__PkgMinkowskiSum3Ref.html#ga3bf12a91d48792b17c9649b6c8e51d0c++[minkowski_sum_3] (3D, with a ball as second operand)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_Scroll.html[ST_Scroll]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_WrapX.html[ST_WrapX]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_scale]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_translate]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[drapeline]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[drapelineexceptions]** td-style:[background-color: #a9c8ea] |  | 
+|  | **st_line_substring** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[line_substring] |  | 
+|  | **link:https://postgis.net/docs/ST_MakeValid.html[st_makevalid]** td-style:[background-color: #a9c8ea] | **st_makevalid** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[makevalid] | **link:++https://occt3d.com/dev/doc/refman/html/class_shape_fix___shape.html++[ShapeFix_Shape] (healing to OCC requirements)** td-style:[background-color: #a9c8ea] | link:++https://doc.cgal.org/latest/Polygon_repair/group__PkgPolygonRepairFunctions.html#gac19cf27226df0fae15e4c1b3f9065a9a++[Polygon_repair::repair] (2D polygons)
+|  | **link:https://postgis.net/docs/ST_RemovePoint.html[st_removepoint]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[removepoint] |  | 
+|  | **link:https://postgis.net/docs/ST_SetPoint.html[st_setpoint]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[setpoint] |  | 
+|  | **link:https://postgis.net/docs/CG_Simplify.html[CG_Simplify]** td-style:[background-color: #a9c8ea] | | |  | **link:++https://doc.cgal.org/latest/Polyline_simplification_2/group__PkgPolylineSimplification2Functions.html#ga99791f32d185db9a6e529aacba87e676++[Polyline_simplification_2::simplify] (2D) + link:++https://doc.cgal.org/latest/Surface_mesh_simplification/group__PkgSurfaceMeshSimplificationRef.html#ga9efb9a78f5138d74ed6e456e6190a99a++[edge_collapse] (3D triangle mesh decimation)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_SnapToGrid.html[st_snaptogrid]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[snaptogrid] |  | link:++https://doc.cgal.org/latest/Snap_rounding_2/group__PkgSnapRounding2Ref.html#gabf9cbdb9bfcfd83513d30908e9679bbe++[snap_rounding_2] (snap rounding of 2D segment arrangements)
+|  |  | st_split | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[split] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___splitter.html++[BRepAlgoAPI_Splitter]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__clip__grp.html#ga642520055888a41a3e1a76965a1f9fbb++[split] (corefinement of meshes, in place)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_Node.html[st_node]** td-style:[background-color: #a9c8ea] | **st_node** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[st_node] |  | 
+|  | **link:https://postgis.net/docs/ST_Translate.html[st_translate]** td-style:[background-color: #a9c8ea] | **st_translate** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[st_translate] |  | 
+|  | **link:https://postgis.net/docs/CG_3DTranslate.html[CG_3DTranslate]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_SwapOrdinates.html[swapordinates]** td-style:[background-color: #a9c8ea] | | |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[transformxyz]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_UnaryUnion.html[st_UnaryUnion]** td-style:[background-color: #a9c8ea] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[unaryunion] |  | 
+|  | **link:https://postgis.net/docs/ST_FlipCoordinates.html[ST_FlipCoordinates]** td-style:[background-color: #a9c8ea] | st_flipcoordinates | |  | 
+|  | **link:https://postgis.net/docs/ST_RemoveRepeatedPoints.html[ST_RemoveRepeatedPoints]** td-style:[background-color: #a9c8ea] | st_removerepeatedpoints | |  | 
+|  | **link:https://postgis.net/docs/ST_Rotate.html[st_rotate]** td-style:[background-color: #a9c8ea] | st_rotate | |  | 
+|  | **link:https://postgis.net/docs/CG_3DRotate.html[CG_3DRotate]** td-style:[background-color: #a9c8ea] || | **link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_RotateX.html[st_rotatex]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/CG_RotateX.html[CG_RotateX]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/CG_RotateY.html[CG_RotateY]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/CG_RotateZ.html[CG_RotateZ]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_RotateY.html[st_rotatey]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_RotateZ.html[st_rotatez]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_Scale.html[st_scale]** td-style:[background-color: #a9c8ea] | **st_scale** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/CG_3DScale.html[CG_3DScale]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform] (uniform scaling)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3] (uniform scaling, or general matrix)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/CG_3DScaleAroundCenter.html[CG_3DScaleAroundCenter]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3] (composition of translation and scaling)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_Affine.html[st_affine]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/classgp___trsf.html++[gp_Trsf] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___transform.html++[BRepBuilderAPI_Transform] (similarity transformations only)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__2.html++[Aff_transformation_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_Dump.html[st_dump]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_DumpPoints.html[st_DumpPoints]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_DumpRings.html[st_dumprings]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_DumpSegments.html[st_dumpsegments]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_MemUnion.html[st_memunion]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_TransScale.html[st_transscale]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  |  | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_builder_a_p_i___sewing.html++[BRepBuilderAPI_Sewing]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/PMP_Mesh_repair/group__PMP__combinatorial__repair__grp.html#gaa0ca177eb85fafc4be1f88c5b27c25bd++[stitch_borders]** td-style:[background-color: #a9c8ea] 
 |===
 
-=== Geometric complex/composites
-
-.Alignment of Complex/Composites
+.Edit geometries: functions without 3D support
+[%collapsible]
+====
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|GM_Complex| gml:GeometricComplex |  |  | | link:++https://doc.cgal.org/latest/Linear_cell_complex/classCGAL_1_1Linear__cell__complex__for__combinatorial__map.html++[Linear_cell_complex_for_combinatorial_map] + link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arrangement__2.html++[Arrangement_2] (2D) |
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[addedgemodface] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[addedgenewfaces] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[addfdogeometrycolumn] |  | 
+|  | link:https://postgis.net/docs/DropGeometryColumn.html[DropGeometryColumn] td-style:[background-color: #e6f0fa] |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[addisoedge] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[addisonetnode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[addisonode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[addlink] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[addtemporarygeometrycolumn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#xmlBlob[xb_addfileid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#xmlBlob[xb_addparentid] |  | 
+|  | link:https://postgis.net/docs/ST_InterpolatePoint.html[ST_InterpolatePoint] td-style:[background-color: #e6f0fa] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14-[interpolatepoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[line_interpolate_equidistant_points] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14-[trajectoryinterpolatepoint] |  | 
+|  | link:https://postgis.net/docs/UpdateGeometrySRID.html[UpdateGeometrySRID] td-style:[background-color: #e6f0fa] |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sqlproc[storedvar_updatetitle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sqlproc[storedvar_updatevalue] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[se_updatevectorcoverageextent] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sqlproc[storedproc_updatesqlbody] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sqlproc[storedproc_updatetitle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_updateseeds] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[toponet_updateseeds] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[updatelayerstatistics] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16metacatalog[updatemetacatalogstatistics] |  | 
+| geof:transform | st_transform | st_transform | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[transform] |  | 
+| geof:metricBuffer |  |  | |  | 
+| geof:transformCRS84 |  |  | |  | 
+|  | link:https://postgis.net/docs/ST_ChaikinSmoothing.html[CG_ChaikinWmooting] |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_invert] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_multiply] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_rotate] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_transform] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_xroll] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_yroll] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[blobtofile] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_reset] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_setendcapstyle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_setjoinstyle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_setmitrelimit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_setquadrantsegments] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[changeedgegeom] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[changelinkgeom] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#compress[compressgeometry] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[discardfdogeometrycolumn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[discardgeometrycolumn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[dropnetwork] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[droptopology] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[dropvirtualgeometry] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#repair[ensureclosedrings] |  | 
+|  | st_expand | st_expand | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[expand] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[gcp_transform] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[gcp2atm] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosdensify] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosmakevalid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkginsertepsgsrid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[inittopogeo] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[inittoponet] |  | 
+|  | st_linemerge | st_linemerge | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[linemerge] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[linescutatnodes] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[loginetfromtgeo] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[makevaliddiscarded] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[modedgeheal] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[modedgesplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[modgeolinksplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[modlinkheal] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[modloglinksplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[moveisonetnode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[moveisonode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[newedgeheal] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[newedgessplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[newgeolinksplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[newlinkheal] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[newloglinksplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[offestcurve] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[reduceprecision] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[reflectcoordinates] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[reflectcoords] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[remedgemodface] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[remedgenewface] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[remisoedge] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[remisonetnode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[remisonode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[removelink] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[ringscutatnodes] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[rotatecoordinates] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[rotatecoords] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#repair[sanitizegeometry] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[scalecoordinates] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[scalecoords] |  | 
+|  | st_segmentize |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[segmentize] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[setdecimalprecision] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[setendpoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[setmultiplepoints] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[setstartpoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[shiftcoordinates] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[shiftcoords] |  | 
+|  | st_simplify | st_simplify | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[simplify] |  | 
+|  | st_simplifypreservetopology | st_simplifypreservetopology | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[simplifypreservetopology] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[singlesidedbuffer] |  | 
+|  |  | st_snap | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[snap] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[snapandsplit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[splitleft] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[splitright] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[st_cutter] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[st_subdivide] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[swapcoordinates] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[swapcoords] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15[transformxy] |  | 
+|  |  | st_densify | |  | 
+|  |  | st_explode | |  | 
+|  |  | st_normalize | |  | 
+|  |  | st_precisionreducer | |  | 
+|  |  | st_removeduplicatedcoordinates | |  | 
+|  |  | st_removeholes | |  | 
+|  |  | st_removepoints | |  | 
+|  |  | st_split | |  | 
+|===
+====
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositePoint[GM_CompositePoint]|  |  | || |
+=== Topological Relations
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeCurve[GM_CompositeCurve] | link:https://schemas.opengis.net/gml/3.2.1/geometryComplexes.xsd[gml:CompositeCurve] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCompositeCurve.htm[IfcCompositeCurve] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.composite_curve[composite_curv] |link:https://dev.opencascade.org/doc/refman/html/class_i_g_e_s_geom___composite_curve.html[composite_curve]  | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__polycurve__traits__2.html++[Arr_polycurve_traits_2] (2D; nested Curve_2) |COMPOUNDCURVE(x y (z)(m))
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeSurface[GM_CompositeSurface]| link:https://schemas.opengis.net/gml/3.2.1/geometryComplexes.xsd[gml:CompositeSurface] |  ||  |  | 
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeSolid[GM_CompositeSolid]| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:CompositeSolid] |  ||  | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (several volumes, no member solids) | 
-
-|| | | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.composite_curve_segment[composite_curve_segment] || |
-|| | | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.reparametrised_composite_curve_segment[reparametrised_composite_curve_segment] || |
-
-|| | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rectangular_composite_surface[rectangular_composite_surface]  || |
-
-
+.Alignment of topological relations
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:sfContains | st_contains | st_contains | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[contains] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class3d___solid_classifier.html++[BRepClass3d_SolidClassifier] + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_class___face_classifier.html++[BRepClass_FaceClassifier] (point in solid / face only)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html++[Side_of_triangle_mesh] (point in closed triangle mesh) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator>=, set superset)** td-style:[background-color: #a9c8ea] 
+| geof:sfEquals | st_equals | st_equals | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[equals] |  | **link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator==)** td-style:[background-color: #a9c8ea] 
+| geof:intersection | **link:https://postgis.net/docs/ST_Intersection.html[st_intersection]** td-style:[background-color: #a9c8ea] | st_intersection | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14[intersection] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___common.html++[BRepAlgoAPI_Common] (Boolean intersection) + link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_algo_a_p_i___section.html++[BRepAlgoAPI_Section] (intersection curves and points)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/group__intersection__linear__grp.html#gade00253914ac774cce3d2031c07d74fe++[intersection] (kernel primitives) + link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__intersection.html++[intersection] (2D polygons, regularized)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/CG_3DIntersection.html[CG_3DIntersection]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga3ff96d36cad8f37efcdada916c46fbbe++[corefine_and_compute_intersection] (closed triangle meshes)** td-style:[background-color: #a9c8ea] 
+| geof:sfIntersects | st_intersects | st_intersects | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[intersects] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html++[BRepExtrema_DistShapeShape] (distance within tolerance, or InnerSolution)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/group__do__intersect__linear__grp.html#ga9514a218a097ac392d21775368d3dd0d++[do_intersect] (kernel primitives)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_3DIntersects.html[ST_3DIntersects]** td-style:[background-color: #a9c8ea] | | |  | **link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga362b69dbf22a03e5a852e5b2efe47e12++[do_intersect] (triangle meshes) + link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html#a36b4cfa21c223461bde0da2b020a67d1++[AABB_tree::do_intersect]** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/geometry_overlaps_nd.html[&&&]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/overlaps_nd_geometry_gidx.html[&&&(geometry,gidx)]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/overlaps_nd_gidx_geometry.html[&&&(gidx, geometry)]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/overlaps_nd_gidx_gidx.html[&&&(gidx,gidx)]** td-style:[background-color: #a9c8ea] | | |  | 
+| geof:sfWithin | st_within | st_within | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[within] |  | **link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] / link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator<=, set subset)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_3DDFullyWithin.html[st_3DDFullyWithin]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | st_closestpoint | st_closestpoint | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[closestpoint] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html++[BRepExtrema_DistShapeShape]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html#abe3e1ab4a89de2623b6930324343b2fa++[AABB_tree::closest_point] (closest point to a query point)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_3DClosestPoint.html[ST_3DClosestPoint]** td-style:[background-color: #a9c8ea] |  | |  | 
 |===
 
-=== Geometric Agggregates
-
-.Alignement of Geometric Aggregates
+.Topological Relations: functions without 3D support
+[%collapsible]
+====
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiPoint[GM_MultiPoint]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiPoint] |  ||  | link:++https://doc.cgal.org/latest/Point_set_3/classCGAL_1_1Point__set__3.html++[Point_set_3] |MULTIPOINT
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:ehCoveredBy | st_coveredby |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[coveredby] |  | 
+| geof:ehCovers | st_covers | st_covers | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[covers] |  | 
+| geof:sfCrosses | st_crosses | st_crosses | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[crosses] |  | 
+| geof:sfDisjoint | st_disjoint | st_disjoint | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p11[mbrdisjoint] |  | 
+|  | link:https://postgis.net/docs/TG_Equals.html[TG_Equals] td-style:[background-color: #e6f0fa] | | |  | 
+|  | link:https://postgis.net/docs/TG_Intersects.html[tg_intersects] td-style:[background-color: #e6f0fa] | | |  | 
+| geof:sfOverlaps | st_overlaps | st_overlaps | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[overlaps] |  | 
+| geof:sfTouches | st_touches | st_touches | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[touches] |  | 
+|  | st_dfullywithin |  | |  | 
+| geof:ehContains |  |  | |  | 
+| geof:ehDisjoint |  |  | |  | 
+| geof:ehEquals |  |  | |  | 
+| geof:ehInside |  |  | |  | 
+| geof:ehMeet |  |  | |  | 
+| geof:ehOverlap |  |  | |  | 
+| geof:rcc8dc |  |  | |  | 
+| geof:rcc8ec |  |  | |  | 
+| geof:rcc8eq |  |  | |  | 
+| geof:rcc8ntpp |  |  | |  | 
+| geof:rcc8ntppi |  |  | |  | 
+| geof:rcc8po |  |  | |  | 
+| geof:rcc8tpp |  |  | |  | 
+| geof:rcc8tppi |  |  | |  | 
+| geof:relate | st_relate | st_relate | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[relate] |  | 
+|  | link:https://postgis.net/docs/ST_CPAWithin.html[st_CPAWithin] td-style:[background-color: #e6f0fa] |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p17[buildmbrfilter] |  | 
+|  | link:https://postgis.net/docs/ST_ClosestPointOfApproach.html[ST_ClosestPointOfApproach] td-style:[background-color: #e6f0fa] |  | |  | 
+|  |  | st_envelopesintersect | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p11[envelopesintersects] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p17[filtermbrcontains] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p17[filtermbrintersects] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p17[filtermbrwithin] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[garsmbr] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[getfacebypoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[getfaceedges] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[getfacegeometry] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[getlinkbypoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[getnetnodebypoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[getnodebypoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p13[ptdistwithin] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p12[relatematch] |  | 
+|  | st_setsrid | st_setsrid | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[setsrid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[sharedpaths] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[validatetopogeo] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[validlogicalnet] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[validspatialnet] |  | 
+|  | st_dwithin | st_dwithin | |  | 
+|  |  | st_lineintersector | |  | 
+|  |  | st_orderingequals | |  | 
+|  | @ |  | |  | 
+|  | && |  | |  | 
+|  | &< |  | |  | 
+|  | &<\| |  | |  | 
+|  | &> |  | |  | 
+|  | << |  | |  | 
+|  | <<\| |  | |  | 
+|  | = |  | |  | 
+|  | >> |  | |  | 
+|  | \|&> |  | |  | 
+|  | \|>> |  | |  | 
+|  | ~ |  | |  | 
+|  | ~= |  | |  | 
+|  | st_containsproperly |  | |  | 
+|  | st_linecrossingdirection |  | |  | 
+|  | st_orderingequals |  | |  | 
+|  | st_point_inside_circle |  | |  | 
+|===
+====
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiCurve[GM_MultiCurve]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiCurve] |  |  || | MULTILINESTRING
+=== Measure
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiSurface[GM_MultiSurface]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiSurface] |  | | | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Multipolygon__with__holes__2.html++[Multipolygon_with_holes_2] (2D) | MULTIPOLYGON
-
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiSolid[GM_MultiSolid]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiSolid] |  |  | | |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianPointList2D.htm[IfcCartesianPointList2D]  | || |
-
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianPointList3D.htm[IfcCartesianPointList3D]  | || |
-
+.Alignment of measurement functions
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:area | st_area | st_area | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p8[area] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (SurfaceProperties)]** td-style:[background-color: #a9c8ea] | 
+|  | **link:https://postgis.net/docs/CG_3DArea.html[CG_3DArea]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_3DArea.html[st_3darea]** td-style:[background-color: #a9c8ea] | |  | **link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gadcc6926cfa00708e48d006074ce69c22++[area] (triangle meshes)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_3DPerimeter.html[st_perimeter3d]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_3DPerimeter.html[st_3dperimeter]** td-style:[background-color: #a9c8ea] | |  | 
+| geof:length | st_length | st_length | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[length] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (LinearProperties)]** td-style:[background-color: #a9c8ea] | 
+|  | **link:https://postgis.net/docs/ST_3DLength.html[ST_3DLength]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_3DLength.html[ST_3DLength]** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[3dlength]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_Length_Spheroid.html[st_length_spheroid]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **st_length3d_spheroid** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_SVF.html[st_svf]** td-style:[background-color: #a9c8ea] | |  | 
+| geof:distance | st_distance | st_distance | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p13[distance] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_extrema___dist_shape_shape.html++[BRepExtrema_DistShapeShape]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared distance)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_3DDistance.html[ST_3DDistance]** td-style:[background-color: #a9c8ea] |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[3ddistance]** td-style:[background-color: #a9c8ea] |  | **link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) + link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html++[AABB_tree] (point to geometry)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/CG_Volume.html[CG_Volume]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp (VolumeProperties)] (closed shapes)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#ga1190f04c4b91b33cbb13f4f429c50005++[volume] (closed triangle meshes)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_GeometricMedian.html[ST_GeometricMedian]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[downhillheight]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_3DExtent.html[ST_3DExtent]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/class_bnd___box.html++[Bnd_Box]** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Principal_component_analysis/group__PkgPrincipalComponentAnalysisDbb.html#ga7674a40dcf2ee64bebc89d97bf801c1d++[bounding_box] (of points)** td-style:[background-color: #a9c8ea] 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[frechetdistance] |  | **link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#gab0789ef2aabf03a767ffe99b31664656++[bounded_error_Frechet_distance] (interval enclosing the exact distance)** td-style:[background-color: #a9c8ea] 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[gcp_compute]** td-style:[background-color: #a9c8ea] |  | 
+|  | st_hausdorffdistance |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[hausdorffdistance] |  | **link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__distance__grp.html#ga035fdbf660615b036cb3f47f7997b739++[approximate_symmetric_Hausdorff_distance] (triangle meshes)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_3DMaxDistance.html[3DMaxDistance]** td-style:[background-color: #a9c8ea] |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[3dmaxdistance]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_3DShortestLine.html[st_3dshortestline]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[updownheight]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[uphillheight]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/ST_3DLongestLine.html[st_3DLongestLine]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Surface_mesh_shortest_path/classCGAL_1_1Surface__mesh__shortest__path.html++[Surface_mesh_shortest_path] (geodesic distance on a mesh)** td-style:[background-color: #a9c8ea] 
 |===
 
-
-=== Interface Query
-
-.Alignment of Interface Queries
+.Measure: functions without 3D support
+[%collapsible]
+====
 |===
-| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|boundary:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (boundary()) |
-|convexHull:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Convex_hull_2/group__PkgConvexHull2Functions.html#ga8241d43969ff61cb9be46811c2e9e176++[convex_hull_2] (2D points) |
-|distance|  | | | gp_Circ::Distance() +
-gp_Circ2d::Distance() +
-gp_Lin::Distance(const gp_Pnt &theP) const +
-gp_Lin::Distance(const gp_Lin &theOther) const +
-gp_Lin2d::Distance(const gp_Pnt2d &theP) const +
-gp_Lin2d::Distance(const gp_Lin2d &theOther) +
-gp_Pln::Distance +
-gp_Circ::Distance() +
-etc
- | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) | 
-|buffer|  |  |  | | link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gaac8e82c4a600a12f11f65e9bcf7fbd31++[offset_polygon_2] + link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gacf5b99f4a2d42658866f0fda2e26729b++[approximated_offset_2] (2D) |
-|intersection|  |||BRepClass_Intersector  | link:++https://doc.cgal.org/latest/Kernel_23/group__intersection__linear__grp.html#gade00253914ac774cce3d2031c07d74fe++[intersection] (kernel primitives) + link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__intersection.html++[intersection] (2D polygons, regularized) |  
-|difference|  |  |  | | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__difference.html++[difference] (2D polygons) |
-|symDifference|  |  |  | | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__symmetric__difference.html++[symmetric_difference] (2D polygons) |
-|union|  |  |  | | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__join.html++[join] (2D polygons) |
-|contains|   |  || BRepClass3d_SolidClassifier | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator>=, set superset) | 
-|crosses  |  |  | || |
-|disjoint  |  |  | || |
-|equals|  |  |  | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator==) |
-|intersects|  |  |  | | link:++https://doc.cgal.org/latest/Kernel_23/group__do__intersect__linear__grp.html#ga9514a218a097ac392d21775368d3dd0d++[do_intersect] (kernel primitives) |
-|overlaps |  |  | || |
-|touches|  |  | || |
-|within|  |  | || link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator<=, set subset) |
-|withinDistance|  |  | || |
-|relate|  |  | || |
-|3Dboundary:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (boundary()) |
-|3DconvexHull:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Convex_hull_3/group__PkgConvexHull3Functions.html#gadc8318947c2133e56b2e56171b2ecd7d++[convex_hull_3] |
-|3Ddistance|  |  |  | | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) |
-|3Dbuffer|  |  |  | | link:++https://doc.cgal.org/latest/Minkowski_sum_3/group__PkgMinkowskiSum3Ref.html#ga3bf12a91d48792b17c9649b6c8e51d0c++[minkowski_sum_3] (with a ball as second operand) |
-|3Dintersection|  ||| BRepClass3d_Intersector3d | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga3ff96d36cad8f37efcdada916c46fbbe++[corefine_and_compute_intersection] (closed triangle meshes) |  
-|3Ddifference|  |  |  | | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga02fa6ed9116a759ecfb87063392f5455++[corefine_and_compute_difference] (closed triangle meshes) |
-|3DsymDifference|  |  |  | | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (symmetric_difference()) |
-|3Dunion|  |  |  | | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga95f618914f8d54d840065204b029492f++[corefine_and_compute_union] (closed triangle meshes) |
-|3Dcontains|   |  |  | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html++[Side_of_triangle_mesh] (point in closed triangle mesh) + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator>=, set superset) |
-|3Dcrosses  |  |  | || |
-|3Ddisjoint  |  |  | || |
-|3Dequals|  |  |  | | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator==) |
-|3Dintersects|  |  |  | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga362b69dbf22a03e5a852e5b2efe47e12++[do_intersect] (triangle meshes) |
-|3Doverlaps |  |  | || |
-|3Dtouches|  |  | || |
-|3Dwithin|  |  | || link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator<=, set subset) |
-|3DwithinDistance|  |  | || |
-|3Drelate|  |  | || |
-| | | | | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#ga1190f04c4b91b33cbb13f4f429c50005++[volume] (meshes) | 
-| | | | | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gadcc6926cfa00708e48d006074ce69c22++[area] (triangle meshes) | 
-| | | | | | link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#gab0789ef2aabf03a767ffe99b31664656++[bounded_error_Frechet_distance] + link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#ga8086a00fa52c539f001c46d7d15aa7d4++[is_Frechet_distance_larger] (polylines; approximate interval) | 
-| | | | | | link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html++[AABB_tree] (intersection and distance queries) | 
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:perimeter | st_perimeter | st_perimeter | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[perimeter] |  | 
+|  | st_perimeter2d |  | |  | 
+| geof:metricPerimeter |  |  | |  | 
+| geof:metricArea |  |  | |  | 
+| geof:metricLength |  |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[geodesic length] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14e[geodesicarcarea] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14e[geodesicarcheight] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14e[geodesicarclength] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14e[geodesiccentralangle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14e[geodesicchordlength] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[great circle length] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[linestringavgsegmentlength] |  | 
+|  | st_length2d |  | |  | 
+|  | st_length2d_spheroid |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[linestringminsegmentlength] |  | 
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_SunPosition.html[st_sunposition] | |  | 
+|  | link:https://postgis.net/docs/ST_DistanceCPA.html[st_distanceCPA] td-style:[background-color: #e6f0fa] | | |  | 
+| geof:metricDistance |  |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[abs] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[acos] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[asin] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[atan] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[atan2] |  | 
+|  | st_azimuth | st_azimuth | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[azimuth] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[ceil] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[ceiling] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[centimeter] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p8[circularity] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[cos] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[cot] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[curvosityindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#dms_cvt[dd to dms] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[decimeter] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[degrees] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p13[distancewithin] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#dms_cvt[dms to dd] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[exp] |  | 
+|  | st_extent | st_extent | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[extent] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[floor] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosmaximuminscribedcircle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumboundingcenter] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumboundingcircle] |  | link:++https://doc.cgal.org/latest/Bounding_volumes/classCGAL_1_1Min__circle__2.html++[Min_circle_2]
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumboundingradius] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumclearance] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumclearanceline] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumrotatedrectangle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geosminimumwidth] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[getlayerextent] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[getvirtualtableextent] |  | 
+|  | st_line_locate_point |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[line_locate_point] |  | 
+|  | st_locate_along_measure |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14-[locatealongmeasure] |  | 
+|  | st_locate_between_measures |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14-[locatebetweenmeasures] |  | 
+|  | st_maxdistance | st_maxdistance | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[maxdistance] |  | 
+|  | st_shortestline | st_shortestline | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14b[shortestline] |  | 
+|  |  | st_closestcoordinate | |  | 
+|  |  | st_furthestcoordinate | |  | 
+|  |  | st_locatealong | |  | 
+|  | st_longestline | st_longestline | |  | 
+|  | st_distance_sphere |  | |  | 
+|  | st_distance_spheroid |  | |  | 
+|===
+====
+
+=== Count
+
+.Alignment of count functions
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  | **link:https://postgis.net/docs/ST_LocateBetweenElevations.html[st_locatebetweenelevations]** td-style:[background-color: #a9c8ea] |  | |  | 
 |===
 
+.Count: functions without 3D support
+[%collapsible]
+====
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:numGeometries | link:https://postgis.net/docs/ST_NumGeometries.html[st_numgeometries] td-style:[background-color: #e6f0fa] | st_numgeometries | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p10[numgeometries] |  | 
+| geof:numPoints | st_numpoints | st_numpoints | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[numpoints] |  | 
+|  | link:https://postgis.net/docs/ST_NumPatches.html[st_numpatches] td-style:[background-color: #e6f0fa] |  | |  | 
+| geof:numInteriorRing |  |  | |  | 
+| geof:numPatches |  |  | |  | 
+|  | link:https://postgis.net/docs/ST_LineSubstring.html[ST_NumCurves] td-style:[background-color: #e6f0fa] |  | |  | 
+|  | link:https://postgis.net/docs/ST_NPoints.html[st_npoints] td-style:[background-color: #e6f0fa] | st_npoints | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[npoints] |  | 
+|  | link:https://postgis.net/docs/ST_NRings.html[st_nrings] td-style:[background-color: #e6f0fa] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[nrings] |  | 
+|  | st_numinteriorring | st_numinteriorring | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p9[numinteriorring] |  | 
+|  | st_numinteriorrings | st_numinteriorrings | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p9[numinteriorrings] |  | 
+|===
+====
 
-https://dev.opencascade.org/doc/refman/html/
-https://old.opencascade.com/doc/occt-7.5.0/overview/html/index.html
-https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcGeometricRepresentationItem.htm
+=== Properties
 
-https://www.web3d.org/documents/specifications/19775-1/V4.0/index.html
+.Alignment of property functions
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Is3D.html[st_is3d]** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[is3d]** td-style:[background-color: #a9c8ea] |  | 
+| **geof:z** td-style:[background-color: #a9c8ea] | **link:https://postgis.net/docs/ST_Z.html[st_z]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_Z.html[st_z]** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p5[z]** td-style:[background-color: #a9c8ea] |  | 
+| **geof:maxZ** td-style:[background-color: #a9c8ea] | **link:https://postgis.net/docs/ST_ZMax.html[st_zmax]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_ZMax.html[st_zmax]** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[maxz]** td-style:[background-color: #a9c8ea] |  | 
+| **geof:minZ** td-style:[background-color: #a9c8ea] | **link:https://postgis.net/docs/ST_ZMin.html[st_zmin]** td-style:[background-color: #a9c8ea] | **link:https://h2gis.readthedocs.io/en/latest/ST_ZMin.html[st_zmin]** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[minz]** td-style:[background-color: #a9c8ea] |  | 
+| geof:centroid | st_centroid | st_centroid | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p8[centroid] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_g_prop.html++[BRepGProp] + link:++https://occt3d.com/dev/doc/refman/html/class_g_prop___g_props.html++[GProp_GProps] (centre of mass)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/Kernel_23/group__centroid__grp.html++[centroid] (points, triangles, tetrahedra) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gae1b5dbd88bbd5b58517e685ee4e0172c++[centroid] (closed triangle mesh)** td-style:[background-color: #a9c8ea] 
+| geof:geometryN | **st_geometryn** td-style:[background-color: #a9c8ea] | st_geometryn | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p10[geometryn] |  | 
+| geof:isSimple | link:https://postgis.net/docs/ST_IsSimple.html[st_issimple] td-style:[background-color: #e6f0fa] | st_issimple | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[issimple] |  | **link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html#ab7de18b12db6bf7f02a5dc9a419635ee++[Polygon_2::is_simple] (2D) + link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga28affb9bdf1b38765479609084cd1e94++[does_self_intersect] (triangle meshes)** td-style:[background-color: #a9c8ea] 
+| geof:endPoint | **link:https://postgis.net/docs/ST_EndPoint.html[st_endpoint]** td-style:[background-color: #a9c8ea] | st_endpoint | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[endpoint] |  | 
+| geof:exteriorRing | **link:https://postgis.net/docs/ST_ExteriorRing.html[st_exteriorring]** td-style:[background-color: #a9c8ea] | st_exteriorring | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p9[exteriorring] |  | 
+| geof:interiorRingN | **link:https://postgis.net/docs/ST_InteriorRingN.html[st_interiorringn]** td-style:[background-color: #a9c8ea] | st_interiorringn | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p9[interiorringn] |  | 
+| geof:pointN | **link:https://postgis.net/docs/ST_PointN.html[st_pointn]** td-style:[background-color: #a9c8ea] | st_pointn | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[pointn] |  | 
+| geof:startPoint | **link:https://postgis.net/docs/ST_StartPoint.html[st_startpoint]** td-style:[background-color: #a9c8ea] | st_startpoint | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[startpoint] |  | 
+| geof:isClosed | link:https://postgis.net/docs/ST_IsClosed.html[st_isclosed] td-style:[background-color: #e6f0fa] | st_isclosed | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[isclosed] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep___tool.html#a1549736105619ed89c278cdcb40a1fd4++[BRep_Tool::IsClosed] (edges, wires, shells)** td-style:[background-color: #a9c8ea] | **link:++https://doc.cgal.org/latest/BGL/group__PkgBGLHelperFct.html#gae04c8044cf1eee6a84baa5b79ab99fef++[is_closed] (meshes without border edges)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/CG_IsPlanar.html[CG_IsPlanar]** td-style:[background-color: #a9c8ea] |  | | **link:++https://occt3d.com/dev/doc/refman/html/class_geom_lib___is_planar_surface.html++[GeomLib_IsPlanarSurface] (Geom_Surface, tolerance-based)** td-style:[background-color: #a9c8ea] | 
+|  | **link:https://postgis.net/docs/CG_IsSolid.html[CG_IsSolid]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/BGL/group__PkgBGLHelperFct.html#gae04c8044cf1eee6a84baa5b79ab99fef++[is_closed] + link:++https://doc.cgal.org/latest/PMP_Mesh_repair/group__PMP__orientation__grp.html#ga2fab7b3c952c86de66de2fef9fe83d74++[does_bound_a_volume] (closed triangle meshes)** td-style:[background-color: #a9c8ea] 
+|  | **link:https://postgis.net/docs/ST_CoordDim.html[st_coorddim]** td-style:[background-color: #a9c8ea] | **st_coorddim** td-style:[background-color: #a9c8ea] | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[coorddimension]** td-style:[background-color: #a9c8ea] |  | 
+|  | **link:https://postgis.net/docs/GeometryType.html[Geometrytype]** td-style:[background-color: #a9c8ea] |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[geometrytype]** td-style:[background-color: #a9c8ea] |  | 
+|  | st_isvalid | st_isvalid | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[isvalid] | **link:++https://occt3d.com/dev/doc/refman/html/class_b_rep_check___analyzer.html++[BRepCheck_Analyzer] (OCC validity, not OGC validity)** td-style:[background-color: #a9c8ea] | 
+|  | **link:https://postgis.net/docs/ST_NDims.html[st_ndims]** td-style:[background-color: #a9c8ea] |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[ndims]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[selfintersections] |  | **link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga6c5bed399d14ddbba820ce50d3145712++[self_intersections] (intersecting face pairs of triangle meshes)** td-style:[background-color: #a9c8ea] 
+|  | **st_geometrytype** td-style:[background-color: #a9c8ea] | st_geometrytype | |  | 
+|  | **link:https://postgis.net/docs/Box3D.html[box3d]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_CurveN.html[st_curveN]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **st_extent3d** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_HasZ.html[st_hasZ]** td-style:[background-color: #a9c8ea] |  | |  | 
+|  | **link:https://postgis.net/docs/ST_Zmflag.html[st_zmflag]** td-style:[background-color: #a9c8ea] |  | |  | 
+|===
+
+.Properties: functions without 3D support
+[%collapsible]
+====
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+| geof:x | link:https://postgis.net/docs/ST_X.html[st_x] td-style:[background-color: #e6f0fa] | st_x | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p5[x] |  | 
+| geof:maxX | link:https://postgis.net/docs/ST_XMax.html[st_xmax] td-style:[background-color: #e6f0fa] | st_xmax | |  | 
+| geof:minX | link:https://postgis.net/docs/ST_XMin.html[st_xmin] td-style:[background-color: #e6f0fa] | st_xmin | |  | 
+| geof:y | link:https://postgis.net/docs/ST_Y.html[st_y] td-style:[background-color: #e6f0fa] | st_y | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p5[y] |  | 
+| geof:maxY | link:https://postgis.net/docs/ST_YMax.html[st_ymax] td-style:[background-color: #e6f0fa] | st_ymax | |  | 
+| geof:minY | link:https://postgis.net/docs/ST_YMin.html[st_ymin] td-style:[background-color: #e6f0fa] | st_ymin | |  | 
+| geof:m | link:https://postgis.net/docs/ST_M.html[st_m] td-style:[background-color: #e6f0fa] |link:https://h2gis.readthedocs.io/en/latest/ST_M.html[ST_M] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p5[m] |  | 
+| geof:getSRID | st_srid | st_srid | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[srid] |  | 
+| geof:isEmpty | st_isempty | st_isempty | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[isempty] |  | 
+| geof:isRing | st_isring | st_isring | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p6[isring] |  | 
+| geof:easting |  |  | |  | 
+| geof:northing |  |  | |  | 
+|  | link:https://postgis.net/docs/ST_IsCollection.html[ST_IsCollection] td-style:[background-color: #e6f0fa] |  | |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_determinant] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_isinvertible] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[atm_isvalid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_getendcapstyle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_getjoinstyle] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_getmitrelimit] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[bufferoptions_getquadrantsegments] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[checkwithoutrowid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[checkspatialindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[checkspatialmetadata] |  | 
+|  | st_dimension | st_dimension | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[dimension] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p15plus[gcp_isvalid] |  | 
+|  | st_geohash |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14d[geohash] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[getdecimalprecision] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[getgpkgamphibiousmode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[getgpkgmode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16isometa[getisometadataid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p7[getpointindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkg_isassignable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkggetimagetype] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkggetnormalrow] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkggetnormalzoom] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasepsg] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasfreexl] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgcp] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeocallbacks] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeopackage] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeos] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeos3100] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeos3110] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeosadvanced] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeosonlyreentrant] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeosreentrant] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasgeostrunk] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasiconv] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasknn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[haslibxml2] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasmathsql] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasminizip] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasproj] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasproj6] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasrouting] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hasrttopo] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[hastopology] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[isgeometryblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[iscompressedgeometryblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[ismeasured] |  | 
+|  | link:https://postgis.net/docs/ST_IsPolygonCCW.html[ST_IsPolygonCCW] td-style:[background-color: #e6f0fa] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[ispolygonccw] |  | 
+|  | link:https://postgis.net/docs/ST_IsPolygonCW.html[ST_IsPolygonCW] td-style:[background-color: #e6f0fa] |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[ispolygoncw] |  | 
+|  | link:https://postgis.net/docs/ST_IsValidTrajectory.html[st_IsValidTrajectory] td-style:[background-color: #e6f0fa] | | |  | 
+|  |  | st_isvaliddetail | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[isvaliddetail] |  | 
+|  | st_isvalidreason | st_isvalidreason | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p4[isvalidreason] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14-[isvalidtrajectory] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[maxm] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[mbrmaxx] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[mbrmaxy] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[mbrminx] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[mbrminy] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p0[minm] |  | 
+|  |  | st_compactnessratio | |  | 
+|  |  | st_geometrytypecode | |  | 
+|  |  | st_holes | |  | 
+|  |  | st_isrectangle | |  | 
+|  | st_estimated_extent |  | |  | 
+|  | link:https://postgis.net/docs/ST_HasArc.html[st_hasarc] td-style:[background-color: #e6f0fa] |  | |  | 
+|  | link:https://postgis.net/docs/ST_HasM.html[st_hasM] td-style:[background-color: #e6f0fa] |  | |  | 
+|  | st_summary |  | |  | 
+|===
+====
+
+=== Topography
+
+.Alignment of topography functions
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Drape.html[st_drape]** td-style:[background-color: #a9c8ea] | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_TriangleAspect.html[st_triangleaspect]** td-style:[background-color: #a9c8ea] | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_TriangleContouring.html[st_trianglecontouring]** td-style:[background-color: #a9c8ea] | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_TriangleDirection.html[st_triangledirection]** td-style:[background-color: #a9c8ea] | |  | 
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_TriangleSlope.html[st_triangleslope]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/CG_Orientation.html[CG_Orientation]** td-style:[background-color: #a9c8ea] |  | |  | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#gad1cb4044f1c59db27c1a06cb47957acb++[orientation_2] + link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html#a1347a73f2e798a074618834cf40dd72a++[Polygon_2::orientation] (simple 2D polygons)
+|  | **link:https://postgis.net/docs/CG_Visibility.html[CG_Visibility]** td-style:[background-color: #a9c8ea] |  | |  | link:++https://doc.cgal.org/latest/Visibility_2/classCGAL_1_1Triangular__expansion__visibility__2.html++[Triangular_expansion_visibility_2] + link:++https://doc.cgal.org/latest/Visibility_2/classCGAL_1_1Simple__polygon__visibility__2.html++[Simple_polygon_visibility_2] (2D)
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Surface_mesh_skeletonization/group__PkgSurfaceMeshSkeletonizationRef.html#gaf4b49adaa500340ce11630f91b320aec++[extract_mean_curvature_flow_skeleton] (3D curve skeleton of a closed triangle mesh)** td-style:[background-color: #a9c8ea] 
+|===
+
+.Topography: functions without 3D support
+[%collapsible]
+====
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | link:https://h2gis.readthedocs.io/en/latest/ST_Voronoi.html[st_voronoi] | |  | link:++https://doc.cgal.org/latest/Voronoi_diagram_2/classCGAL_1_1Voronoi__diagram__2.html++[Voronoi_diagram_2] (2D; unbounded cells)
+|  | link:https://postgis.net/docs/CG_ApproximateMedialAxis.html[CG_ApproximateMedialAxis]  | | |  | 
+|  | link:https://postgis.net/docs/CG_StraightSkeleton.html[CG_StraightSkeleton] |  | |  | link:++https://doc.cgal.org/latest/Straight_skeleton_2/group__PkgStraightSkeleton2SkeletonFunctions.html#gae1eec4fe2422502d32906f11306a4979++[create_interior_straight_skeleton_2]
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[geoslargestemptycircle] |  | 
+|  | link:https://postgis.net/docs/ST_MemSize.html[st_mem_size] td-style:[background-color: #e6f0fa] |  | |  | 
+|===
+====
+
+=== Triangulation
+
+.Alignment of triangulation functions
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_ConstrainedDelaunay.html[st_constraineddelaunay]** td-style:[background-color: #a9c8ea] | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[constraineddelaunaytriangulation] |  | 
+|  | **link:https://postgis.net/docs/ST_DelaunayTriangles.html[st_DelaunayTriangles]** td-style:[background-color: #a9c8ea] |  | |  | link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Delaunay__triangulation__2.html++[Delaunay_triangulation_2] (2D)
+|  | **link:https://postgis.net/docs/CG_ConstrainedDelaunayTriangles.html[CG_ConstrainedDelaunayTriangles]** td-style:[background-color: #a9c8ea] |  | |  | link:++https://doc.cgal.org/latest/Triangulation_2/classCGAL_1_1Constrained__Delaunay__triangulation__2.html++[Constrained_Delaunay_triangulation_2] (2D)
+|  |  | **link:https://h2gis.readthedocs.io/en/latest/ST_Delaunay.html[st_delaunay]** td-style:[background-color: #a9c8ea] | |  | 
+|  | **link:https://postgis.net/docs/CG_3DAlphaWrapping.html[CG_AlphaWrapping]** td-style:[background-color: #a9c8ea] |  | |  | **link:++https://doc.cgal.org/latest/Alpha_wrap_3/group__AW3__free__functions__grp.html++[alpha_wrap_3] + link:++https://doc.cgal.org/latest/Alpha_wrap_2/group__AW2__free__functions__grp.html#ga7e2ae861d59c90de87d27ceb6197a4f2++[alpha_wrap_2]** td-style:[background-color: #a9c8ea] 
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Triangulation_3/classCGAL_1_1Delaunay__triangulation__3.html++[Delaunay_triangulation_3]** td-style:[background-color: #a9c8ea] 
+|  |  |  |  |  | **link:++https://doc.cgal.org/latest/Constrained_triangulation_3/classCGAL_1_1Conforming__constrained__Delaunay__triangulation__3.html++[Conforming_constrained_Delaunay_triangulation_3]** td-style:[background-color: #a9c8ea] 
+|===
+
+.Triangulation: functions without 3D support
+[%collapsible]
+====
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p14c[delaunaytriangulation] |  | 
+|===
+====
+
+=== Export/import
+
+.Alignment of export and import functions
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importdxf]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importdxffromdir]** td-style:[background-color: #a9c8ea] |  | 
+|  |  |  | **link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importshp]** td-style:[background-color: #a9c8ea] |  | 
+|===
+
+.Export/import: functions without 3D support
+[%collapsible]
+====
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[exportdbf] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[exportdxf] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[exportgeojson2] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[exportkml] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[exportshp] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importdbf] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importgeojson] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importwfs] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importxls] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importzipdbf] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[importzipshp] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[initfdospatialmetadata] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[initspatialmetadata] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[initspatialmetadatafull] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[insertepsgsrid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_exporttopolayer] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_fromgeotable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_fromgeotableext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_fromgeotablenoface] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_fromgeotablenofaceext] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_togeotable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[topogeo_togeotablegeneralize] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[toponet_fromgeotable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[toponet_togeotable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[toponet_togeotablegeneralize] |  | 
+|  | find_srid |  | |  | 
+|===
+====
+
+=== Other
+.Other: functions without 3D support
+[%collapsible]
+====
+|===
+| GeoSPARQL | PostGIS | H2GIS | Spatialite | OpenCASCADE | CGAL
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[autofdostart] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[autofdostop] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[autogpkgstart] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[autogpkgstop] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[check_strict_sql_quoting] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[checkduplicaterows] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[checkgeopackagemetadata] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[checkshadowedrowid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[clonetable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[countunsafetriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[createclonedtable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16isometa[createisometadatatables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[creatembrcache] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16metacatalog[createmetacatalogtables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[createmissingrasterlite2columns] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[createmissingsystemtables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[createrastercoveragestable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[createrouting] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[createrouting_getlasterror] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[createspatialindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[createstylingtables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[createtemporaryspatialindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[createtopotables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[createuuid] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[createvectorcoveragestables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[decodeurl] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[dirnamefrompath] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[disablegpkgamphibiousmode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[disablegpkgmode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[disablepause] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[disablespatialindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[disabletinypoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[droptable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[enablegpkgamphibiousmode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[enablegpkgmode] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[enablepause] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[enabletinypoint] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[encodeurl] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[eval] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[fileextfrompath] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[filenamefrompath] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[freexl_version] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[fullfilenamefrompath] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[geos_version] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[getcuttermessage] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[getdbobjectscope] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#network[getlastnetworkexception] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[getlasttopologyexception] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[getmimetype] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgcreatebasetables] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgcreatetilestable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[gpkgcreatetileszoomlevel] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[indian chain] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[indian foot] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[indian yard] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international chain] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international fathom] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international foot] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international inch] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international link] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international nautical mile] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international statute mile] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[international yard] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[invalidatelayerstatistics] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[isdecimalnumber] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[isexifblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[isexifgpsblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[isgifblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[isinteger] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[isjp2blob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[isjpegblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[islowascii] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[isnumber] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[ispauseenabled] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[ispdfblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[ispngblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[istiffblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[istinypointblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#global[istinypointenabled] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16gpkg[isvalidgpb] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[iswebpblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#blob[iszipblob] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[kilometer] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[libxml2_version] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[ln] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[log] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[log10] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[log2] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[makestringlist] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[md5checksum] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[md5totalchecksum] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[millimeter] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[pause] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[pi] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[pow] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[power] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_getdatabasepath] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_guesssridfromshp] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_guesssridfromwkt] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_guesssridfromzipshp] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#proj6[proj_setdatabasepath] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[proj_version] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[radians] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[rebuildgeometrytriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16fdo[recoverfdogeometrycolumn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[recovergeometrycolumn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[recoverspatialindex] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16isometa[recreateisometarefstriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[recreaterastercoveragestriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[recreatestylingtriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#topology[recreatetopotriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[recreatevectorcoveragestriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#datalic[registerdatalicense] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16isometa[registerisometadata] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[registervirtualgeometry] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[removeduplicaterows] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#generic[removeextraspaces] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[renamecolumn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#datalic[renamedatalicense] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#advanced[renametable] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_mapconfigurationabstractn] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_mapconfigurationnamen] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_mapconfigurationtitlen] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_nummapconfigurations] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_registermapconfiguration] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_reloadmapconfiguration] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16style[rl2_unregistermapconfiguration] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[rttopo_version] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sequence[sequence_currval] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sequence[sequence_lastval] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sequence[sequence_nextval] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#sequence[sequence_setval] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#datalic[setdatalicenseurl] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[sign] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[sin] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[spatialite_target_cpu] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#version[spatialite_version] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[sqrt] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[stddev_pop] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[stddev_samp] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[tan] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[u.s. chain] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[u.s. foot] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[u.s. inch] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[u.s. statute mile] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#length_cvt[u.s. yard] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#datalic[unregisterdatalicense] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#p16[upgradegeometrytriggers] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[var_pop] |  | 
+|  |  |  | link:https://www.gaia-gis.it/gaia-sins/spatialite-sql-latest.html#math[var_samp] |  | 
+|  | st_accum | st_accum | |  | 
+|  |  | st_googlemaplink | |  | 
+|  |  | st_osmmaplink | |  | 
+|===
+====

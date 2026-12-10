@@ -37,6 +37,7 @@
 :submitting-organizations: 	Geonovum; KurrawongAI; i3mainz; Universidade de Lisboa; Triply; Graphwise/Ontotext; AECgeeks; Eindhoven University of Technology
 :mn-document-class: ogc
 :mn-output-extensions: html,pdf
+:presentation-metadata-html-details-open: false
 :pdf-uri: ./document.pdf
 :edition: 1.0
 :toc:
@@ -68,11 +69,13 @@ include::sections/11-benefits.adoc[]
 :sectnums!:
 
 //use annexes as needed
-include::sections/90-annex-a.adoc[]
+include::sections/90-annex-glossary.adoc[]
 
 include::sections/91-annex-b.adoc[]
 
 include::sections/92-annex-c.adoc[]
+
+include::sections/93-annex-d.adoc[]
 
 ////
 Revision History should be the last annex before the Bibliography

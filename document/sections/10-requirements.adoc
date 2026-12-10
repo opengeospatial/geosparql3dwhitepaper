@@ -466,7 +466,7 @@ When using GeoSPARQL with OPEN BIM (IFC), the geometry can either be used direct
 - Loss of geometric information: IFC can contain richer 3D geometry than formats such as WKT can represent.
 - Converter dependency: the quality and supported geometry types depend on the conversion tool.
 
-IFC is a standard with a rich set of geometric primitives, with core concepts defined in the geometry, presentation, material, topology and profile resource subschemas. But also outside of these modules, there are various concepts that have geometrical implications such as openings and space boundary relationships in the productextension subschema. The listing <<#AnnexCOverviewOfIFCGeometry, Annex C: Overview of IFC Geometry>> tries to provide a comprehensive overview broken down per the categories below:
+IFC is a standard with a rich set of geometric primitives, with core concepts defined in the geometry, presentation, material, topology and profile resource subschemas. But also outside of these modules, there are various concepts that have geometrical implications such as openings and space boundary relationships in the productextension subschema. The listing <<AnnexCOverviewOfIFCGeometry>> tries to provide a comprehensive overview broken down per the categories below:
 
 - Relational; typically IfcRelationship between elements subtypes, but also clearance geometry which is a potential additional shape representation identifier
 - Product-level; resources applicable the IfcProduct such as material-based styling; openings
@@ -624,26 +624,75 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 
 === Prioritisation of requirements
 
+<<tab_prioritisation>> weighs each extension on two criteria, as announced in the introduction: relevance and feasibility.
+
+*Relevance* is based on the number of use cases in <<tab_usecases>> (26 in total) that require the extension and on the number of GitHub issues linked to it:
+
+* High: required by four or more use cases;
+* Medium: required by two or three use cases, or linked to five or more issues;
+* Low: otherwise.
+
+*Feasibility* is based on the availability of the functionality in the reference implementations compared in <<annex_alignments>>, on the maturity of existing standards and vocabularies (see the status columns of the summary tables in the related work section), and on open design questions raised in this paper:
+
+* High: the functionality is available in reference implementations, or established standards or formats already provide it;
+* Medium: the functionality is partly available, or depends on work outside GeoSPARQL;
+* Low: the functionality is not available in the reference implementations, or fundamental design questions are still open.
+
+*Priority* combines both criteria: High when relevance is high and feasibility is at least medium; Medium when relevance is high and feasibility is low, or when relevance is medium and feasibility is at least medium; Low otherwise.
+
 [[tab_prioritisation]]
 .Prioritisation of the proposed extensions
-[cols="3,1,1,1,1,5",options="header"]
+[cols="3,1,1,1,1,1,6",options="header"]
 |===
-| Extension | Issues | Relevance | Feasibility | Priority | Rationale
+| Extension | Issues | Use cases | Relevance | Feasibility | Priority | Rationale
 
-| 3D representations | | | | | 
-| Topological relations of 3D geometries | | | | | 
-| Directional relations of 3D geometries | | | | | 
-| Routing | | | | | 
-| Appearance of 3D geometries | | | | | 
-| Multi-component 3D geometries | | | | | 
-| Positioning of 3D geometries | | | | | 
-| Alignments of GeoSPARQL 3D | | | | | 
-| Alignments of Engineering CRS to Geospatial CRS | | | | | 
-| Geometry Extrusion | | | | | 
-| Geometry Attributes | | | | | 
-| Non-topological Query Functions - 3D Extension | | | | | 
-| 3D Geometry available in Open BIM (IFC) | | | | | 
-| Ratios Between Geometry Properties | | | | | 
-| 3D Geometry Analysis | | | | | 
-| Geometry Transformations | | | | | 
+| 3D representations | 1 | 8 | High | High | High
+| Required by more use cases than any other extension, and a precondition for most of them. WKT and GeoJSON literals already carry 3D coordinates (<<tab_capabilitieslittypes>>), JSON-FG adds solids, and glTF, OBJ and PLY are established formats. The LBD Server and IFC2LBD-Neo already link glTF geometry to graph data. The main open question is whether geometry is stored as a literal or referenced as a file, as FOG does; GeoSPARQL 1.1 does not allow external geometry resources.
+
+| Topological relations of 3D geometries | 10 | 5 | High | Medium | High
+| Linked to the most issues, and named in <<_beneficiaries_and_benefits>> as crucial for spatial analysis and clash detection. The reference implementations in <<annex_alignments>> only offer real 3D variants of intersects, within distance and intersection; 3D equivalents of contains, within, touches and overlaps are missing. The formal basis (RCC*-9, Zlatanova) is research-level, and tolerances (#596) are unresolved. A first step could standardise 3D intersects/disjoint and the explicit 2D/3D evaluation context.
+
+| Directional relations of 3D geometries | 1 | 2 | Medium | Low | Low
+| Needed for "above" (#606) and the direction of exits (#582). Existing work (RELOC, InfraspatialOT, VRML/Java3D spatial ontology) has research status, none of the reference implementations offers directional functions, and a reference frame (viewer, object or external) has to be chosen first. Could be reconsidered together with topological relations, as RELOC combines both.
+
+| Routing | 1 | 1 | Low | Medium | Low
+| Only one use case so far (#572), although building safety and evacuation is named as a benefit. Network creation from 3D geometry exists in SpatiaLite, but deriving the network from 3D spaces and their openings depends on 3D topology and multi-component geometries. IndoorGML, LADM, BOT and Topologic offer a conceptual basis.
+
+| Appearance of 3D geometries | 2 | 2 | Medium | High | Medium
+| Can largely be retained by the 3D formats of extension 1 (glTF, X3D) and is modelled in CityRDF and IFC; the aim is explicitly not to make GeoSPARQL a visualisation format. Styling is common in IFC (68.3% of sampled models), textures are rare (0.8%) (<<AnnexCOverviewOfIFCGeometry>>). Material-based queries also depend on domain ontologies.
+
+| Multi-component 3D geometries | 3 | 3 | Medium | High | Medium
+| GeoSPARQL 1.1 can only treat aggregations of boundary surfaces as GeometryCollections. Decomposition is already defined in IFC, CityGML and BOT and is widely used: IfcRelAggregates occurs in 96.9% of sampled models, although this includes the spatial structure.
+
+| Positioning of 3D geometries | 8 | 4 | High | High | High
+| Needed for correct height, angle and size of BIM models (#587, #588, #589) and a generic transformation matrix (#604). 3D rotation, translation, scaling and affine transformation are available in PostGIS/SFCGAL, CGAL and OpenCASCADE. IFC separates placement from geometry, so placement must be representable to use IFC geometry at all.
+
+| Alignments of GeoSPARQL 3D | 4 | 3 | Medium | High | Medium
+| Supports the role of GeoSPARQL 3D as an interoperability layer. The main targets are standardised (ifcOWL by buildingSMART, BOT by the W3C LBD Community Group, X3D by Web3D, CityRDF in standardisation), and GeoSPARQL 1.1 already has an alignment annex. Alignments can only be finalised once the 3D classes of extensions 1 and 6 are defined.
+
+| Alignments of Engineering CRS to Geospatial CRS | 7 | 7 | High | Medium | High
+| Required by seven use cases, mainly for placing BIM models in a geospatial context. Depends on the OGC Ontology CRS work outside GeoSPARQL. Around 300 3D CRSs are available and JSON-FG supports local engineering CRSs. Georeferencing is rare in IFC practice: CRS and map conversion entities occur in 12.4% of sampled IFC4.3 models.
+
+| Geometry Extrusion | 2 | 2 | Medium | High | Medium
+| Extrusion is available in PostGIS/SFCGAL (ST_Extrude) and OpenCASCADE (BRepPrimAPI_MakePrism), and JSON-FG defines a prism type. Swept and extruded solids occur in 75.5% of sampled IFC models, making extrusion the dominant IFC solid representation.
+
+| Geometry Attributes | 5 | 1 | Medium | High | Medium
+| Builds on geof:minZ, geof:maxZ and geo:hasVolume in GeoSPARQL 1.1. 3D extent, volume, 3D area and solidity checks are available in the reference implementations; a compactness ratio is only available in 2D (H2GIS). Relatively small extension.
+
+| Non-topological Query Functions - 3D Extension | 1 | 1 | Low | Medium | Low
+| Extrusion to a height or line segment is available (see Geometry Extrusion) and shares issue #556 with that extension; spatiotemporal extrusion has only a research precedent (stSPARQL). Could be merged with Geometry Extrusion.
+
+| 3D Geometry available in Open BIM (IFC) | 7 | 7 | High | Low | Medium
+| Required by seven use cases. IFC has about 250 geometry constructs, procedural and Boolean geometry (30.6% of sampled models), tolerances and a separation of placement and geometry, which raise the open questions listed in <<AnnexCOverviewOfIFCGeometry>>. A subset is feasible earlier: extruded solids (75.5%) and explicit faceted or tessellated geometry, the direction IFC5 is taking.
+
+| Ratios Between Geometry Properties | 1 | 0 | Low | High | Low
+| No use case requires it. The ratio can be derived from 2D area and 3D surface area, which are available in the reference implementations (CG_3DArea).
+
+| 3D Geometry Analysis | 5 | 3 | Medium | Medium | Medium
+| Needed for permit checks (#582) and volumetric parcels (#579, #580). 3D intersection, volume and splitting are available in PostGIS/SFCGAL, CGAL and OpenCASCADE, but #580 also needs 3D Boolean operations, which are not covered by any extension, and SFCGAL offers no Boolean operations under tolerances.
+
+| Geometry Transformations | 3 | 1 | Low | High | Low
+| 3D Delaunay triangulation and tessellation are available in CGAL, PostGIS/SFCGAL and OpenCASCADE. Translation and matrix transformation (#604) overlap with Positioning of 3D geometries. TINs occur in 2% of sampled IFC4.3 models.
 |===
+
+Several needs in <<tab_usecases>> are not covered by any of the proposed extensions: 3D Boolean operations (#580, #595, #597), 3D buffer (#595, #606), tolerances (#596), level of detail (#593) and shared boundaries (#570). They should be considered when the extensions are worked out further.

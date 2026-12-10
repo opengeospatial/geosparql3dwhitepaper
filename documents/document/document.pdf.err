@@ -1,5 +1,4 @@
-WARNING: font '/home/runner/snap/metanorma/common/.fontist/fonts/google/overpass/Overpass-Italic[wght].ttf' from the fontist manifest file is the variable font and doesn't supported by Apache FOP!
-WARNING: font '/home/runner/snap/metanorma/common/.fontist/fonts/google/overpass/Overpass[wght].ttf' from the fontist manifest file is the variable font and doesn't supported by Apache FOP!
-Image not found. URI: file:////home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/document//home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/document/_tmp_images_194cd016-7806-4830-be3b-70741af571b2/998b9fc2-5dd0-44f5-9aa6-2dc1c608da90.png. (See position 1233:612)
+Image not found. URI: file:////home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/document//home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/document/_tmp_images_3df9e7a3-588f-4d92-aaa1-b98d9f946aab/83d7eaa8-8b83-4d06-9e39-000dbd7452ae.png. (See position 1194:612)
 Please check the PDF and if necessary, report this issue at the following link: https://github.com/metanorma/mn-native-pdf/issues/new, and attach the XSL-FO file or fragment: '/home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/document/document.pdf.fo.xml'.
-Page 22: Unresolved ID reference "Boley_13" found.
+Page 20: Unresolved ID reference "Boley_13" found.
+Page 72: Unresolved ID reference "_beneficiaries_and_benefits" found.

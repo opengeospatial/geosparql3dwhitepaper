@@ -1,0 +1,91 @@
+[appendix]
+[[annex_glossary]]
+== Glossary
+
+This glossary explains abbreviations and terms that are used throughout this white paper. The definitions are informative and are intended to support readers from different domains, such as GIS, BIM and computer graphics.
+
+2.5D:: Representation in which height is stored as an attribute or as a single Z value per planimetric (X,Y) location. A 2.5D geometry describes a surface, such as a terrain, but cannot describe volumes, overhangs or multiple heights at the same location.
+
+3D geometry:: Geometry in which all coordinates have an X, Y and Z value (spatial dimension 3), so that volumes, overhangs and multiple heights at the same location can be represented.
+
+BIM (Building Information Modelling):: Process and set of technologies for creating and managing digital, object-oriented information models of buildings and infrastructure throughout their life cycle.
+
+BOT (Building Topology Ontology):: Lightweight ontology, developed by the W3C Linked Building Data Community Group, that describes the topological relations between sites, buildings, storeys, spaces and building elements.
+
+Boundary representation (B-rep):: Method for representing a solid by the surfaces that bound it, together with the topological relations between faces, edges and vertices.
+
+CAD (Computer-Aided Design):: Use of software to create, modify and analyse technical drawings and 3D models.
+
+CityGML:: OGC standard for the representation, storage and exchange of 3D city and landscape models, including their semantics and different Levels of Detail.
+
+Coordinate dimension (geo:coordinateDimension):: In the geometric model that GeoSPARQL uses, points are the basic building blocks of geometry. A point geometry can have a different number of coordinates, depending on the space in which it is placed. A point on a flat map, or on the surface of a sphere, needs two coordinates. The coordinate dimension is the number of coordinates in the points that define a Geometry.
+
+CRS (Coordinate Reference System):: Coordinate system that is related to the real world by a datum, so that coordinates can be interpreted as positions on or near the Earth. 3D CRSs also define the meaning of the Z coordinate.
+
+CSG (Constructive Solid Geometry):: Method for modelling solids by combining primitive shapes, such as cubes, cylinders and spheres, using Boolean operations (union, intersection and difference).
+
+DGGS (Discrete Global Grid System):: Spatial reference system that partitions the Earth into a hierarchy of cells, each with a unique identifier.
+
+FOG (File Ontology for Geometry formats):: Ontology that links RDF resources to geometry descriptions in existing geometry formats.
+
+GeoJSON:: JSON-based format for encoding geographic features and their geometries (IETF RFC 7946).
+
+GeoSPARQL:: OGC standard that defines a vocabulary for representing geospatial data in RDF and an extension to SPARQL for querying and processing geospatial data.
+
+GIS (Geographic Information System):: System for capturing, storing, analysing and presenting geographically referenced data.
+
+glTF (GL Transmission Format):: Khronos Group format for the efficient transmission and loading of 3D scenes and models, widely used in web-based 3D visualisation.
+
+GML (Geography Markup Language):: XML-based OGC and ISO standard (ISO 19136) for encoding geographic information, including 2D and 3D geometries.
+
+GOM (Geometry Metadata Ontology):: Ontology for describing metadata of geometry descriptions, such as units, coordinate systems and the software used to create them.
+
+IFC (Industry Foundation Classes):: Open data model and exchange format for BIM, developed by buildingSMART International and standardized as ISO 16739-1.
+
+IndoorGML:: OGC standard for representing and exchanging indoor spatial information, with a focus on indoor navigation.
+
+IRI (Internationalized Resource Identifier):: Generalization of a URI that allows characters from the Universal Character Set. RDF uses IRIs to identify resources.
+
+KML (Keyhole Markup Language):: XML-based OGC standard for the visualization of geographic data in Earth browsers.
+
+LBD (Linked Building Data):: Approach and community that uses Linked Data and Semantic Web technologies to represent building information.
+
+Level of Detail (LoD):: Indication of the geometric and semantic detail with which an object is represented, for example the LoD levels defined in CityGML.
+
+Mesh:: Representation of a surface as a collection of connected polygons, usually triangles, defined by vertices, edges and faces.
+
+NURBS (Non-Uniform Rational B-Splines):: Mathematical representation of curves and surfaces that is widely used in CAD to model free-form shapes.
+
+OGC (Open Geospatial Consortium):: International consortium that develops open standards for geospatial content and services.
+
+OMG (Ontology for Managing Geometry):: Ontology for linking objects to one or more geometry descriptions, including different versions of a geometry.
+
+OWL (Web Ontology Language):: W3C language for defining ontologies, with richer semantics than RDFS.
+
+RCC8 (Region Connection Calculus):: Set of eight topological relations between regions, such as disconnected, externally connected and partially overlapping.
+
+RDF (Resource Description Framework):: W3C data model that describes information as a graph of subject–predicate–object statements (triples).
+
+RDFS (RDF Schema):: W3C vocabulary for describing classes and properties of RDF data, and the hierarchies between them.
+
+Simple Features:: OGC and ISO standard (ISO 19125) that defines a common model for geometries such as points, line strings and polygons, and the operations on them.
+
+Solid:: 3D geometry that encloses a volume, for example a cube or a polyhedron bounded by closed surfaces.
+
+SPARQL:: W3C query language and protocol for RDF data.
+
+Spatial dimension (geo:spatialDimension):: In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space. The spatial dimension, therefore, denotes the number of coordinates in a point, excluding the measure value.
+
+STEP (Standard for the Exchange of Product model data):: ISO 10303 family of standards for the representation and exchange of product data, including 3D geometry, in particular in manufacturing.
+
+TIN (Triangulated Irregular Network):: Representation of a surface as a network of non-overlapping triangles, often used for terrain models.
+
+Topological dimension (geo:dimension):: The number of perpendicular directions in which a geometry extends. A point, for example, extends in no direction, so its topological dimension is 0. A line has a length, but no width or height. Its topological dimension is 1. A cube has a topological dimension of 3.
+
+Topological relation:: Relation between two geometries that does not change under continuous deformation, such as touching, overlapping or containing.
+
+URI (Uniform Resource Identifier):: String that identifies a resource, for example a web address.
+
+WKT (Well-Known Text):: Text-based encoding of geometries defined in Simple Features, also used for coordinate reference systems.
+
+X3D (Extensible 3D):: ISO/IEC standard (ISO/IEC 19775) for representing and exchanging interactive 3D graphics, developed by the Web3D Consortium.

@@ -72,7 +72,7 @@ Examples of missing geometry types include common 3D primitives, such as _Cube_ 
 
 [#img_3dinifc,reftext='{figure-caption} {counter:figure-num}']
 .Possible approaches for representing 3D objects in IFC
-image::../figures/3DinIFC_FIG01.png[align="center"]
+image::../figures/FIG01.png[align="center"]
 
 In addition, while boundary representations are supported in principle, their relation to aggregations of boundary surfaces is unsufficiently supported. Boundary surface aggregations may only be treated as GeometryCollections.
 
@@ -94,7 +94,7 @@ These literals are investigated for the storage of 3D data.
 
 [#img_dimensions,reftext='{figure-caption} {counter:figure-num}']
 .Difference between 2D, 2D with height attribute 2.5D and 3D geometry
-image::../figures/2d-2d--2andahalfd-3d-difference.png[align="center"]
+image::../figures/FIG02.png[align="center"]
 
 
 [[tab_capabilitieslittypes]]

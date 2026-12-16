@@ -1,14 +1,12 @@
 = GeoSPARQL 3D White Paper
-:doctype: technical-paper
+:doctype: white-paper
 :language: en
-:status: draft
+:status: swg-draft
 :committee: technical
-:workgroup: Geosemantics DWG
 :draft: 1.0
 :external-id: http://www.opengis.net/doc/WP/geosparql3d
 :comment: ### Internal reference number; mandatory
 :docnumber: YY-999
-:relaton-data-source: bibliography.bib
 :received-date: 2029-03-30
 :comment: ### Date on which the standard was approved by the issuing authority; mandatory
 :issued-date: 2029-03-30
@@ -46,41 +44,37 @@
 :numbered:
 :sectanchors:
 
-:sectnums!:
+////
+Make sure to complete each included document
+////
+include::sections/clause_0_front_material.adoc[]
 
-include::sections/01-front_material.adoc[]
+include::sections/clause_1_introduction.adoc[]
 
-include::sections/02-03-04-05-preamble.adoc[]
+include::sections/clause_2_motivation.adoc[]
 
-:sectnums:
+include::sections/clause_3_curcapabilities.adoc[]
 
-include::sections/06-introduction.adoc[]
+include::sections/clause_4_related_work.adoc[]
 
-include::sections/07-motivation.adoc[]
+include::sections/clause_5_requirements.adoc[]
 
-include::sections/08-curcapabilities.adoc[]
-
-include::sections/09-related-work.adoc[]
-
-include::sections/10-requirements.adoc[]
-
-include::sections/11-benefits.adoc[]
-
-:sectnums!:
+include::sections/clause_6_benefits.adoc[]
 
 //use annexes as needed
-include::sections/90-annex-glossary.adoc[]
 
-include::sections/91-annex-b.adoc[]
+include::sections/annex-1-function-alignment.adoc[]
 
-include::sections/92-annex-c.adoc[]
+include::sections/annex-2-geometry-alignment.adoc[]
 
-include::sections/93-annex-d.adoc[]
+include::sections/annex-3-ifc-geometry.adoc[]
+
+include::sections/annex-4-glossary.adoc[]
 
 ////
 Revision History should be the last annex before the Bibliography
 Bibliography should be the last annex
 ////
-include::sections/98-annex-history.adoc[]
+include::sections/annex-history.adoc[]
 
-include::sections/99-annex-bibliography.adoc[]
+include::sections/annex-bibliography.adoc[]

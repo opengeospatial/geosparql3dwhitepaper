@@ -28,7 +28,7 @@ Some common formats which could be considered for inclusion are:
 
 [#img_LBD_Server,reftext='{figure-caption} {counter:figure-num}']
 .Linked Building Data Server using Semantic Graphs and GLTF-Models
-image::../figures/LBD_Server_GUI.png[align="center"]
+image::../figures/FIG10.png[align="center"]
 
 **Related work**
 
@@ -83,7 +83,7 @@ in a 3D environment could be an interesting direction for future research.
 
 [#img_Topological_relations,reftext='{figure-caption} {counter:figure-num}']
 .Surface and line topological relations in 2D and 3D space
-image::../figures/Surface_and_Line_Topological_Relations_in_2D_and_3D_Space.png[align="center", width="60%"]
+image::../figures/FIG11.png[align="center", width="60%"]
 
 Disjoint (R031) +
 Inside (R223) + 
@@ -99,6 +99,14 @@ Nameless topological situation (R127, R375, R055, R063, R339, R095, R343, R119, 
 The semantic definition of a topological relationship, for example disjoint, is identical in both two- and three-dimensional spaces, 
 the outcome of a disjoint function depends on the space in which the geometries are evaluated.
 
+ISO 19107 <<ISO19107>> makes this distinction explicit by defining two separate interfaces on `Geometry`: `Query2D` and `Query3D` (see <<img_ISO19107_Query>>).
+Each interface has its own set of topological operations, so the concept _disjoint_ is provided by two different functions:
+`disjoint()` in `Query2D` and `3Ddisjoint()` in `Query3D`. Both have the same meaning, but each is evaluated in its own space.
+
+[#img_ISO19107_Query,reftext='{figure-caption} {counter:figure-num}']
+.Query2D and Query3D interfaces of Geometry in ISO 19107
+image::../figures/FIG12.png[align="center", width="80%"]
+
 A Query3D evaluates the topological relationship directly in the original three-dimensional Euclidean space. 
 In contrast, a Query2D first projects the geometries onto a two-dimensional plane and subsequently evaluates 
 the topological relationship in this projected space. Consequently, a Query2D does not determine whether 
@@ -110,7 +118,7 @@ causing Query3D to return true for Disjoint and Query2D to return false.
 
 [#img_Disjoint,reftext='{figure-caption} {counter:figure-num}']
 .Disjoint with Query2D and Query3D functions
-image::../figures/Disjoint_with_Query2D_and_Query3D.png[align="center", width="50%"]
+image::../figures/FIG13.png[align="center", width="50%"]
 
 The example assumes that both geometries are in the same dimension (2D). 
 It is also common to analyze the topological relationship between a geometries of differt dimensions 0D, 1D, 2D or 3D. 
@@ -138,11 +146,11 @@ context explicit and help prevent misinterpretation of the query results.
 
 [#img_Topological_relations_2D, reftext='{figure-caption} {counter:figure-num}']
 .2D Topological relations for 3D objects
-image::../figures/Topological_relations_2D.png[align="center", width="50%"]
+image::../figures/FIG14.png[align="center", width="50%"]
 
 [#img_Topological_relations_3D, reftext='{figure-caption} {counter:figure-num}']
 .3D Topological relations for 3D objects
-image::../figures/Topological_relations_3D.png[align="center"]
+image::../figures/FIG15.png[align="center"]
 
 **Related work**
 
@@ -182,7 +190,7 @@ This ontology brings natural language closer to the 3D model by formalizing desc
 
 [#img_Topological_and_directional_relations_3D, reftext='{figure-caption} {counter:figure-num}']
 .3D Topological and Directional relations for 3D objects
-image::../figures/Topological_and_directional_relation_combined.png[align="center", width="50%"]
+image::../figures/FIG16.png[align="center", width="50%"]
 
 **Related work**
 
@@ -207,7 +215,7 @@ By enabling this, GeoSPARQL can describe spatial data and where features are loc
 
 [#img_Routing_Space_door_nodes_and_edges, reftext='{figure-caption} {counter:figure-num}']
 .Space and doors nodes and connecting edges for routing. 
-image::../figures/Space-node-Door-node-and-Edge.png[align="center", width="50%"]
+image::../figures/FIG17.png[align="center", width="50%"]
 
 **Related work**
 
@@ -241,7 +249,7 @@ The main purpose is not to make GeoSPARQL a visualisation format, but to allow e
 
 [#img_OntoPreHer3D,reftext='{figure-caption} {counter:figure-num}']
 .Diagram illustrating the use of the OntPreHer3D ontology for the hypothetical virtual 3D reconstruction process with the use of a simulation event. 
-image::../figures/OntoPreHer3D.jpeg[align="center"]
+image::../figures/FIG18.jpeg[align="center"]
 
 **Related work**
 
@@ -273,7 +281,7 @@ Existing standards such as IFC, CityGML, SML already provide mechanisms for deco
 
 [#img_IFC_To_CityGML_Use_case_Brdige,reftext='{figure-caption} {counter:figure-num}']
 .Model of a bridge where the bridge parts "Pier" and "Deck" contain the geometries of the bridge. 
-image::../figures/IFC_To_CityGML_Use_Case_Bridge.png[align="center"]
+image::../figures/FIG19.png[align="center"]
 
 
 **Related work**
@@ -650,7 +658,7 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 | Required by more use cases than any other extension, and a precondition for most of them. WKT and GeoJSON literals already carry 3D coordinates (<<tab_capabilitieslittypes>>), JSON-FG adds solids, and glTF, OBJ and PLY are established formats. The LBD Server and IFC2LBD-Neo already link glTF geometry to graph data. The main open question is whether geometry is stored as a literal or referenced as a file, as FOG does; GeoSPARQL 1.1 does not allow external geometry resources.
 
 | Topological relations of 3D geometries | 10 | 5 | High | Medium | High
-| Linked to the most issues, and named in <<_beneficiaries_and_benefits>> as crucial for spatial analysis and clash detection. The reference implementations in <<annex_alignments>> only offer real 3D variants of intersects, within distance and intersection; 3D equivalents of contains, within, touches and overlaps are missing. The formal basis (RCC*-9, Zlatanova) is research-level, and tolerances (#596) are unresolved. A first step could standardise 3D intersects/disjoint and the explicit 2D/3D evaluation context.
+| Linked to the most issues, and named in <<beneficiaries_and_benefits>> as crucial for spatial analysis and clash detection. The reference implementations in <<annex_alignments>> only offer real 3D variants of intersects, within distance and intersection; 3D equivalents of contains, within, touches and overlaps are missing. The formal basis (RCC*-9, Zlatanova) is research-level, and tolerances (#596) are unresolved. A first step could standardise 3D intersects/disjoint and the explicit 2D/3D evaluation context.
 
 | Directional relations of 3D geometries | 1 | 2 | Medium | Low | Low
 | Needed for "above" (#606) and the direction of exits (#582). Existing work (RELOC, InfraspatialOT, VRML/Java3D spatial ontology) has research status, none of the reference implementations offers directional functions, and a reference frame (viewer, object or external) has to be chosen first. Could be reconsidered together with topological relations, as RELOC combines both.

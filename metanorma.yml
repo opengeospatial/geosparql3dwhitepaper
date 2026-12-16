@@ -2,7 +2,7 @@
 metanorma:
   source:
     files:
-      - document/document.adoc
+      - white-paper/document.adoc
       
   collection:
     organization: "OGC: The Open Geospatial Consortium"

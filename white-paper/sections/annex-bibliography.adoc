@@ -1,3 +1,7 @@
 [bibliography]
 [[Bibliography]]
 == Bibliography
+
+////
+Wordt gevuld door procesbibtex.py
+////

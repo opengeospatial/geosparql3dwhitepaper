@@ -5,7 +5,7 @@ Realizing the motivation described above requires technical and semantic support
 
 === GeoSPARQL
 
-GeoSPARQL is arguably the most common geospatial extension of SPARQL. It was accepted as an OGC standard in 2012 and revised as GeoSPARQL 1.1 in 2024.
+GeoSPARQL is arguably the most common geospatial extension of {{SPARQL,options="noital,noref,linkmention"}}. It was accepted as an OGC standard in 2012 and revised as GeoSPARQL 1.1 in 2024.
 
 According to the standard document, "The OGC GeoSPARQL standard supports representing and querying geospatial data on the Semantic Web. GeoSPARQL defines a vocabulary for representing geospatial data in RDF, and it defines an extension to the SPARQL query language for processing geospatial data".
 
@@ -15,13 +15,13 @@ In order to define which capabilities GeoSPARQL needs to adopt for full 3D compa
 
 In this white paper, when we discuss three dimensional data, we mean three dimensional geometries; instances of the class https://docs.ogc.org/is/22-047r1/22-047r1.html#_84414e8b-8ccc-407d-85b0-f3b474bba54d[geo:Geometry]. GeoSPARQL 1.1 defines three different properties for geometry that have to do with dimensionality:
 
-1. http://www.opengis.net/ont/geosparql#dimension[geo:dimension], or __topological dimension__: This is the number of perpendicalar directions in which a geometry extends. A point, for example, extends in no direction, so its topological dimension is 0. A line has a length, but no width or height. Its topological dimension is 1. A cube has a topological dimension of 3.
+1. http://www.opengis.net/ont/geosparql#dimension[geo:dimension], or {{topological dimension,options="noref,linkmention"}}: This is the number of perpendicalar directions in which a geometry extends. A point, for example, extends in no direction, so its topological dimension is 0. A line has a length, but no width or height. Its topological dimension is 1. A cube has a topological dimension of 3.
 
 2.  http://www.opengis.net/ont/geosparql#coordinateDimension[geo:coordinateDimension]:
-In the geometric model that GeoSPARQL uses, points are the basic building blocks of geometry. A point geometry can have a different number of coordinates, depending on the space in which it is placed. A point on a flat map, or on the surface of a sphere, needs two coordinates. The __coordinate dimension__ is the number of coordinates in the points that define a Geometry. 
+In the geometric model that GeoSPARQL uses, points are the basic building blocks of geometry. A point geometry can have a different number of coordinates, depending on the space in which it is placed. A point on a flat map, or on the surface of a sphere, needs two coordinates. The {{coordinate dimension,options="noref,linkmention"}} is the number of coordinates in the points that define a Geometry. 
 
 3.  http://www.opengis.net/ont/geosparql#spatialDimension[geo:spatialDimension]:
-In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space. The __spatial dimension__, therefore, can be used to denote the number of coordinates in a point, excluding the measurement value.
+In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space. The {{spatial dimension,options="noref,linkmention"}}, therefore, can be used to denote the number of coordinates in a point, excluding the measurement value.
 
 The extended capabilities for GeoSPARQL discussed in this white paper concern the cases where the _spatial dimension_ (which can be expressed with property https://docs.ogc.org/is/22-047r1/22-047r1.html#_property_geospatialdimension[geo:spatialDimension]) of geometry has the value 3.
 

@@ -1,3 +1,4 @@
+[[requirements]]
 == Requirements for GeoSPARQL 3D
 
 This section provides an overview of feedback received on the current version of the GeoSPARQL standard (version 1.1) regarding 3D usage. 

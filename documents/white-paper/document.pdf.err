@@ -1,4 +1,4 @@
-Image not found. URI: file:////home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/white-paper//home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/white-paper/_tmp_images_6ab59e35-6b1e-409b-8584-d07869c68aa6/121411c8-e74d-45c4-ae96-7d5feb92895f.png. (See position 1130:618)
+Image not found. URI: file:////home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/white-paper//home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/white-paper/_tmp_images_e59c7d2e-9116-4041-907d-998d3b874e12/793cb6ab-05c6-4a62-8fb2-7317077f2397.png. (See position 1130:618)
 Please check the PDF and if necessary, report this issue at the following link: https://github.com/metanorma/mn-native-pdf/issues/new, and attach the XSL-FO file or fragment: '/home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/white-paper/document.pdf.fo.xml'.
 The contents of fo:inline line 1 exceed the available area in the inline-progression direction by 1766 millipoints. (See position 5138:550)
 Please check the PDF and if necessary, report this issue at the following link: https://github.com/metanorma/mn-native-pdf/issues/new, and attach the XSL-FO file or fragment: '/home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/white-paper/document.pdf.fo.xml'.
@@ -87,4 +87,3 @@ Please check the PDF and if necessary, report this issue at the following link: 
 The contents of fo:inline line 1 exceed the available area in the inline-progression direction by 2994 millipoints. (See position 5505:575)
 Please check the PDF and if necessary, report this issue at the following link: https://github.com/metanorma/mn-native-pdf/issues/new, and attach the XSL-FO file or fragment: '/home/runner/work/geosparql3dwhitepaper/geosparql3dwhitepaper/site/documents/white-paper/document.pdf.fo.xml'.
 Page 13: Unresolved ID reference "Boley_13" found.
-Page 66: Unresolved ID reference "beneficiaries_and_benefits" found.

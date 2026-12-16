@@ -1,9 +1,9 @@
 [appendix]
+:appendix-caption: Annex
 [[annex_geometry_alignment]]
 == Alignment of Geometry Types
 
 This annex gives an overview of geometry types in ISO 19107, GML, IFC, STEP, OpenCASCADE, CGAL and WKT. It shows which geometry types are similar to one another; the alignment is not a 100% match. OpenCASCADE and CGAL are included as representative geometry kernels: OpenCASCADE is a B-rep kernel used in practice to process IFC and STEP geometry, for example by IfcOpenShell, while CGAL, through SFCGAL, provides the 3D functions of PostGIS (see <<annex_alignments>>). Kernel entries marked as operation are functions rather than geometry types.
-
 
 === Points
 

@@ -1,3 +1,4 @@
+[[current_capabilities]]
 == Current capabilities of GeoSPARQL 1.1
 
 Realizing the motivation described above requires technical and semantic support for the standardized representation, integration, and querying of 3D spatial information. GeoSPARQL could provide such a foundation. First it is necessary to understand the current capabilities of the standard, as well as its limitations with regard to 3D. Both form the basis for considering where additional capabilities or extensions may be needed.

@@ -47,7 +47,7 @@ This extension provides standard definitions for spatial relationships that can 
 
 Relations between geometries have been defined using three different sets of rules:
 
-- Simple Features Relations
+- https://www.ogc.org/standards/sfa/[Simple Features] Relations
 - Egenhofer Relations
 - Region Connection Calculus RCC8
 
@@ -89,7 +89,7 @@ While these properties may describe features of a 3D solid, specific parameters 
 
 A further requirement for 3D support is the ability to save 3D data in a knowledge graph.
 
-The Geometry extension enables geometries to be defined within the GeoSPARQL framework. Supported geometry formats include RDF literals in WKT, GML, GeoJSON, KML and DGGS.
+The Geometry extension enables geometries to be defined within the GeoSPARQL framework. Supported geometry formats include RDF literals in WKT, GML, GeoJSON, https://www.ogc.org/standards/kml/[KML] and DGGS.
 
 These literals are investigated for the storage of 3D data.
 

@@ -19,28 +19,11 @@ NOTE: A 2.5D geometry describes a surface, such as a terrain, but cannot describ
 === 3D geometry
 geometry in which all coordinates have an X, Y and Z value (spatial dimension 3), so that volumes, overhangs and multiple heights at the same location can be represented
 
-=== boundary representation
-alt:[B-rep]
-domain:[BIM]
-
-method for representing a solid by the surfaces that bound it, together with the topological relations between faces, edges and vertices
-
 === building information modelling
 alt:[BIM]
 domain:[BIM]
 
 process and set of technologies for creating and managing digital, object-oriented information models of buildings and infrastructure throughout their life cycle
-
-=== Building Topology Ontology
-alt:[BOT]
-domain:[BIM]
-
-lightweight ontology, developed by the W3C Linked Building Data Community Group, that describes the topological relations between sites, buildings, storeys, spaces and building elements
-
-=== CityGML
-domain:[GIS]
-
-OGC standard for the representation, storage and exchange of 3D city and landscape models, including their semantics and different Levels of Detail
 
 === computer-aided design
 alt:[CAD]
@@ -77,62 +60,21 @@ domain:[GIS]
 
 spatial reference system that partitions the Earth into a hierarchy of cells, each with a unique identifier
 
-=== Extensible 3D
-alt:[X3D]
-domain:[computer graphics]
-
-ISO/IEC standard (ISO/IEC 19775) for representing and exchanging interactive 3D graphics, developed by the Web3D Consortium
-
-=== File Ontology for Geometry formats
-alt:[FOG]
-domain:[Semantic Web]
-
-ontology that links RDF resources to geometry descriptions in existing geometry formats
-
 === geographic information system
 alt:[GIS]
 domain:[GIS]
 
 system for capturing, storing, analysing and presenting geographically referenced data
 
-=== Geography Markup Language
-alt:[GML]
-domain:[GIS]
-
-XML-based OGC and ISO standard (ISO 19136) for encoding geographic information, including 2D and 3D geometries
-
 === GeoJSON
 domain:[GIS]
 
 JSON-based format for encoding geographic features and their geometries (IETF RFC 7946)
 
-=== Geometry Metadata Ontology
-alt:[GOM]
-domain:[Semantic Web]
-
-ontology for describing metadata of geometry descriptions, such as units, coordinate systems and the software used to create them
-
 === GeoSPARQL
 domain:[Semantic Web]
 
 OGC standard that defines a vocabulary for representing geospatial data in RDF and an extension to SPARQL for querying and processing geospatial data
-
-=== GL Transmission Format
-alt:[glTF]
-domain:[computer graphics]
-
-Khronos Group format for the efficient transmission and loading of 3D scenes and models, widely used in web-based 3D visualisation
-
-=== IndoorGML
-domain:[GIS]
-
-OGC standard for representing and exchanging indoor spatial information, with a focus on indoor navigation
-
-=== Industry Foundation Classes
-alt:[IFC]
-domain:[BIM]
-
-open data model and exchange format for BIM, developed by buildingSMART International and standardized as ISO 16739-1
 
 === internationalized resource identifier
 alt:[IRI]
@@ -142,12 +84,6 @@ generalization of a URI that allows characters from the Universal Character Set
 
 NOTE: RDF uses IRIs to identify resources.
 
-=== Keyhole Markup Language
-alt:[KML]
-domain:[GIS]
-
-XML-based OGC standard for the visualization of geographic data in Earth browsers
-
 === level of detail
 alt:[LoD]
 domain:[GIS]
@@ -156,33 +92,11 @@ indication of the geometric and semantic detail with which an object is represen
 
 EXAMPLE: The LoD levels defined in CityGML.
 
-=== Linked Building Data
-alt:[LBD]
-domain:[BIM]
-
-approach and community that uses Linked Data and Semantic Web technologies to represent building information
-
-=== mesh
-domain:[computer graphics]
-
-representation of a surface as a collection of connected polygons, usually triangles, defined by vertices, edges and faces
-
 === non-uniform rational B-splines
 alt:[NURBS]
 domain:[BIM]
 
 mathematical representation of curves and surfaces that is widely used in CAD to model free-form shapes
-
-=== Ontology for Managing Geometry
-alt:[OMG]
-domain:[Semantic Web]
-
-ontology for linking objects to one or more geometry descriptions, including different versions of a geometry
-
-=== Open Geospatial Consortium
-alt:[OGC]
-
-international consortium that develops open standards for geospatial content and services
 
 === RCC8
 alt:[Region Connection Calculus]
@@ -201,11 +115,6 @@ alt:[RDF]
 domain:[Semantic Web]
 
 W3C data model that describes information as a graph of subject–predicate–object statements (triples)
-
-=== Simple Features
-domain:[GIS]
-
-OGC and ISO standard (ISO 19125) that defines a common model for geometries such as points, line strings and polygons, and the operations on them
 
 === solid
 domain:[GIS]
@@ -227,12 +136,6 @@ number of coordinates in a point ment for geometry, excluding the measure, time 
 NOTE: In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space.
 
 NOTE: In GeoSPARQL, the spatial dimension is expressed with the property `geo:spatialDimension`.
-
-=== Standard for the Exchange of Product model data
-alt:[STEP]
-domain:[BIM]
-
-ISO 10303 family of standards for the representation and exchange of product data, including 3D geometry, in particular in manufacturing
 
 === topological dimension
 domain:[GeoSPARQL]

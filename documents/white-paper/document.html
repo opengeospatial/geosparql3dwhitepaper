@@ -2567,7 +2567,7 @@ pre.sourcecode .nt {
 
 <p id="_6e8c8226-7dbf-0f56-1a5d-e58e3cd49699">Relations between geometries have been defined using three different sets of rules:</p>
 
-<div class="ul_wrap"><ul id="_38fd590c-a77f-7f01-ad04-2b55d0418e06"><li id="_1aea9b82-8a20-0c90-a910-f065989f6f8b"><p id="_e5b6bcb8-e561-76f5-e4be-364331a7775f">Simple Features Relations</p>
+<div class="ul_wrap"><ul id="_38fd590c-a77f-7f01-ad04-2b55d0418e06"><li id="_d57659a8-156d-46a5-56ff-0aa4c2b94068"><p id="_e5b6bcb8-e561-76f5-e4be-364331a7775f"><a href="https://www.ogc.org/standards/sfa/">Simple Features</a> Relations</p>
 </li>
 <li id="_e988efcd-1c38-05b9-391e-dbb33e422d88"><p id="_8518c180-9fab-c20d-7511-634a7bca87d3">Egenhofer Relations</p>
 </li>
@@ -2623,7 +2623,7 @@ pre.sourcecode .nt {
 
 <p id="_67650ee1-d915-2198-99a3-96c14bca2a2f">A further requirement for 3D support is the ability to save 3D data in a knowledge graph.</p>
 
-<p id="_8d4c85a5-bfb7-2cf7-5866-2d54af0b5059">The Geometry extension enables geometries to be defined within the GeoSPARQL framework. Supported geometry formats include RDF literals in WKT, GML, GeoJSON, KML and DGGS.</p>
+<p id="_8d4c85a5-bfb7-2cf7-5866-2d54af0b5059">The Geometry extension enables geometries to be defined within the GeoSPARQL framework. Supported geometry formats include RDF literals in WKT, GML, GeoJSON, <a href="https://www.ogc.org/standards/kml/">KML</a> and DGGS.</p>
 
 <p id="_ed9db854-d184-50d7-6a8b-dba76be84846">These literals are investigated for the storage of 3D data.</p>
 
@@ -4197,7 +4197,7 @@ pre.sourcecode .nt {
 <p id="_19b4c6ff-2bb3-c82c-a05b-09e4a9222450">For performance reasons we don’t use an IFC parser for testing the prevalence of entities. Therefore, in theory it is possible that we match fragments of comments or human readable text in the model, but this is given the patterns highly unlikely. We use ripgrep <tt>rg</tt> to query the model as text files on disk. Due to the text-based parsing we cannot fully asses the context in which entities are used — in particular entities like IfcRelAggregates are discussed here in an building-element context, but are also found in the spatial structure and therefore the prevalence is reported higher.</p>
 
 <table id="_624725f4-3049-3ddf-f8bc-903f2033d1bb" class="MsoISOTable" style="border-width:1px;border-spacing:0;table-layout:fixed;"><caption>Table C.2 — Prevalence of IFC entities in the sampled models</caption><colgroup><col style="width: 50%;" /><col style="width: 16.6666%;" /><col style="width: 16.6666%;" /><col style="width: 16.6668%;" /></colgroup><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Query string</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Dataset index</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">% of models</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">avg nr instances when used</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">IFCRELAGGREGATES</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">96.9</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.0pt;">29</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCCARTESIANPOINT</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">99.2</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">34194</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">PROFILEDEF</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">76.9</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">763</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCANNOTATIONFILLAREA|IFCANNOTATIONSURFACE|IFCDRAUGHTINGCALLOUT|IFCFILLAREASTYLEHATCHING|IFCTEXTLITERAL</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">11.6</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">101</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCFACETEDBREP</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">43.9</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">876</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCADVANCEDBREP</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">6.5</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">112</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCTESSELLATEDFACESET|IFCTRIANGULATEDFACESET|IFCPOLYGONALFACESET</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">12.6</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">163</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCTRIANGULATEDIRREGULARNETWORK</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">2</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">2</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCEXTRUDEDAREASOLID|IFCREVOLVEDAREASOLID|IFCFIXEDREFERENCESWEPTAREASOLID|IFCSURFACECURVESWEPTAREASOLID|IFCDIRECTRIXDERIVEDREFERENCESWEPTAREASOLID</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">75.5</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">703</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCSHAPEREPRESENTATION.*’Axis</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">47.6</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">321</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCBOOLEANRESULT|IFCBOOLEANCLIPPINGRESULT</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">30.6</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">122</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCBLOCK|IFCRECTANGULARPYRAMID|IFCRIGHTCIRCULARCONE|IFCRIGHTCIRCULARCYLINDER|IFCSPHERE</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1.7</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">8</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCCURVEBOUNDEDPLANE|IFCCURVEBOUNDEDSURFACE|IFCBSPLINESURFACE|IFCCYLINDRICALSURFACE|IFCPLANE\(|IFCSPHERICALSURFACE|IFCTOROIDALSURFACE|IFCSURFACEOFLINEAREXTRUSION|IFCSURFACEOFREVOLUTION</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">31.8</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1521</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCSTYLEDITEM|IFCSURFACESTYLE|IFCCURVESTYLE</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">68.3</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1458</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">-</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCBLOBTEXTURE|IFCIMAGETEXTURE|IFCPIXELTEXTURE</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">0.8</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">2</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCMAPPEDITEM</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">46.3</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1247</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">-</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCGEOMETRICSET|IFCCOMPOSITEPROFILEDEF|IFCGEOMETRICCURVESET|IFCSHAPEREPRESENTATION\(.<b>\(.</b>,</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">51.4</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">231</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCTOPOLOGYREPRESENTATION</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">0.3</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">760</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCSHAPEREPRESENTATION.*’Point</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">0.2</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">-</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">-</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">-</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;"></td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCPROJECTEDCRS|IFCGEOGRAPHICCRS|IFCMAPCONVERSION|IFCRIGIDOPERATION</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">2</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">12.4</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">2</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">IFCPOSTALADDRESS|Pset_Address</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">1</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">38.6</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.0pt;">3</td></tr><tr><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.5pt;">-</td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.5pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.5pt;"></td><td style="text-align:left;vertical-align:middle;border-top:none;border-bottom:solid windowtext 1.5pt;"></td></tr></tbody></table>
-</div></div><br /><div id="annex_glossary" class="Section3"><h1 class="Annex" id="_acc5f382-bb07-41c8-039e-6e97a3600c1d"><a class="anchor" href="#annex_glossary"></a><a class="header" href="#annex_glossary"><b>Annex D</b><br />(informative)<br /><b>Glossary</b></a></h1><p style="display:none;" class="variant-title-toc">Annex D  Glossary</p><div id="_3762002e-4656-4a43-0421-70725a9d883a"><p id="_c342a39f-8b22-a2bc-68be-7f71f6a5db67">This glossary explains abbreviations and terms that are used throughout this white paper. The definitions are informative and are intended to support readers from different domains, such as GIS, BIM and computer graphics.</p>
+</div></div><br /><div id="annex_glossary" class="Section3"><h1 class="Annex" id="_acc5f382-bb07-41c8-039e-6e97a3600c1d"><a class="anchor" href="#annex_glossary"></a><a class="header" href="#annex_glossary"><b>Annex D</b><br />(informative)<br /><b>Glossary</b></a></h1><p style="display:none;" class="variant-title-toc">Annex D  Glossary</p><div id="_31adb1cf-109e-076c-5ef7-3bce11221d11"><p id="_c342a39f-8b22-a2bc-68be-7f71f6a5db67">This glossary explains abbreviations and terms that are used throughout this white paper. The definitions are informative and are intended to support readers from different domains, such as GIS, BIM and computer graphics.</p>
 
 <p class="TermNum" style="text-align:left;" id="term-_GIS_-2.5D-data">D.1<span class="fmt-clause-delim">.</span> <b><dfn>2.5D data</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>2.5D</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
@@ -4216,355 +4216,216 @@ pre.sourcecode .nt {
 <p id="_826012f2-b95a-971f-27e9-49dd02e2a44e">geometry in which all coordinates have an X, Y and Z value (spatial dimension 3), so that volumes, overhangs and multiple heights at the same location can be represented</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-boundary-representation">D.3<span class="fmt-clause-delim">.</span> <b><dfn>boundary representation</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>B-rep</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p class="TermNum" style="text-align:left;" id="term-_BIM_-building-information-modelling">D.3<span class="fmt-clause-delim">.</span> <b><dfn>building information modelling</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>BIM</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
 
-<p id="_d89a651a-8a67-3546-6976-8a3c48faf9dc">&#x3c;BIM&#x3e;  method for representing a solid by the surfaces that bound it, together with the topological relations between faces, edges and vertices</p>
+<p id="_c95458a4-536b-6748-53e6-66b089debc21">&#x3c;BIM&#x3e;  process and set of technologies for creating and managing digital, object-oriented information models of buildings and infrastructure throughout their life cycle</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-building-information-modelling">D.4<span class="fmt-clause-delim">.</span> <b><dfn>building information modelling</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>BIM</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p class="TermNum" style="text-align:left;" id="term-_BIM_-computer-aided-design">D.4<span class="fmt-clause-delim">.</span> <b><dfn>computer-aided design</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>CAD</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
 
-<p id="_34cbe587-16b9-467b-e450-e853884a9510">&#x3c;BIM&#x3e;  process and set of technologies for creating and managing digital, object-oriented information models of buildings and infrastructure throughout their life cycle</p>
+<p id="_28c11fdc-a42d-6c58-b596-67554680ae38">&#x3c;BIM&#x3e;  use of software to create, modify and analyse technical drawings and 3D models</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-Building-Topology-Ontology">D.5<span class="fmt-clause-delim">.</span> <b><dfn>Building Topology Ontology</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>BOT</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p class="TermNum" style="text-align:left;" id="term-_BIM_-constructive-solid-geometry">D.5<span class="fmt-clause-delim">.</span> <b><dfn>constructive solid geometry</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>CSG</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
 
-<p id="_0abdf12e-466e-0aa8-00ad-0ebbc2e09a68">&#x3c;BIM&#x3e;  lightweight ontology, developed by the W3C Linked Building Data Community Group, that describes the topological relations between sites, buildings, storeys, spaces and building elements</p>
+<p id="_7c8f0b9d-57a8-b582-bc8d-0d50330b55a5">&#x3c;BIM&#x3e;  method for modelling solids by combining primitive shapes, such as cubes, cylinders and spheres, using Boolean operations (union, intersection and difference)</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-CityGML">D.6<span class="fmt-clause-delim">.</span> <b><dfn>CityGML</dfn></b></p>
+<p class="TermNum" style="text-align:left;" id="term-_GeoSPARQL_-GIS_-coordinate-dimension">D.6<span class="fmt-clause-delim">.</span> <b><dfn>coordinate dimension</dfn></b></p>
 
 
-<p id="_8c2d6205-48cf-3e31-6586-9abf044b3f29">&#x3c;GIS&#x3e;  OGC standard for the representation, storage and exchange of 3D city and landscape models, including their semantics and different Levels of Detail</p>
+<p id="_211ff2ad-f688-428b-d70b-9399cb2c090c">&#x3c;GeoSPARQL, GIS&#x3e;  number of coordinates in the points that define a Geometry</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-computer-aided-design">D.7<span class="fmt-clause-delim">.</span> <b><dfn>computer-aided design</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>CAD</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
+ <div id="_c32ed151-20e0-d018-e045-7e0411232030" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>In the geometric model that GeoSPARQL uses, points are the basic building blocks of geometry. A point geometry can have a different number of coordinates, depending on the space in which it is placed. A point on a flat map, or on the surface of a sphere, needs two coordinates.</p></div><div id="_1868500b-21bc-42dd-3845-f7464d5dbe9d" class="Note"><p><span class="termnote_label">Note 2 to entry: </span>In GeoSPARQL, the coordinate dimension is expressed with the property <tt>geo:coordinateDimension</tt>.</p></div>
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-coordinate-reference-system">D.7<span class="fmt-clause-delim">.</span> <b><dfn>coordinate reference system</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>CRS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
-<p id="_852c389d-68e9-4748-c225-b2f2c7de7dc1">&#x3c;BIM&#x3e;  use of software to create, modify and analyse technical drawings and 3D models</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-constructive-solid-geometry">D.8<span class="fmt-clause-delim">.</span> <b><dfn>constructive solid geometry</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>CSG</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
+<p id="_ad02df44-c0a4-eb9f-2f49-c69f2ed58640">&#x3c;GIS&#x3e;  coordinate system that is related to the real world by a datum, so that coordinates can be interpreted as positions on or near the Earth</p>
 
 
+ <div id="_1dcf8275-a505-7892-b9cc-451fbb1bc617" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>3D CRSs also define the meaning of the Z coordinate.</p></div>
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-discrete-global-grid-system">D.8<span class="fmt-clause-delim">.</span> <b><dfn>discrete global grid system</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>DGGS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
-<p id="_60610267-8420-1953-f29e-43d18de5ab02">&#x3c;BIM&#x3e;  method for modelling solids by combining primitive shapes, such as cubes, cylinders and spheres, using Boolean operations (union, intersection and difference)</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_GeoSPARQL_-GIS_-coordinate-dimension">D.9<span class="fmt-clause-delim">.</span> <b><dfn>coordinate dimension</dfn></b></p>
 
 
-<p id="_765dbf82-441b-dfac-0483-f647b83b8992">&#x3c;GeoSPARQL, GIS&#x3e;  number of coordinates in the points that define a Geometry</p>
+<p id="_bd58a683-149c-47e1-bf13-cc0c23d2a050">&#x3c;GIS&#x3e;  spatial reference system that partitions the Earth into a hierarchy of cells, each with a unique identifier</p>
 
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-geographic-information-system">D.9<span class="fmt-clause-delim">.</span> <b><dfn>geographic information system</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>GIS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
- <div id="_6eeacebc-53e3-e844-c5b2-fc802accb0ce" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>In the geometric model that GeoSPARQL uses, points are the basic building blocks of geometry. A point geometry can have a different number of coordinates, depending on the space in which it is placed. A point on a flat map, or on the surface of a sphere, needs two coordinates.</p></div><div id="_370daecc-588e-785c-8d3e-7f7cbf70fc5e" class="Note"><p><span class="termnote_label">Note 2 to entry: </span>In GeoSPARQL, the coordinate dimension is expressed with the property <tt>geo:coordinateDimension</tt>.</p></div>
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-coordinate-reference-system">D.10<span class="fmt-clause-delim">.</span> <b><dfn>coordinate reference system</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>CRS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
+<p id="_6071c6ee-ccd6-4255-0815-b09ffacea77c">&#x3c;GIS&#x3e;  system for capturing, storing, analysing and presenting geographically referenced data</p>
 
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-GeoJSON">D.10<span class="fmt-clause-delim">.</span> <b><dfn>GeoJSON</dfn></b></p>
 
-<p id="_c3de36d2-ede7-3bc0-b6ec-cc98417436be">&#x3c;GIS&#x3e;  coordinate system that is related to the real world by a datum, so that coordinates can be interpreted as positions on or near the Earth</p>
 
+<p id="_f11700db-789f-ce3c-a042-93e9a73a2648">&#x3c;GIS&#x3e;  JSON-based format for encoding geographic features and their geometries (IETF RFC 7946)</p>
 
- <div id="_b6651e42-4abd-0c75-8194-6927ac2faf08" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>3D CRSs also define the meaning of the Z coordinate.</p></div>
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-discrete-global-grid-system">D.11<span class="fmt-clause-delim">.</span> <b><dfn>discrete global grid system</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>DGGS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-GeoSPARQL">D.11<span class="fmt-clause-delim">.</span> <b><dfn>GeoSPARQL</dfn></b></p>
 
 
+<p id="_d2e7956d-d0b7-e88a-5879-236ea595c351">&#x3c;Semantic Web&#x3e;  OGC standard that defines a vocabulary for representing geospatial data in RDF and an extension to SPARQL for querying and processing geospatial data</p>
 
 
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-internationalized-resource-identifier">D.12<span class="fmt-clause-delim">.</span> <b><dfn>internationalized resource identifier</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>IRI</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
-<p id="_04d38d74-75d9-7d31-1b7e-a821d9ac61ba">&#x3c;GIS&#x3e;  spatial reference system that partitions the Earth into a hierarchy of cells, each with a unique identifier</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_computer-graphics_-Extensible-3D">D.12<span class="fmt-clause-delim">.</span> <b><dfn>Extensible 3D</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>X3D</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
+<p id="_7b5955f6-0063-06f8-d05e-b39c48ad4b2c">&#x3c;Semantic Web&#x3e;  generalization of a URI that allows characters from the Universal Character Set</p>
 
 
+ <div id="_b1c2f530-3c61-be37-7794-6e479bec38dc" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>RDF uses IRIs to identify resources.</p></div>
 
-<p id="_49155c1c-69a8-1f92-b8cb-360b7d1e7353">&#x3c;computer graphics&#x3e;  ISO/IEC standard (ISO/IEC 19775) for representing and exchanging interactive 3D graphics, developed by the Web3D Consortium</p>
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-level-of-detail">D.13<span class="fmt-clause-delim">.</span> <b><dfn>level of detail</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>LoD</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-File-Ontology-for-Geometry-formats">D.13<span class="fmt-clause-delim">.</span> <b><dfn>File Ontology for Geometry formats</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>FOG</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
+<p id="_44065814-e14d-3839-1ff9-e895eb2604e4">&#x3c;GIS&#x3e;  indication of the geometric and semantic detail with which an object is represented</p><p id="_9c1757b0-99b9-ed2f-e3f0-e7da225460f0">EXAMPLE: The LoD levels defined in CityGML.</p>
 
 
-<p id="_96ec5f03-1900-d84b-5f6e-2da5026103bd">&#x3c;Semantic Web&#x3e;  ontology that links RDF resources to geometry descriptions in existing geometry formats</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-geographic-information-system">D.14<span class="fmt-clause-delim">.</span> <b><dfn>geographic information system</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>GIS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p class="TermNum" style="text-align:left;" id="term-_BIM_-non-uniform-rational-B-splines">D.14<span class="fmt-clause-delim">.</span> <b><dfn>non-uniform rational B-splines</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>NURBS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
 
-<p id="_f1958ea0-21d1-6d78-6438-caccd2936647">&#x3c;GIS&#x3e;  system for capturing, storing, analysing and presenting geographically referenced data</p>
+<p id="_38a8b685-bb42-408f-1725-9c34cff91025">&#x3c;BIM&#x3e;  mathematical representation of curves and surfaces that is widely used in CAD to model free-form shapes</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-Geography-Markup-Language">D.15<span class="fmt-clause-delim">.</span> <b><dfn>Geography Markup Language</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>GML</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-RCC8">D.15<span class="fmt-clause-delim">.</span> <b><dfn>RCC8</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>Region Connection Calculus</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
 
-<p id="_b6091902-c4d5-8495-04a7-8b72e1a56da4">&#x3c;GIS&#x3e;  XML-based OGC and ISO standard (ISO 19136) for encoding geographic information, including 2D and 3D geometries</p>
+<p id="_0150dabc-f739-68d3-7695-b0c02a300a9f">&#x3c;GIS&#x3e;  set of eight topological relations between regions, such as disconnected, externally connected and partially overlapping</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-GeoJSON">D.16<span class="fmt-clause-delim">.</span> <b><dfn>GeoJSON</dfn></b></p>
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-RDF-Schema">D.16<span class="fmt-clause-delim">.</span> <b><dfn>RDF Schema</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>RDFS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
-<p id="_db505486-f144-ce1e-1d35-03cd496782fe">&#x3c;GIS&#x3e;  JSON-based format for encoding geographic features and their geometries (IETF RFC 7946)</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-Geometry-Metadata-Ontology">D.17<span class="fmt-clause-delim">.</span> <b><dfn>Geometry Metadata Ontology</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>GOM</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
+<p id="_059e0956-0dcd-5484-d5ef-71a0b9a129af">&#x3c;Semantic Web&#x3e;  W3C vocabulary for describing classes and properties of RDF data, and the hierarchies between them</p>
 
 
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-Resource-Description-Framework">D.17<span class="fmt-clause-delim">.</span> <b><dfn>Resource Description Framework</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>RDF</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
-<p id="_10f2b96e-5af5-2689-c93d-a2a6f6edefe5">&#x3c;Semantic Web&#x3e;  ontology for describing metadata of geometry descriptions, such as units, coordinate systems and the software used to create them</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-GeoSPARQL">D.18<span class="fmt-clause-delim">.</span> <b><dfn>GeoSPARQL</dfn></b></p>
 
+<p id="_e855466d-c9ca-563f-d111-6e39e47843f6">&#x3c;Semantic Web&#x3e;  W3C data model that describes information as a graph of subject–predicate–object statements (triples)</p>
 
-<p id="_9dea06ca-1c28-6220-fc1c-4a62b3267112">&#x3c;Semantic Web&#x3e;  OGC standard that defines a vocabulary for representing geospatial data in RDF and an extension to SPARQL for querying and processing geospatial data</p>
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-solid">D.18<span class="fmt-clause-delim">.</span> <b><dfn>solid</dfn></b></p>
 
-<p class="TermNum" style="text-align:left;" id="term-_computer-graphics_-GL-Transmission-Format">D.19<span class="fmt-clause-delim">.</span> <b><dfn>GL Transmission Format</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>glTF</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
+<p id="_ea248a6e-1c55-979d-3fb7-b3cf29250efe">&#x3c;GIS&#x3e;  3D geometry that encloses a volume</p><p id="_9348dd37-4fff-66dd-8aaf-caafa5b5b51e">EXAMPLE: A cube or a polyhedron bounded by closed surfaces.</p>
 
 
 
 
-<p id="_cfcc05c9-3185-a660-0f9b-c118993c296f">&#x3c;computer graphics&#x3e;  Khronos Group format for the efficient transmission and loading of 3D scenes and models, widely used in web-based 3D visualisation</p>
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-SPARQL">D.19<span class="fmt-clause-delim">.</span> <b><dfn>SPARQL</dfn></b></p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-IndoorGML">D.20<span class="fmt-clause-delim">.</span> <b><dfn>IndoorGML</dfn></b></p>
+<p id="_ec4e3596-c0de-34d8-2269-a2b4c8f39133">&#x3c;Semantic Web&#x3e;  W3C query language and protocol for RDF data</p>
 
 
-<p id="_3ec36697-ca86-05dd-9c06-12aa1f034009">&#x3c;GIS&#x3e;  OGC standard for representing and exchanging indoor spatial information, with a focus on indoor navigation</p>
+<p class="TermNum" style="text-align:left;" id="term-_GeoSPARQL_-spatial-dimension">D.20<span class="fmt-clause-delim">.</span> <b><dfn>spatial dimension</dfn></b></p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-Industry-Foundation-Classes">D.21<span class="fmt-clause-delim">.</span> <b><dfn>Industry Foundation Classes</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>IFC</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p id="_8872401c-4cbf-741b-e409-15a9732268e7">&#x3c;GeoSPARQL&#x3e;  number of coordinates in a point ment for geometry, excluding the measure, time or other values</p>
 
 
 
 
+ <div id="_97820ad4-ae05-f0d8-80a0-333a4b92d653" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space.</p></div><div id="_f8f87239-0122-2db6-36c3-9524588da023" class="Note"><p><span class="termnote_label">Note 2 to entry: </span>In GeoSPARQL, the spatial dimension is expressed with the property <tt>geo:spatialDimension</tt>.</p></div>
 
-<p id="_d542bbcf-1d24-bf14-057c-8cd32729bf14">&#x3c;BIM&#x3e;  open data model and exchange format for BIM, developed by buildingSMART International and standardized as ISO 16739-1</p>
+<p class="TermNum" style="text-align:left;" id="term-_GeoSPARQL_-topological-dimension">D.21<span class="fmt-clause-delim">.</span> <b><dfn>topological dimension</dfn></b></p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-internationalized-resource-identifier">D.22<span class="fmt-clause-delim">.</span> <b><dfn>internationalized resource identifier</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>IRI</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
+<p id="_7e33ba5c-4366-e093-79e3-56acd23617b4">&#x3c;GeoSPARQL&#x3e;  number of perpendicular directions in which a geometry extends</p><p id="_82195e5c-b446-b5c7-70d8-437c5747681c">EXAMPLE: A point extends in no direction, so its topological dimension is 0. A line has a length, but no width or height; its topological dimension is 1. A cube has a topological dimension of 3.</p>
 
 
 
 
+ <div id="_f43247e3-c5bd-2335-e72c-2f813a044f06" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>In GeoSPARQL, the topological dimension is expressed with the property <tt>geo:dimension</tt>.</p></div>
 
-<p id="_af9cbac6-bfb9-c9eb-679c-be5911f40cfc">&#x3c;Semantic Web&#x3e;  generalization of a URI that allows characters from the Universal Character Set</p>
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-topological-relation">D.22<span class="fmt-clause-delim">.</span> <b><dfn>topological relation</dfn></b></p>
 
 
- <div id="_3175624b-8e2e-5527-fdff-e423c21b5491" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>RDF uses IRIs to identify resources.</p></div>
+<p id="_f3c306fd-3e72-607c-cdbc-7a02c1cde67c">&#x3c;GIS&#x3e;  relation between two geometries that does not change under continuous deformation, such as touching, overlapping or containing</p>
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-Keyhole-Markup-Language">D.23<span class="fmt-clause-delim">.</span> <b><dfn>Keyhole Markup Language</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>KML</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-triangulated-irregular-network">D.23<span class="fmt-clause-delim">.</span> <b><dfn>triangulated irregular network</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>TIN</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
-<p id="_0ad66bf2-2e84-5947-0a95-2579d3843044">&#x3c;GIS&#x3e;  XML-based OGC standard for the visualization of geographic data in Earth browsers</p>
 
+<p id="_0564a2bd-1ed9-f595-1e4e-40c52a8048e7">&#x3c;GIS&#x3e;  representation of a surface as a network of non-overlapping triangles, often used for terrain models</p>
 
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-level-of-detail">D.24<span class="fmt-clause-delim">.</span> <b><dfn>level of detail</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>LoD</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-uniform-resource-identifier">D.24<span class="fmt-clause-delim">.</span> <b><dfn>uniform resource identifier</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>URI</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
-<p id="_edc5cbe0-0668-e526-0c60-c4030c58a98b">&#x3c;GIS&#x3e;  indication of the geometric and semantic detail with which an object is represented</p><p id="_4df1f610-2147-930c-e5f1-4cf1adda31d4">EXAMPLE: The LoD levels defined in CityGML.</p>
 
+<p id="_1ca65ee7-18fb-6d1c-6e3c-ddf64adec0e1">&#x3c;Semantic Web&#x3e;  string that identifies a resource, for example a web address</p>
 
 
+<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-Web-Ontology-Language">D.25<span class="fmt-clause-delim">.</span> <b><dfn>Web Ontology Language</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>OWL</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-Linked-Building-Data">D.25<span class="fmt-clause-delim">.</span> <b><dfn>Linked Building Data</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>LBD</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
 
 
 
+<p id="_c12020e3-a0d7-2bb3-b268-097991c534f4">&#x3c;Semantic Web&#x3e;  W3C language for defining ontologies, with richer semantics than RDFS</p>
 
-<p id="_71a13225-f7f1-582b-c7c5-72c45110799e">&#x3c;BIM&#x3e;  approach and community that uses Linked Data and Semantic Web technologies to represent building information</p>
 
+<p class="TermNum" style="text-align:left;" id="term-_GIS_-Well-Known-Text">D.26<span class="fmt-clause-delim">.</span> <b><dfn>Well-Known Text</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>WKT</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
 
-<p class="TermNum" style="text-align:left;" id="term-_computer-graphics_-mesh">D.26<span class="fmt-clause-delim">.</span> <b><dfn>mesh</dfn></b></p>
 
 
-<p id="_fcc07795-cc0b-f9b7-27e2-9f093576263a">&#x3c;computer graphics&#x3e;  representation of a surface as a collection of connected polygons, usually triangles, defined by vertices, edges and faces</p>
 
 
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-non-uniform-rational-B-splines">D.27<span class="fmt-clause-delim">.</span> <b><dfn>non-uniform rational B-splines</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>NURBS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_3d49b907-afc6-0fe2-836d-afee5b16eb82">&#x3c;BIM&#x3e;  mathematical representation of curves and surfaces that is widely used in CAD to model free-form shapes</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-Ontology-for-Managing-Geometry">D.28<span class="fmt-clause-delim">.</span> <b><dfn>Ontology for Managing Geometry</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>OMG</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_651a3976-2a3c-5edc-5ed3-4f46a73dabf3">&#x3c;Semantic Web&#x3e;  ontology for linking objects to one or more geometry descriptions, including different versions of a geometry</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-Open-Geospatial-Consortium">D.29<span class="fmt-clause-delim">.</span> <b><dfn>Open Geospatial Consortium</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>OGC</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-<p id="_ef83ee82-c5c4-9c2e-dc46-c1d4189582fb">international consortium that develops open standards for geospatial content and services</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-RCC8">D.30<span class="fmt-clause-delim">.</span> <b><dfn>RCC8</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>Region Connection Calculus</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_a3012dee-bc3a-1b6f-483f-04595005133e">&#x3c;GIS&#x3e;  set of eight topological relations between regions, such as disconnected, externally connected and partially overlapping</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-RDF-Schema">D.31<span class="fmt-clause-delim">.</span> <b><dfn>RDF Schema</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>RDFS</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_dcab8df9-20f5-4247-93b5-30c53ef7f1c7">&#x3c;Semantic Web&#x3e;  W3C vocabulary for describing classes and properties of RDF data, and the hierarchies between them</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-Resource-Description-Framework">D.32<span class="fmt-clause-delim">.</span> <b><dfn>Resource Description Framework</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>RDF</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_492a2ece-94b2-b8c0-2147-c6c7bca4c7d5">&#x3c;Semantic Web&#x3e;  W3C data model that describes information as a graph of subject–predicate–object statements (triples)</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-Simple-Features">D.33<span class="fmt-clause-delim">.</span> <b><dfn>Simple Features</dfn></b></p>
-
-
-<p id="_b139f0ee-0eb1-6dc3-3c02-5ca978c0aeab">&#x3c;GIS&#x3e;  OGC and ISO standard (ISO 19125) that defines a common model for geometries such as points, line strings and polygons, and the operations on them</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-solid">D.34<span class="fmt-clause-delim">.</span> <b><dfn>solid</dfn></b></p>
-
-
-<p id="_bdd64e00-8015-bd88-0cb4-41e835dd1dfc">&#x3c;GIS&#x3e;  3D geometry that encloses a volume</p><p id="_ac0546cc-e11e-709b-3d9f-ebe617ce76ff">EXAMPLE: A cube or a polyhedron bounded by closed surfaces.</p>
-
-
-
-
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-SPARQL">D.35<span class="fmt-clause-delim">.</span> <b><dfn>SPARQL</dfn></b></p>
-
-
-<p id="_c1f6b45a-94c6-4baf-da06-5887e39645da">&#x3c;Semantic Web&#x3e;  W3C query language and protocol for RDF data</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GeoSPARQL_-spatial-dimension">D.36<span class="fmt-clause-delim">.</span> <b><dfn>spatial dimension</dfn></b></p>
-
-
-<p id="_cabd8e17-343a-3203-3934-08852bf307d5">&#x3c;GeoSPARQL&#x3e;  number of coordinates in a point ment for geometry, excluding the measure, time or other values</p>
-
-
-
-
- <div id="_a8107711-197b-3748-230a-b504e5297b25" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>In order to support linear referencing, geometries in GeoSPARQL can have a measure value. This is a relative position along a line or a curve, and does not extend the Geometry in space.</p></div><div id="_1c513fee-d0d3-59d1-2924-bdc42258b9c7" class="Note"><p><span class="termnote_label">Note 2 to entry: </span>In GeoSPARQL, the spatial dimension is expressed with the property <tt>geo:spatialDimension</tt>.</p></div>
-
-<p class="TermNum" style="text-align:left;" id="term-_BIM_-Standard-for-the-Exchange-of-Product-model-data">D.37<span class="fmt-clause-delim">.</span> <b><dfn>Standard for the Exchange of Product model data</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>STEP</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_42dcbb68-11ee-1ebe-3d43-971c3e70fb12">&#x3c;BIM&#x3e;  ISO 10303 family of standards for the representation and exchange of product data, including 3D geometry, in particular in manufacturing</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GeoSPARQL_-topological-dimension">D.38<span class="fmt-clause-delim">.</span> <b><dfn>topological dimension</dfn></b></p>
-
-
-<p id="_16164542-fffc-97a9-2f18-0e1dda3352aa">&#x3c;GeoSPARQL&#x3e;  number of perpendicular directions in which a geometry extends</p><p id="_0b6b4d03-b9ae-bf77-15e9-db7ab9e144e8">EXAMPLE: A point extends in no direction, so its topological dimension is 0. A line has a length, but no width or height; its topological dimension is 1. A cube has a topological dimension of 3.</p>
-
-
-
-
- <div id="_86911d28-a524-f804-1b8e-c7632fbb3bc4" class="Note"><p><span class="termnote_label">Note 1 to entry: </span>In GeoSPARQL, the topological dimension is expressed with the property <tt>geo:dimension</tt>.</p></div>
-
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-topological-relation">D.39<span class="fmt-clause-delim">.</span> <b><dfn>topological relation</dfn></b></p>
-
-
-<p id="_660c228a-411b-f86d-9656-bac6e3379280">&#x3c;GIS&#x3e;  relation between two geometries that does not change under continuous deformation, such as touching, overlapping or containing</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-triangulated-irregular-network">D.40<span class="fmt-clause-delim">.</span> <b><dfn>triangulated irregular network</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>TIN</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_9f7968d0-b992-f6c1-d285-b56bc5eb15e5">&#x3c;GIS&#x3e;  representation of a surface as a network of non-overlapping triangles, often used for terrain models</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-uniform-resource-identifier">D.41<span class="fmt-clause-delim">.</span> <b><dfn>uniform resource identifier</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>URI</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_02830edd-9d81-cb7b-8509-781e5d7cc10a">&#x3c;Semantic Web&#x3e;  string that identifies a resource, for example a web address</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_Semantic-Web_-Web-Ontology-Language">D.42<span class="fmt-clause-delim">.</span> <b><dfn>Web Ontology Language</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>OWL</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_577f2f99-60eb-fa2f-33ae-2185ef4e613a">&#x3c;Semantic Web&#x3e;  W3C language for defining ontologies, with richer semantics than RDFS</p>
-
-
-<p class="TermNum" style="text-align:left;" id="term-_GIS_-Well-Known-Text">D.43<span class="fmt-clause-delim">.</span> <b><dfn>Well-Known Text</dfn></b></p><p class="AltTerms" style="text-align:left;"><dfn>WKT</dfn> <span class="AdmittedLabel">ALTERNATIVE</span></p>
-
-
-
-
-
-<p id="_5799f34f-089d-0366-e2c8-afb030c42872">&#x3c;GIS&#x3e;  text-based encoding of geometries defined in Simple Features, also used for coordinate reference systems</p>
+<p id="_31582851-e58b-13d4-a873-a36104b851dd">&#x3c;GIS&#x3e;  text-based encoding of geometries defined in Simple Features, also used for coordinate reference systems</p>
 
 </div></div><br /><div id="_7ade56cc-ac2e-d37a-f91c-8359c3d649e7" class="Section3"><h1 class="Annex" id="_a62702f1-d9e6-14ef-8273-a8db2241c39e"><a class="anchor" href="#_7ade56cc-ac2e-d37a-f91c-8359c3d649e7"></a><a class="header" href="#_7ade56cc-ac2e-d37a-f91c-8359c3d649e7"><b>Annex E</b><br />(informative)<br /><b>Revision History</b></a></h1><p style="display:none;" class="variant-title-toc">Annex E  Revision History</p><table id="_e3378e1d-d627-1bd5-f949-a857c12267be" class="MsoISOTable" style="border-width:1px;border-spacing:0;width:90%;"><caption>Table E.1</caption><thead><tr><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Date</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Release</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Editor</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Primary clauses modified</th><th style="font-weight:bold;text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;" scope="col">Description</th></tr></thead><tbody><tr><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;">2026-12-216</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;">0.1</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;">R. Jonker</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;">all</td><td style="text-align:left;vertical-align:middle;border-top:solid windowtext 1.5pt;border-bottom:solid windowtext 1.5pt;">draft work version</td></tr></tbody></table></div><br /><div><h1 class="Section3" id="_f97ec7f2-b353-7bc0-f884-81e101f47f7e">Bibliography</h1>
 <p id="ijgi11020117" class="Biblio">[1]  Car, N.J., Homburg, T.: GeoSPARQL 1.1: Motivations, Details and Applications of the Decadal Update to the Most Important Geospatial LOD Standard. ISPRS International Journal of Geo-Information. 11, 2, 117 (2022). <a href="https://doi.org/10.3390/ijgi11020117">https://doi.org/10.3390/ijgi11020117</a></p><p id="Abhayaratna2020wp" class="Biblio">[2]  Abhayaratna, J., van den Brink, L., Car, N., Atkinson, R., Homburg, T., Knibbe, F., McGlinn, K., Wagner, A., Bonduel, M., Rasmussen, M.H., Thiery, F.: OGC Benefits of Representing Spatial Data Using Semantic and Graph Technologies (2020). <a href="http://www.opengis.net/doc/wp/using-semantic-graph">http://www.opengis.net/doc/wp/using-semantic-graph</a></p><p id="Biljecki2019" class="Biblio">[3]  Biljecki, F., Tauscher, H.: QUALITY OF BIM–GIS CONVERSION (2019). <a href="https://filipbiljecki.com/publications/2019_bim_gis_quality.pdf">https://filipbiljecki.com/publications/2019_bim_gis_quality.pdf</a></p><p id="Goebel2024" class="Biblio">[4]  Göbels, A., Beetz, J.: Relative Location Ontology: An ontological model for representing directional topological relationships between spatial entities in oriented space (2024). <a href="https://linkedbuildingdata.net/ldac2024/files/papers/LDAC2024_Camera_9.pdf">https://linkedbuildingdata.net/ldac2024/files/papers/LDAC2024_Camera_9.pdf</a></p><p id="Boley_13_ROE" class="Biblio">[5]  Boley, H., Kifer, M.: RIF Overview (Second Edition). W3C Working Group Note. W3C (2013). <a href="https://www.w3.org/TR/2013/NOTE-rif-overview-20130205/">https://www.w3.org/TR/2013/NOTE-rif-overview-20130205/</a></p><p id="ijgi10070487" class="Biblio">[6]  Jovanovik, M., Homburg, T., Spasić, M.: A GeoSPARQL Compliance Benchmark. ISPRS International Journal of Geo-Information. 10, 7, 487 (2021). <a href="https://doi.org/10.3390/ijgi10070487">https://doi.org/10.3390/ijgi10070487</a></p><p id="rasmussen2020bot" class="Biblio">[7]  Rasmussen, M.H., Lefrançois, M., Schneider, G.F., Pauwels, P.: BOT: The building topology ontology of the W3C linked building data group. Semantic Web. 12, 1, 143–161 (2020). <a href="https://doi.org/10.3233/SW-200385">https://doi.org/10.3233/SW-200385</a></p><p id="pauwels2016ifcowl" class="Biblio">[8]  Pauwels, P., Terkaj, W.: EXPRESS to OWL for construction industry: Towards a recommendable and usable ifcOWL ontology. Automation in Construction. 63, 100–133 (2016). <a href="https://doi.org/10.1016/j.autcon.2015.12.003">https://doi.org/10.1016/j.autcon.2015.12.003</a></p><p id="FlotynskiWalczak2017" class="Biblio">[9]  Flotyński, J., Walczak, K.: Ontology-Based Representation and Modelling of Synthetic 3D Content: A State-of-the-Art Review. Computer Graphics Forum. 36, 8, 329–353 (2017). <a href="https://doi.org/10.1111/cgf.13083">https://doi.org/10.1111/cgf.13083</a></p><p id="georgieva2023transforming" class="Biblio">[10]  Georgieva-Trifonova, T., Galabov, M.: Transforming 3d models to semantic web representation. Romanian Journal of Information Science and Technology. 26, 1, 33–48 (2023).</p><p id="Sikos2017" class="Biblio">[11]  Sikos, L.F.: A novel ontology for 3D semantics: ontology-based 3D model indexing and content-based video retrieval applied to the medical domain. International Journal of Metadata, Semantics and Ontologies. 12, 1, 59–70 (2017). <a href="https://doi.org/10.1504/IJMSO.2017.087702">https://doi.org/10.1504/IJMSO.2017.087702</a></p><p id="BrutzmanFlotynski2020" class="Biblio">[12]  Brutzman, D., Flotyński, J.: X3D Ontology for Querying 3D Models on the Semantic Web. In: Proceedings of the 25th International Conference on 3D Web Technology, Web3D ’20. Association for Computing Machinery, New York, NY, USA (2020). <a href="https://doi.org/10.1145/3424616.3424715">https://doi.org/10.1145/3424616.3424715</a></p><p id="flotynski2020recent" class="Biblio">[13]  Flotyński, J., Malamos, A.G., Brutzman, D., Hamza-Lup, F.G., Polys, N.F., Sikos, L.F., Walczak, K.: Recent advances in Web3D semantic modeling. Recent advances in 3D imaging, modeling, and reconstruction. 23–49 (2020).</p><p id="flotynski2020bot" class="Biblio">[14]  Flotyński, J., Brutzman, D., Hamza-Lup, F.G., Malamos, A., Polys, N., Sikos, L.F., Walczak, K.: The Semantic Web3d: Towards Comprehensive Representation of 3d Content on the Semantic Web. In: 2019 International Conference on 3D Immersion (IC3D), pp. 1–9 (2019). <a href="https://doi.org/10.1109/IC3D48390.2019.8975906">https://doi.org/10.1109/IC3D48390.2019.8975906</a></p><p id="pacheco2018creating" class="Biblio">[15]  Pacheco, E.E.L., Sosa, M.L.D., Ruiz, M.J.T., Diaz-Velarde, M.E.C.: Creating an Ontology to Represent Qualitatively a Scene in a Virtual Reality Environment. Res. Comput. Sci. 147, 10, 45–52 (2018).</p><p id="bell1995virtual" class="Biblio">[16]  ISO/IEC: Information technology – Computer graphics and image processing – The Virtual Reality Modeling Language (VRML) – Part 1: Functional specification and UTF-8 encoding. ISO/IEC 14772-1:1997. International Organization for Standardization, Geneva, Switzerland (1997). <a href="https://www.web3d.org/documents/specifications/14772/V2.0/">https://www.web3d.org/documents/specifications/14772/V2.0/</a></p><p id="perzylo2015ontology" class="Biblio">[17]  Perzylo, A., Somani, N., Rickert, M., Knoll, A.: An ontology for CAD data and geometric constraints as a link between product models and semantic robot task descriptions. In: 2015 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pp. 4197–4203 (2015). <a href="https://doi.org/10.1109/IROS.2015.7353971">https://doi.org/10.1109/IROS.2015.7353971</a></p><p id="barbau2012ontostep" class="Biblio">[18]  Barbau, R., Krima, S., Rachuri, S., Narayanan, A., Fiorentini, X., Foufou, S., Sriram, R.D.: OntoSTEP: Enriching product model data using ontologies. Computer-Aided Design. 44, 6, 575–590 (2012).</p><p id="ontostep" class="Biblio">[19]  Krima, S., Barbau, R., Fiorentini, X., Rachuri, S., Sriram, R.: OntoSTEP: OWL-DL ontology for STEP (2009).</p><p id="zhao2024envon" class="Biblio">[20]  Zhao, Y., Sarkar, A., Elmhadhbi, L., Karray, M.H., Fillatreau, P., Archimède, B.: An ontology of 3D environment where a simulated manipulation task takes place (ENVON). Semantic Web. 15, 2, 613–640 (2024). <a href="https://doi.org/10.3233/SW-233460">https://doi.org/10.3233/SW-233460</a></p><p id="Zlatanova2017" class="Biblio">[21]  Zlatanova, S.: Topological Relationships and Their Use. In: Shekhar, S., Xiong, H., Zhou, X. (eds.) Encyclopedia of GIS, pp. 2275–2295. Springer International Publishing, Cham (2017). <a href="https://doi.org/10.1007/978-3-319-17885-1_1548">https://doi.org/10.1007/978-3-319-17885-1_1548</a></p><p id="ijgi13010025" class="Biblio">[22]  Clementini, E., Cohn, A.G.: Extension of RCC*-9 to Complex and Three-Dimensional Features and Its Reasoning System. ISPRS International Journal of Geo-Information. 13, 1, 25 (2024). <a href="https://doi.org/10.3390/ijgi13010025">https://doi.org/10.3390/ijgi13010025</a></p><p id="Heise2024infraspatialOT" class="Biblio">[23]  Heise, I., Borrmann, A.: infraspatialOT: An Ontology for the Representation of Spatial Relationships in Road Infrastructure. In: Pauwels, P., Poveda-Villalón, M., Terkaj, W. (eds.) Proceedings of the 12th Linked Data in Architecture and Construction Workshop (LDAC 2024), CEUR Workshop Proceedings, vol. 3824, pp. 63–76. Bochum, Germany (2024). <a href="https://ceur-ws.org/Vol-3824/paper5.pdf">https://ceur-ws.org/Vol-3824/paper5.pdf</a></p><p id="pittarello2006semantic" class="Biblio">[24]  Pittarello, F., De Faveri, A.: Semantic description of 3D environments: a proposal based on web standards. In: Proceedings of the Eleventh International Conference on 3D Web Technology, Web3D ’06, pp. 85–95. ACM, New York, NY, USA (2006). <a href="https://doi.org/10.1145/1122591.1122603">https://doi.org/10.1145/1122591.1122603</a></p><p id="walczak2019inference" class="Biblio">[25]  Walczak, K., Flotyński, J.: Inference-based creation of synthetic 3D content with ontologies. Multimedia Tools and Applications. 78, 9, 12607–12638 (2019).</p><p id="sosassn2017" class="Biblio">[26]  Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K., Lefrançois, M.: Semantic Sensor Network Ontology. W3C Recommendation and OGC Standard. World Wide Web Consortium and Open Geospatial Consortium (2017). <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a></p><p id="ijgi12090351" class="Biblio">[27]  El Yamani, S., Hajji, R., Billen, R.: IFC-CityGML Data Integration for 3D Property Valuation. ISPRS International Journal of Geo-Information. 12, 9, 351 (2023). <a href="https://doi.org/10.3390/ijgi12090351">https://doi.org/10.3390/ijgi12090351</a></p><p id="hansson2024citygml" class="Biblio">[28]  Hansson, F.: Linked geodata: CityGML represented as a virtual knowledge graph (2024).</p><p id="Atkinson2026" class="Biblio">[29]  Atkinson, R., Noardo, F., Keberle, N., Chadzynski, A., Villar, A., Toscano, M., Alexiev, V.: Data Profiling and Validation through Linked Data Technologies. Routledge (2026). <a href="https://doi.org/10.1201/9781003650287-17">https://doi.org/10.1201/9781003650287-17</a></p><p id="CHADZYNSKI2021100106" class="Biblio">[30]  Chadzynski, A., Krdzavac, N., Farazi, F., Lim, M.Q., Li, S., Grisiute, A., Herthogs, P., von Richthofen, A., Cairns, S., Kraft, M.: Semantic 3D City Database — An enabler for a dynamic geospatial knowledge graph. Energy and AI. 6, 100106 (2021). <a href="https://doi.org/https://doi.org/10.1016/j.egyai.2021.100106">https://doi.org/https://doi.org/10.1016/j.egyai.2021.100106</a></p><p id="chadzynski2023semantic" class="Biblio">[31]  Chadzynski, A., Li, S., Grišiūtė, A., Chua, J., Hofmeister, M., Yan, J., Tai, H.Y., Lloyd, E., Tsai, Y.K., Agarwal, M., al., E.: Semantic 3D city interfaces—Intelligent interactions on dynamic geospatial knowledge graphs. Data-Centric Engineering. 4, e20 (2023). <a href="https://doi.org/10.1017/dce.2023.14">https://doi.org/10.1017/dce.2023.14</a></p><p id="c63f82e83d7249f18ab6e4b7afe049cb" class="Biblio">[32]  Wagner, A., Bonduel, M., Pauwels, P., Rüppel, U.: Representing construction-related geometry in a semantic web context: A review of approaches. Automation in Construction. 115 (2020). <a href="https://doi.org/10.1016/j.autcon.2020.103130">https://doi.org/10.1016/j.autcon.2020.103130</a></p><p id="messaoudi2018heritage" class="Biblio">[33]  Messaoudi, T., Véron, P., Halin, G., De Luca, L.: An ontological model for the reality-based 3D annotation of heritage building conservation state. Journal of Cultural Heritage. 29, 100–112 (2018). <a href="https://doi.org/10.1016/j.culher.2017.05.017">https://doi.org/10.1016/j.culher.2017.05.017</a></p><p id="amico2106ontological" class="Biblio">[34]  Amico, N., Felicetti, A.: Ontological Entities for Planning and Describing Cultural Heritage 3D Models Creation. arXiv 2021. arXiv preprint arXiv:2106.07277.</p><p id="гончар2021ontological" class="Biblio">[35]  Гончар, А.В., Довгий, С.О., Попова, М.А.: Ontological approach to consolidation of 3D models of objects of historical and cultural heritage and GIS. Radioelectronic and Computer Systems. 1, 81–91 (2021).</p><p id="bestpractices3d" class="Biblio">[36]  Homburg, T., Zwick, R., Mara, H., Bruhn, K.C.: Annotated 3D-Models of Cuneiform Tablets. Journal of Open Archaeology Data. 10, 4 (2022). <a href="https://doi.org/10.5334/joad.92">https://doi.org/10.5334/joad.92</a></p><p id="mara2024annotation" class="Biblio">[37]  Mara, H., Homburg, T., Bruhn, K.C., Cramer, A., Schubert, Z., Maylein, L., Meinecke, K., Seitz, C., Thiery, F., Bauer, S., Langner, M., Prager, C.: 3D annotation of meshes utilising the Web Annotation Data Model (2024). <a href="https://doi.org/10.5281/zenodo.13833999">https://doi.org/10.5281/zenodo.13833999</a></p><p id="Stotzner_2023_ICCV" class="Biblio">[38]  Stötzner, E., Homburg, T., Mara, H.: CNN Based Cuneiform Sign Detection Learned from Annotated 3D Renderings and Mapped Photographs with Illumination Augmentation. In: Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops, pp. 1680–1688 (2023). <a href="https://doi.org/10.1109/ICCVW60793.2023.00183">https://doi.org/10.1109/ICCVW60793.2023.00183</a></p><p id="gch20231157" class="Biblio">[39]  Stötzner, E., Homburg, T., Bullenkamp, J.P., Mara, H.: R-CNN based PolygonalWedge Detection Learned from Annotated 3D Renderings and Mapped Photographs of Open Data Cuneiform Tablets. In: Bucciero, A., Fanini, B., Graf, H., Pescarin, S., Rizvic, S. (eds.) Eurographics Workshop on Graphics and Cultural Heritage. The Eurographics Association (2023). <a href="https://doi.org/10.2312/gch.20231157">https://doi.org/10.2312/gch.20231157</a></p><p id="homburgheritagescience2021" class="Biblio">[40]  Homburg, T., Cramer, A., Raddatz, L., Mara, H.: Metadata Schema and Ontology for Capturing and Processing of 3D Cultural Heritage Objects. Heritage Science (2021). <a href="https://doi.org/10.1186/s40494-021-00561-w">https://doi.org/10.1186/s40494-021-00561-w</a></p><p id="yang2023knowledge" class="Biblio">[41]  Yang, S., Hou, M.: Knowledge graph representation method for semantic 3D modeling of Chinese grottoes. Heritage Science. 11, 1, 1–26 (2023).</p><p id="pcjournal608" class="Biblio">[42]  Bajena, I.P.: OntPreHer3D: Ontology for Preservation of Cultural Heritage 3D Models. Peer Community Journal. 5, XX (2025). <a href="https://doi.org/10.24072/pcjournal.608">https://doi.org/10.24072/pcjournal.608</a></p><p id="zhang2018bimsparql" class="Biblio">[43]  Zhang, C., Beetz, J., de Vries, B.: BimSPARQL: Domain-specific functional SPARQL extensions for querying RDF building data. Semantic Web. 9, 6, 829–855 (2018). <a href="https://doi.org/10.3233/SW-180297">https://doi.org/10.3233/SW-180297</a></p><p id="koubarakis2010modeling" class="Biblio">[44]  Koubarakis, M., Kyzirakos, K.: Modeling and Querying Metadata in the Semantic Sensor Web: The Model stRDF and the Query Language stSPARQL. In: Aroyo, L., Antoniou, G., Hyvönen, E., ten Teije, A., Stuckenschmidt, H., Cabral, L., Tudorache, T. (eds.) The Semantic Web: Research and Applications (ESWC 2010), Lecture Notes in Computer Science, vol. 6088, pp. 425–439. Springer, Berlin, Heidelberg (2010). <a href="https://doi.org/10.1007/978-3-642-13486-9_29">https://doi.org/10.1007/978-3-642-13486-9_29</a></p><p id="bonduel2019including" class="Biblio">[45]  Bonduel, M., Wagner, A., Pauwels, P., Vergauwen, M., Klein, R.: Including widespread geometry formats in semantic graphs using RDF literals. In: EC3 Conference 2019, vol. 1, pp. 341–350 (2019).</p><p id="brutzman2010x3d" class="Biblio">[46]  Brutzman, D., Daly, L.: X3D: extensible 3D graphics for Web authors. Elsevier (2010).</p><p id="behr2009x3dom" class="Biblio">[47]  Behr, J., Eschler, P., Jung, Y., Zöllner, M.: X3DOM: a DOM-based HTML5/X3D integration model. In: Proceedings of the 14th international conference on 3D web technology, pp. 127–135 (2009).</p><p id="jsonfg" class="Biblio">[48]  Portele, C., Vretanos, P.A.: OGC Features and Geometries JSON — Part 1: Core. OGC Implementation Standard, OGC 21-045r1, version 1.0.0. Open Geospatial Consortium (2026). <a href="https://docs.ogc.org/is/21-045r1/21-045r1.html">https://docs.ogc.org/is/21-045r1/21-045r1.html</a></p><p id="kutzner2020citygml30" class="Biblio">[49]  Kutzner, T., Chaturvedi, K., Kolbe, T.H.: CityGML 3.0: New Functions Open Up New Applications. PFG — Journal of Photogrammetry. 88, 1, 43–61 (2020). <a href="https://doi.org/10.1007/s41064-020-00095-z">https://doi.org/10.1007/s41064-020-00095-z</a></p><p id="alattas2018" class="Biblio">[50]  Alattas, A., van Oosterom, P., Zlatanova, S., Hoeneveld, D., Verbree, E.: Using the combined LADM-IndoorGML model to support building evacuation. The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences. XLII-4, 11–23 (2018). <a href="https://doi.org/10.5194/isprs-archives-XLII-4-11-2018">https://doi.org/10.5194/isprs-archives-XLII-4-11-2018</a></p><p id="van2021future" class="Biblio">[51]  van Berlo, L., Krijnen, T., Tauscher, H., Liebich, T., van Kranenburg, A., Paasiala, P.: Future of the Industry Foundation Classes: towards IFC 5. In: Proceedings of the 38th International Conference of CIB W78, pp. 123–137. Luxembourg (2021). <a href="http://itc.scix.net/paper/w78-2021-paper-013">http://itc.scix.net/paper/w78-2021-paper-013</a></p><p id="wang2026ifc5" class="Biblio">[52]  Wang, T., Krijnen, T.: IFC5 for Collaborative and Traceable Circularity in Construction. In: Proceedings of the 2026 European Conference on Computing in Construction (EC3). European Council on Computing in Construction (EC3), Corfu, Greece (2026). <a href="https://doi.org/10.35490/EC3.2026.316">https://doi.org/10.35490/EC3.2026.316</a></p><p id="bot2021spec" class="Biblio">[53]  Rasmussen, M.H., Pauwels, P., Lefrançois, M., Schneider, G.F.: Building Topology Ontology. Draft Community Group Report. W3C Linked Building Data Community Group (2021). <a href="https://w3c-lbd-cg.github.io/bot/">https://w3c-lbd-cg.github.io/bot/</a></p><p id="ropelewski_standard_2022" class="Biblio">[54]  Ropelewski, A.J., Rizzo, M.A., Swedlow, J.R., Huisken, J., Osten, P., Khanjani, N., Weiss, K., Bakalov, V., Engle, M., Gridley, L., Krzyzanowski, M., Madden, T., Maiese, D., Mandal, M., Waterfield, J., Williams, D., Hamilton, C.M., Huggins, W.: Standard metadata for 3D microscopy. Scientific data. 9, 1, 449 (2022). <a href="https://doi.org/10.1038/s41597-022-01562-5">https://doi.org/10.1038/s41597-022-01562-5</a></p><p id="huebl_2018_1167843" class="Biblio">[55]  Huebl, A., Lehe, R., Vay, J.L., Grote, D.P., Sbalzarini, I., Kuschel, S., Sagan, D., Pérez, F., Koller, F., Bussmann, M.: openPMD 1.1.0: Base paths for mesh- and particle- only files and updated attributes (2018). <a href="https://doi.org/10.5281/zenodo.1167843">https://doi.org/10.5281/zenodo.1167843</a></p><p id="d2013carare" class="Biblio">[56]  D’Andrea, A., Fernie, K.: CARARE 2.0: a metadata schema for 3D Cultural Objects. In: 2013 Digital Heritage International Congress (DigitalHeritage), vol. 2, pp. 137–143 (2013).</p><p id="snydman2015international" class="Biblio">[57]  Snydman, S., Sanderson, R., Cramer, T.: The International Image Interoperability Framework (IIIF): A community &#x26; technology approach for web-based images. In: Archiving conference, vol. 12, pp. 16–21 (2015).</p><p id="Haynes2023iiif3d" class="Biblio">[58]  Haynes, R.: Evolving Standards in Digital Cultural Heritage – Developing a IIIF 3D Technical Specification. In: Ioannides, M., Patias, P. (eds.) 3D Research Challenges in Cultural Heritage III: Complexity and Quality in Digitisation, pp. 50–64. Springer International Publishing, Cham (2023). <a href="https://doi.org/10.1007/978-3-031-35593-6_3">https://doi.org/10.1007/978-3-031-35593-6_3</a></p><p id="jabi2021topologic" class="Biblio">[59]  Jabi, W., Chatzivasileiadi, A.: Topologic: Exploring Spatial Reasoning Through Geometry, Topology, and Semantics. In: Eloy, S., Leite Viana, D., Morais, F., Vieira Vaz, J. (eds.) Formal Methods in Architecture, pp. 277–285. Springer International Publishing, Cham (2021). <a href="https://doi.org/10.1007/978-3-030-57509-0_25">https://doi.org/10.1007/978-3-030-57509-0_25</a></p><p id="lbdserver_03e4260b" class="Biblio">[60]  Malcolm, A., Werbrouck, J., Pauwels, P.: LBD server: Visualising Building Graphs in web-based environments using semantic graphs and glTF-models. In: Eloy, S., Leite Viana, D., Morais, F. (eds.) Formal Methods in Architecture, Advances in Science, Technology &#x26; Innovation (ASTI), pp. 287–293. Springer, Germany (2021). <a href="https://doi.org/10.1007/978-3-030-57509-0_26">https://doi.org/10.1007/978-3-030-57509-0_26</a></p><p id="ISO19107" class="Biblio">[61]  ISO: Geographic information — Spatial schema. ISO 19107:2019. International Organization for Standardization, Geneva, Switzerland (2019). <a href="https://www.iso.org/standard/66175.html">https://www.iso.org/standard/66175.html</a></p><p id="pratt2001introduction" class="Biblio">[62]  Pratt, M.J.: Introduction to ISO 10303—the STEP Standard for Product Data Exchange. Journal of Computing and Information Science in Engineering. 1, 1, 102–103 (2001). <a href="https://doi.org/10.1115/1.1354995">https://doi.org/10.1115/1.1354995</a></p><p id="INSPIRE_BU" class="Biblio">[63]  INSPIRE Thematic Working Group Buildings: D2.8.III.2 Data Specification on Buildings – Technical Guidelines. Version 3.0. European Commission Joint Research Centre (2013). <a href="https://inspire.ec.europa.eu/id/document/tg/bu">https://inspire.ec.europa.eu/id/document/tg/bu</a></p><p id="feichtenhofer2020x3d" class="Biblio">[64]  Feichtenhofer, C.: X3d: Expanding architectures for efficient video recognition. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition, pp. 203–213 (2020).</p><p id="kolbe2005citygml" class="Biblio">[65]  Kolbe, T.H., Gröger, G., Plümer, L.: CityGML: Interoperable Access to 3D City Models. In: van Oosterom, P., Zlatanova, S., Fendel, E.M. (eds.) Geo-information for Disaster Management, pp. 883–899. Springer, Berlin, Heidelberg (2005). <a href="https://doi.org/10.1007/3-540-27468-5_63">https://doi.org/10.1007/3-540-27468-5_63</a></p><p id="donkers2016" class="Biblio">[66]  Donkers, S., Ledoux, H., Zhao, J., Stoter, J.: Automatic conversion of IFC datasets to geometrically and semantically correct CityGML LOD3 buildings. Transactions in GIS. 20, 4, 547–569 (2016).</p>

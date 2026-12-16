@@ -1,4 +1,5 @@
 == Beneficiaries and benefits
+[[beneficiaries_and_benefits]]
 
 This section describes the potential  beneficiaries and benefits of representing 3D spatial data using semantic and graph technologies. The requirements identified for 3D-GeoSPARQL provide a basis for achieving these benefits by supporting the representation, linking, querying, and reasoning of 3D spatial information across different domains and datasets. Furthermore, a collection of use cases demonstrate how semantic and graph technologies are used together with spatial data to tackle real world problems.
 

@@ -237,16 +237,16 @@ def main():
     with open(BIB_FILE, "r", encoding="utf-8") as f:
         bib = bibtexparser.parse_string(f.read())
 
-    # changed: consecutive numbers in order of first citation
+    # changed: sort entries in order of first citation
     cited = list(dict.fromkeys(cited_keys(DOC_FILE)))
     entries = sorted(bib.entries, key=lambda e: cited.index(e.key) if e.key in cited else len(cited))
 
     lines = []
-    for number, entry in enumerate(entries, start=1):
+    for entry in entries:
         key = entry.key
         formatted = format_entry(entry)
-        # Numeric tag → in-text citations become [1], [2], …
-        lines.append(f"* [[[{key},{number}]]], {formatted}")
+        # Numeric tag "1" for every entry: Metanorma renumbers them [1], [2], … in list order
+        lines.append(f"* [[[{key}, 1]]], {formatted}")  # changed back: as in the old script
 
     # changed: overwrite instead of append (keeps the header)
     with open(OUT_FILE, "r", encoding="utf-8") as f:

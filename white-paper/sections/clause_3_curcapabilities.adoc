@@ -175,14 +175,36 @@ GeoSPARQL allows queries such as whether “Feature A” is located within “Fe
 === Adoption of GeoSPARQL 1.1
 The article "A GeoSPARQL Compliance Benchmark", Jovanovik, Homburg and Spasić <<ijgi10070487>> describes the results of a GeoSPARQL compliance benchmark. The measure of the extent of GeoSPARQL support in GeoSPARQL-enabled RDF triplestores was done in 2021. The article concludes that the GeoSPARQL standard, almost nine years after its initial release, is often only partially supported by major triplestore vendors. This raises the question of whether adding functionality to a standard increases implementation complexity, or whether new and more powerful capabilities can instead stimulate adoption by enabling new and more valuable use cases for software developers and users.
 
-On the https://portal.ogc.org/public_ogc/compliance/implementing.php?&specid=528[OGC Implementation Database] there is no organisation compliant with the OGC GeoSPARQL standard. There are four organisations that are implementing the GeoSPARQL (v 1.0) standard. 
+On https://portal.ogc.org/public_ogc/compliance/implementing.php?&specid=528[OGC Implementation Database], there is no organization compliant with the OGC GeoSPARQL standard. There are four organizations that are implementing the GeoSPARQL (v 1.0) standard. 
+
+However, one could argue that this database is not up to date for GeoSPARQL implementations since the OGC has not adopted an official GeoSPARQL Compliance Test in the OGC Teams engine. Adding such as test would likely also populate the database of implementations more.
+
+Despite this low visibility in the implementation database, we can still document the following implementations of GeoSPARQL in <<geosparqlimplementations>>:
+
+[[geosparqlimplementations]]
+.GeoSPARQL Implementations
+[cols="1,1,1,1",options="header"]
+|===
+
+| Implementation | Type | GeoSPARQL 1.0 | GeoSPARQL 1.1
+
+| Row 1, Column 1
+| Row 1, Column 2
+| Row 1, Column 3
+| Row 1, Column 4
+
+| Row 2, Column 1
+| Row 2, Column 2
+| Row 2, Column 3
+| Row 2, Column 4
+|===
 
 === GeoSPARQL Alignments
 GeoSPARQL is aligned with a range of established ontologies and vocabularies covering different aspects of geospatial information, metadata, provenance, time, sensors, and linked data. See https://docs.ogc.org/is/22-047r1/22-047r1.html#_6f67539d-8b79-4a2b-b7b9-9b4a54e710d0[Annex E of the GeoSPARQL Standard]. Alignments with additional ontologies may be relevant for a broader 3D context. As an example, ontologies such as Reloc <<Goebel2024>>, BOT <<rasmussen2020bot>> and ifcOWL <<pauwels2016ifcowl>> can be interesting.
 
 
 === GeoSPARQL functionality and geometries comparison
-GeoSPARQL functionality can be compared with established spatial database extensions such as PostGIS H2GIS and SpatiaLite. The alligment offers a useful basis for comparing common spatial operations and capabilities with those defined by GeoSPARQL. The selection for spatial databases is not intended to be exhaustive. Other spatial databases, libraries and systems could also be included, depending on the scope of the comparison. The selected systems should therefore be regarded as representative reference implementations rather than a complete overview of available spatial technologies.
+GeoSPARQL functionality can be compared with established spatial database extensions such as PostGIS H2GIS and SpatiaLite. The alignment offers a useful basis for comparing common spatial operations and capabilities with those defined by GeoSPARQL. The selection for spatial databases is not intended to be exhaustive. Other spatial databases, libraries and systems could also be included, depending on the scope of the comparison. The selected systems should therefore be regarded as representative reference implementations rather than a complete overview of available spatial technologies.
 
 The comparison with existing open-source spatial technologies is intended to identify gaps between the functionality currently provided by GeoSPARQL and the capabilities available in established spatial databases. This provides an indication of the development potential of GeoSPARQL. The comparison can therefore be used to identify potential areas for further development and to assess which capabilities could add value to future versions of the standard.
 

@@ -182,22 +182,83 @@ However, one could argue that this database is not up to date for GeoSPARQL impl
 Despite this low visibility in the implementation database, we can still document the following implementations of GeoSPARQL in <<geosparqlimplementations>>:
 
 [[geosparqlimplementations]]
-.GeoSPARQL Implementations
-[cols="1,1,1,1",options="header"]
+.GeoSPARQL Implementations and Version Support
+[cols="2,1,1,1",options="header"]
 |===
 
 | Implementation | Type | GeoSPARQL 1.0 | GeoSPARQL 1.1
 
-| Row 1, Column 1
-| Row 1, Column 2
-| Row 1, Column 3
-| Row 1, Column 4
+| https://apache.org[Apache Jena (GeoSPARQL-Jena / Fuseki)]
+| Software Library (Java) / Triple Store
+| Full
+| Partial (Incremental)
 
-| Row 2, Column 1
-| Row 2, Column 2
-| Row 2, Column 3
-| Row 2, Column 4
+| https://github.com[Comunica (`comunica-geosparql`)]
+| Software Library (JavaScript / TypeScript)
+| Partial
+| Partial (In Development)
+
+| https://rdf4j.org[Eclipse RDF4J]
+| Software Library (Java) / Triple Store
+| Partial
+| None / Limited
+
+| https://github.com[goRDFlib]
+| Software Library (Go)
+| None
+| None
+
+| https://ontotext.com[Ontotext GraphDB]
+| Triple Store
+| Partial
+| Partial
+
+| https://openlinksw.com[OpenLink Virtuoso]
+| Triple Store
+| Partial
+| None / Limited
+
+| https://github.com[Oxigraph (`spargeo`)]
+| Software Library (Rust / Python) / Triple Store
+| Partial
+| Partial
+
+| https://github.com[Parliament]
+| Triple Store
+| Partial
+| None
+
+| https://github.com[QLever]
+| Triple Store
+| Partial
+| None / Limited
+
+| https://github.com[RDFLib (`rdflib-geosparql`)]
+| Software Library (Python)
+| Partial
+| Partial (In Development)
+
+| https://github.com[Ruby-GeoSPARQL (`ruby-geosparql`)]
+| Software Library (Ruby)
+| Partial
+| Partial (In Development)
+
+| https://stardog.com[Stardog]
+| Triple Store
+| Partial
+| None / Limited
+
+| https://github.com[Strabon]
+| Triple Store
+| Partial
+| None
+
+| https://github.com[TripleTrail]
+| Triple Store
+| Full
+| Full
 |===
+
 
 === GeoSPARQL Alignments
 GeoSPARQL is aligned with a range of established ontologies and vocabularies covering different aspects of geospatial information, metadata, provenance, time, sensors, and linked data. See https://docs.ogc.org/is/22-047r1/22-047r1.html#_6f67539d-8b79-4a2b-b7b9-9b4a54e710d0[Annex E of the GeoSPARQL Standard]. Alignments with additional ontologies may be relevant for a broader 3D context. As an example, ontologies such as Reloc <<Goebel2024>>, BOT <<rasmussen2020bot>> and ifcOWL <<pauwels2016ifcowl>> can be interesting.

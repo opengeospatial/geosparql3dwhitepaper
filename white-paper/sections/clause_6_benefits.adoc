@@ -42,6 +42,8 @@ If the tree is defined using a MultiSolid geometry, then the answer should be "y
 
 === Value for user experience, visualization, and application use of 3D-GeoSPARQL
 
+A common 3D vocabulary allows BIM and GIS data to be visualized, analysed, queried and used together, as described in the following subsections.
+
 ==== Visualization
 There is a growing need to visualize how 3D data in BIM and GIS relate to one another. Stakeholders want to see BIM and/or 3D Geo data of a newly planned structure visualized within the 3D Geo and/or BIM context of the existing digital city. A shared vocabulary that can present both domains in an integrated way supports this goal.
 

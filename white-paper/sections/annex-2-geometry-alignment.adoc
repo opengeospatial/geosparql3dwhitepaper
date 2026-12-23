@@ -5,6 +5,8 @@
 
 This annex gives an overview of geometry types in ISO 19107, GML, IFC, STEP, OpenCASCADE, CGAL and WKT. It shows which geometry types are similar to one another; the alignment is not a 100% match. OpenCASCADE and CGAL are included as representative geometry kernels: OpenCASCADE is a B-rep kernel used in practice to process IFC and STEP geometry, for example by IfcOpenShell, while CGAL, through SFCGAL, provides the 3D functions of PostGIS (see <<annex_alignments>>). Kernel entries marked as operation are functions rather than geometry types.
 
+Each table shows the geometry types that are 3D or independent of the dimension. Classes and entities that are restricted to 2D, such as the OpenCASCADE Geom2d and gp 2d classes, the CGAL classes ending in `_2`, and the 2D entities of IFC and STEP, are listed in a collapsed block below the table, which can be opened in the HTML version. In this block the ISO 19107 column is repeated for reference.
+
 === Points
 
 A Point is a 0-dimensional geometric object that represents a single location in a coordinate space.
@@ -12,17 +14,15 @@ A Point is a 0-dimensional geometric object that represents a single location in
 .Aligment of Points
 |===
 | ISO 19107 | GML      | IFC | STEP | OpenCascade | CGAL | WKT 
-|||link:https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCartesianPoint.htm[IfcCartesianPoint] |  link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_point[cartesian_point] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___cartesian_point.html[Geom2d_CartesianPoint] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___cartesian_point.html[Geom_CartesianPoint] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__2.html++[Point_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__3.html++[Point_3] |
+|||link:https://standards.buildingsmart.org/IFC/RELEASE/IFC4_3/HTML/lexical/IfcCartesianPoint.htm[IfcCartesianPoint] |  link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_point[cartesian_point] | link:https://dev.opencascade.org/doc/refman/html/class_geom___cartesian_point.html[Geom_CartesianPoint] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__3.html++[Point_3] |
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Point[GM_Point]| link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:Point] |     | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___point.html[Geom2d_Point] + 
-link:https://dev.opencascade.org/doc/refman/html/class_geom___point.html[Geom_Point]| | link:https://www.ogc.org/standards/sfa/[POINT (x y (z)(m))] 
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Point[GM_Point]| link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:Point] |     | | link:https://dev.opencascade.org/doc/refman/html/class_geom___point.html[Geom_Point] | | link:https://www.ogc.org/standards/sfa/[POINT (x y (z)(m))]
 
-|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_point[cylindrical_point] | | | 
+|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_point[cylindrical_point] | | |
 
-|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_point[spherical_point] | | | 
+|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_point[spherical_point] | | |
 
-|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.polar_point[polar_point] | | | 
+|        |  |   | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.polar_point[polar_point] | | |
 
 |||link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPointByDistanceExpression.htm[IfcPointByDistanceExpression] ||  | |
 
@@ -38,8 +38,19 @@ link:https://dev.opencascade.org/doc/refman/html/class_geom___point.html[Geom_Po
 
 |||| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.evaluated_degenerate_pcurv[evaluated_degenerate_pcurve] || |
 
-| | | | | | link:++https://doc.cgal.org/latest/Circular_kernel_3/classCGAL_1_1Circular__arc__point__3.html++[Circular_arc_point_3] (points on circles and arcs) | 
+| | | | | | link:++https://doc.cgal.org/latest/Circular_kernel_3/classCGAL_1_1Circular__arc__point__3.html++[Circular_arc_point_3] (points on circles and arcs) |
 |===
+
+.Points: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML      | IFC | STEP | OpenCascade | CGAL | WKT 
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___cartesian_point.html[Geom2d_CartesianPoint] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__2.html++[Point_2] |
+
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Point[GM_Point]| | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___point.html[Geom2d_Point] | |
+|===
+====
 
 === Lines and Curves
 
@@ -52,9 +63,9 @@ Lines are 1-dimensional curves formed by a sequence of two or more coordinate ve
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
 |link:http://www.opengis.net/def/geometry/iso-19107/2003/gm_curve[GM_Curve] | link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:Curve] |  |  | | |
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_OrientableCurve[GM_OrientableCurve]| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:OrientableCurve] |  |  || | 
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_OrientableCurve[GM_OrientableCurve]| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:OrientableCurve] |  |  || |
 
-|GM_Arc| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Arc] |  |  | | link:++https://doc.cgal.org/latest/Circular_kernel_2/classCGAL_1_1Circular__arc__2.html++[Circular_arc_2] + link:++https://doc.cgal.org/latest/Circular_kernel_3/classCGAL_1_1Circular__arc__3.html++[Circular_arc_3] (three-point constructor does not guarantee that the middle point lies on the arc) |link:https://www.ogc.org/standards/sfa/[CIRCULARSTRING(x y (z)(m))]
+|GM_Arc| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Arc] |  |  | | link:++https://doc.cgal.org/latest/Circular_kernel_3/classCGAL_1_1Circular__arc__3.html++[Circular_arc_3] (three-point constructor does not guarantee that the middle point lies on the arc) |link:https://www.ogc.org/standards/sfa/[CIRCULARSTRING(x y (z)(m))]
 
 |GM_ArcByBulge| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:ArcByBulge] |  |  | | |
 
@@ -72,7 +83,7 @@ Lines are 1-dimensional curves formed by a sequence of two or more coordinate ve
 
 || gml:AbstractSurface |  |  | | |
 
-|| link:https://schemas.opengis.net/gml/3.2.1/geometryBasic2d.xsd[gml:Polygon] |  |  | | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html++[Polygon_2] + link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__with__holes__2.html++[Polygon_with_holes_2] (2D) |link:https://www.ogc.org/standards/sfa[POLYGON(x y (z)(m))]
+|| link:https://schemas.opengis.net/gml/3.2.1/geometryBasic2d.xsd[gml:Polygon] |  |  | | |link:https://www.ogc.org/standards/sfa[POLYGON(x y (z)(m))]
 
 |GM_Polygon| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Polygonpatch] |  |  | | |
 
@@ -86,17 +97,15 @@ Lines are 1-dimensional curves formed by a sequence of two or more coordinate ve
 
 | | gml:Patches|  |  || |
 
-| | gml:AbstractRing|  |  | | | 
+| | gml:AbstractRing|  |  | | |
 
 |link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_OrientableSurface[GM_OrientableSurface] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:OrientableSurface] |  |  || |
 
-||link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Bspline] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBSplineCurveWithKnots.htm[IfcBSplineCurveWithKnots]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_curve_with_knots[B_spline_curve_with_knots] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___b_spline_curve.html[Geom2d_BSplineCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___b_spline_curve.html[Geom_BSplineCurve] | |
+||link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Bspline] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBSplineCurveWithKnots.htm[IfcBSplineCurveWithKnots]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.b_spline_curve_with_knots[B_spline_curve_with_knots] | link:https://dev.opencascade.org/doc/refman/html/class_geom___b_spline_curve.html[Geom_BSplineCurve] | |
 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRationalBSplineCurveWithKnots.htm[IfcRationalBSplineCurveWithKnots]  | || |
 
-|GM_Bezier| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Bezier]|  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bezier_curve[bezier_curve] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___bezier_curve.html[Geom2D_BezierCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___bezier_curve.html[Geom_BezierCurve] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__Bezier__curve__traits__2.html++[Arr_Bezier_curve_traits_2] (2D; nested Curve_2) |
+|GM_Bezier| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Bezier]|  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.bezier_curve[bezier_curve] | link:https://dev.opencascade.org/doc/refman/html/class_geom___bezier_curve.html[Geom_BezierCurve] | |
 
 || |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_b_spline_curve[rational_b_spline_curve] || |
 
@@ -110,8 +119,7 @@ link:https://dev.opencascade.org/doc/refman/html/class_geom___bezier_curve.html[
 
 || |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rational_locally_refined_spline_curve[rational_locally_refined_spline_curve]  || |
 
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.trimmed_curve[trimmed_curve]   |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___trimmed_curve.html[Geom2d_TrimmedCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___trimmed_curve.html[Geom_TrimmedCurve] | |
+|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.trimmed_curve[trimmed_curve]   | link:https://dev.opencascade.org/doc/refman/html/class_geom___trimmed_curve.html[Geom_TrimmedCurve] | |
 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCompositeCurveOnSurface.htm[IfcCompositeCurveOnSurface]  | || |
 
@@ -125,29 +133,23 @@ link:https://dev.opencascade.org/doc/refman/html/class_geom___trimmed_curve.html
 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcIndexedPolyCurve.htm[IfcIndexedPolyCurve]  | || |
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_LineString[GM_LineString] | gml:LineStringSegment | | || link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__polyline__traits__2.html++[Arr_polyline_traits_2] (2D; nested Curve_2) |LINESTRING(x y (z)(m)) 
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_LineString[GM_LineString] | gml:LineStringSegment | | || |LINESTRING(x y (z)(m))
 
 ||link:https://schemas.opengis.net/gml/3.2.1/geometryBasic0d1d.xsd[gml:LineString] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcPolyline.htm[IfcPolyline]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.polyline[polyline] |link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___wire.html[TopoDS_Wire] | |
 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcTrimmedCurve.htm[IfcTrimmedCurve]  | || |
 
-|GM_Circle|link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Circle] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCircle.htm[IfcCircle] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.circle[circle] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___circle.html[Geom2d_Circle] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___circle.html[Geom_Circle] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Circle__2.html++[Circle_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Circle__3.html++[Circle_3] |
+|GM_Circle|link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Circle] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCircle.htm[IfcCircle] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.circle[circle] | link:https://dev.opencascade.org/doc/refman/html/class_geom___circle.html[Geom_Circle] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Circle__3.html++[Circle_3] |
 
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcEllipse.htm[IfcElipse] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.elipse[elipse] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___ellipse.html[Geom2d_Ellipse] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___ellipse.html[Geom_Ellipse] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
+|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcEllipse.htm[IfcElipse] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.elipse[elipse] | link:https://dev.opencascade.org/doc/refman/html/class_geom___ellipse.html[Geom_Ellipse] | |
 
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcLine.htm[IfcLine]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.line[line] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___line.html[Geom2d_Line] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___line.html[Geom_Line] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Line__2.html++[Line_2] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Line__3.html++[Line_3] |
+|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcLine.htm[IfcLine]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.line[line] | link:https://dev.opencascade.org/doc/refman/html/class_geom___line.html[Geom_Line] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Line__3.html++[Line_3] |
 
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.hyperbola[hyperbola] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___hyperbola.html[Geom2d_Hyperbola] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___hyperbola.html[Geom_Hyperbola] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
+|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.hyperbola[hyperbola] | link:https://dev.opencascade.org/doc/refman/html/class_geom___hyperbola.html[Geom_Hyperbola] | |
 
-|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.parabola[parabola] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___parabola.html[Geom2d_Parabola] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___parabola.html[Geom_Parabola] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
+|| |  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.parabola[parabola] | link:https://dev.opencascade.org/doc/refman/html/class_geom___parabola.html[Geom_Parabola] | |
 
-|| gml:OffsetCurve | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOffsetCurve2D.htm[IfcOffsetCurve2D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.offset_curve_2d[offset_curve_2d] |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___offset_curve.html[Geom2d_OffsetCurve] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___offset_curve.html[Geom_OffsetCurve] | |
+|| gml:OffsetCurve | | | link:https://dev.opencascade.org/doc/refman/html/class_geom___offset_curve.html[Geom_OffsetCurve] | |
 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOffsetCurve3D.htm[IfcOffsetCurve3D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.offset_curve_3d[offset_curve_3d] || |
 
@@ -187,12 +189,43 @@ link:https://dev.opencascade.org/doc/refman/html/class_geom___offset_curve.html[
 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSeamCurve.htm[IfcSeamCurve] | || |
 
-|| | |link:https://dev.opencascade.org/doc/refman/html/class_geom2d___vector_with_magnitude.html[Geom2d_VectorWithMagnitude] +
-link:https://dev.opencascade.org/doc/refman/html/class_geom___vector_with_magnitude.html[Geom_VectorWithMagnitude]  || link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Vector__3.html++[Vector_3] |
+|| | | | link:https://dev.opencascade.org/doc/refman/html/class_geom___vector_with_magnitude.html[Geom_VectorWithMagnitude] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Vector__3.html++[Vector_3] |
 
 || | | |link:https://dev.opencascade.org/doc/refman/html/class_shape_extend___complex_curve.html[shapeExtend_ComplexCurve] | |
-
 |===
+
+.Lines and Curves: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+|GM_Arc| | | | | link:++https://doc.cgal.org/latest/Circular_kernel_2/classCGAL_1_1Circular__arc__2.html++[Circular_arc_2] |
+
+| | | | | | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__2.html++[Polygon_2] + link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Polygon__with__holes__2.html++[Polygon_with_holes_2] (2D) |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___b_spline_curve.html[Geom2d_BSplineCurve] | |
+
+|GM_Bezier| | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___bezier_curve.html[Geom2D_BezierCurve] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__Bezier__curve__traits__2.html++[Arr_Bezier_curve_traits_2] (2D; nested Curve_2) |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___trimmed_curve.html[Geom2d_TrimmedCurve] | |
+
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_LineString[GM_LineString] | | | | | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__polyline__traits__2.html++[Arr_polyline_traits_2] (2D; nested Curve_2) |
+
+|GM_Circle| | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___circle.html[Geom2d_Circle] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Circle__2.html++[Circle_2] |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___ellipse.html[Geom2d_Ellipse] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___line.html[Geom2d_Line] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Line__2.html++[Line_2] |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___hyperbola.html[Geom2d_Hyperbola] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___parabola.html[Geom2d_Parabola] | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__conic__traits__2.html++[Arr_conic_traits_2] (2D) |
+
+| | | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcOffsetCurve2D.htm[IfcOffsetCurve2D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.offset_curve_2d[offset_curve_2d] | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___offset_curve.html[Geom2d_OffsetCurve] | |
+
+| | | | | link:https://dev.opencascade.org/doc/refman/html/class_geom2d___vector_with_magnitude.html[Geom2d_VectorWithMagnitude] | |
+|===
+====
 
 === Surface
 
@@ -307,12 +340,11 @@ link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_r
 |GM_Sphere| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Sphere] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSphere.htm[IfcSphere] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.sphere[sphere] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
  link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_sphere.html[(BRepPrimAPI_MakeSphere)] | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Sphere__3.html++[Sphere_3] (sphere surface; solid via bounded_side) |
 
- || |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
+|| |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
  link:https://dev.opencascade.org/doc/refman/html/class_b_rep_offset_a_p_i___make_pipe.html[(BRepPrimAPI_MakePipe)] | |
 
-  || |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
+|| |  | | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
  link:https://dev.opencascade.org/doc/refman/html/class_b_rep_offset_a_p_i___make_pipe_shell.html[(BRepPrimAPI_MakePipeShell)] | |
-
 
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.torus[torus] | link:https://dev.opencascade.org/doc/refman/html/class_topo_d_s___solid.html#a493006c38aec5e41b5e05d0aac0485d1[TopoDS_Solid] +
  link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_torus.html[(BRepPrimAPI_MakeTorus)] | |
@@ -325,7 +357,6 @@ link:https://dev.opencascade.org/doc/refman/html/class_b_rep_prim_a_p_i___make_r
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.convex_hexahedron[convex_hexahedron] |  | |
 
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.faceted_primitive[faceted_primitive] |  | |
-
 |===
 
 
@@ -337,6 +368,7 @@ Defined constructively, not by its boundary. Boolean geometry is the representat
 |===
 | ISO 19107 | GML | IFC| STEP | OpenCascade | CGAL | WKT 
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCsgSolid.htm[IfcCsgSolid] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.csg_solid[Csg_solid] || |
+
 ||  | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcBooleanResult.htm[IfcBooleanResult]| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.boolean_result[boolean_result] |link:https://dev.opencascade.org/doc/refman/html/class_b_rep_algo_a_p_i___boolean_operation.html[BRepAlgoAPI_BooleanOperation]| link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#gaafa5e46c35c3fef461a47d73b4566961++[corefine_and_compute_boolean_operations] (operation; evaluated, no stored CSG) + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (evaluated) |
 |===
 
@@ -372,13 +404,9 @@ A solid is a topological object that encloses a region of space and a shell is a
 
 || |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcRevolvedAreaSolidTapered.htm[IfcRevolvedAreaSolidTapered] | || |
 
-
 |http://www.opengis.net/def/geometry/ISO-19107/2003/GM_Shell[GM_Shell] | link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:Shell] |  |  | | link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] (closed) |
 
-
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.solid_replica[solid_replica]   |  | |
-
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.brep_2d[brep_2d]  |  | |
 
 || |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcSectionedSpine.htm[IfcSectionedSpine]  | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.sectioned_spine[sectioned_spine]  |  | |
 
@@ -388,8 +416,17 @@ A solid is a topological object that encloses a region of space and a shell is a
 
 || ||link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.tessellated_solid[tesselated_solid]     |  | link:++https://doc.cgal.org/latest/Surface_mesh/classCGAL_1_1Surface__mesh.html++[Surface_mesh] (closed) |
 
-| | | | | | link:++https://doc.cgal.org/latest/Alpha_wrap_3/group__AW3__free__functions__grp.html++[alpha_wrap_3] (operation, watertight wrap of a mesh, soup or point set) | 
+| | | | | | link:++https://doc.cgal.org/latest/Alpha_wrap_3/group__AW3__free__functions__grp.html++[alpha_wrap_3] (operation, watertight wrap of a mesh, soup or point set) |
 |===
+
+.Solid/Shell: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+| | | | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.brep_2d[brep_2d] | | |
+|===
+====
 
 
 === Swept Surface  
@@ -417,17 +454,13 @@ A swept surface is a type of surface in geometric modeling created by moving a p
 
 || | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.fixed_reference_swept_surface[fixed_reference_swept_surface]  || |
 
-
 || | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.revolved_face_solid[revolved_face_solid]  || |
-
 
 || | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.extruded_face_solid[extruded_face_solid]  || |
 
 || | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.surface_curve_swept_face_solid[surface_curve_swept_area_solid]  || |
 
-
 || | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/6_schema.htm#geometric_model_schema.swept_disk_solid[swept_disk_solid]  || |
-
 |===
 
 === Volume  
@@ -438,21 +471,21 @@ A volume geometry is a way of representing a 3D object by directly defining the 
 |===
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
 || ||link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.block_volume[block_volume]
-  |   | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Iso__cuboid__3.html++[Iso_cuboid_3] |  
+  |   | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Iso__cuboid__3.html++[Iso_cuboid_3] |
 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.pyramid_volume[pyramid_volume]  |   | |  
+|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.pyramid_volume[pyramid_volume]  |   | |
 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.eccentric_conical_volume[eccentric_conical_volume]  |   | |  
+|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.eccentric_conical_volume[eccentric_conical_volume]  |   | |
 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_volume[spherical_volume]   |   |  |  
+|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.spherical_volume[spherical_volume]   |   |  |
 
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.ellipsoid_volume[ellipsoid_volume] |  | |
 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_volume[cylindrical_volume]   |   | |  
+|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cylindrical_volume[cylindrical_volume]   |   | |
 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.wedge_volume[wedge_volume]  |   | |  
+|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.wedge_volume[wedge_volume]  |   | |
 
-|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.tetrahedron_volume[tetrahedron_volume]   |   | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Tetrahedron__3.html++[Tetrahedron_3] (signed volume()) |  
+|| |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.tetrahedron_volume[tetrahedron_volume]   |   | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Tetrahedron__3.html++[Tetrahedron_3] (signed volume()) |
 
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.hexahedron_volume[hexadron_volume] |  | |
 
@@ -486,10 +519,17 @@ Used to define orientation or alignment of objects, where to be placed and in wh
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
 |||link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis1Placement.htm[IfcAxis1Placement] | axis1_placement  |link:https://dev.opencascade.org/doc/refman/html/class_geom___axis1_placement.html[Geom_Axis1Placement]| link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Point__3.html++[Point_3] + link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Direction__3.html++[Direction_3] |
 
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis2Placement2D.htm[IfcAxis2Placement2D] + 
-link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis2Placement3D.htm[IfcAxis2Placement3D]| link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.axis2_placement_2d[axis2_placement_2d] + 
-link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.axis2_placement_3d[axis2_placement_3d] |link:https://dev.opencascade.org/doc/refman/html/class_geom___axis2_placement.html[Geom_Axis2Placement]| |
+|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis2Placement3D.htm[IfcAxis2Placement3D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.axis2_placement_3d[axis2_placement_3d] |link:https://dev.opencascade.org/doc/refman/html/class_geom___axis2_placement.html[Geom_Axis2Placement]| |
 |===
+
+.Axis/Placement: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+| | | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcAxis2Placement2D.htm[IfcAxis2Placement2D] | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.axis2_placement_2d[axis2_placement_2d] | | |
+|===
+====
 
 === Grids
 
@@ -497,7 +537,9 @@ link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topolo
 |===
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
 || gml:RectifiedGrid|   ||| link:++https://doc.cgal.org/latest/Isosurfacing_3/classCGAL_1_1Isosurfacing_1_1Cartesian__grid__3.html++[Isosurfacing::Cartesian_grid_3] (axis-aligned uniform 3D grid, geometry only) |
+
 || link:https://schemas.opengis.net/gml/3.2.1/coverage.xsd[gml:RectifiedGridCoverage] |   ||| |
+
 || link:https://schemas.opengis.net/gml/3.2.1/coverage.xsd[gml:GridCoverage] |   ||| |
 |===
 
@@ -509,33 +551,52 @@ link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topolo
 |===
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
 || |  |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_transformation_operator[cartesian_transformation_operator]|| |
+
 || |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator3D.htm[IfcCartesianTransformationOperator3D]|link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.cartesian_transformation_operator_3d[cartesian_transformation_operator_3d] || link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__3.html++[Aff_transformation_3] |
-|| |link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator2D.htm[IfcCartesianTransformationOperator2D] +
-link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator2DnonUniform.htm[IfcCartesianTransformationOperator2DnonUniform]|cartesian_transformation_operator_2d|gp_Trsf2d| link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__2.html++[Aff_transformation_2] |
 |===
+
+.Operators: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+| | | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator2D.htm[IfcCartesianTransformationOperator2D] +
+link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianTransformationOperator2DnonUniform.htm[IfcCartesianTransformationOperator2DnonUniform] | cartesian_transformation_operator_2d | gp_Trsf2d | link:++https://doc.cgal.org/latest/Kernel_23/classCGAL_1_1Aff__transformation__2.html++[Aff_transformation_2] |
+|===
+====
 
 === Geometric complex/composites
 
 .Alignment of Complex/Composites
 |===
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|GM_Complex| gml:GeometricComplex |  |  | | link:++https://doc.cgal.org/latest/Linear_cell_complex/classCGAL_1_1Linear__cell__complex__for__combinatorial__map.html++[Linear_cell_complex_for_combinatorial_map] + link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arrangement__2.html++[Arrangement_2] (2D) |
+|GM_Complex| gml:GeometricComplex |  |  | | link:++https://doc.cgal.org/latest/Linear_cell_complex/classCGAL_1_1Linear__cell__complex__for__combinatorial__map.html++[Linear_cell_complex_for_combinatorial_map] |
 
 |link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositePoint[GM_CompositePoint]|  |  | || |
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeCurve[GM_CompositeCurve] | link:https://schemas.opengis.net/gml/3.2.1/geometryComplexes.xsd[gml:CompositeCurve] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCompositeCurve.htm[IfcCompositeCurve] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.composite_curve[composite_curv] |link:https://dev.opencascade.org/doc/refman/html/class_i_g_e_s_geom___composite_curve.html[composite_curve]  | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__polycurve__traits__2.html++[Arr_polycurve_traits_2] (2D; nested Curve_2) |COMPOUNDCURVE(x y (z)(m))
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeCurve[GM_CompositeCurve] | link:https://schemas.opengis.net/gml/3.2.1/geometryComplexes.xsd[gml:CompositeCurve] | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCompositeCurve.htm[IfcCompositeCurve] |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.composite_curve[composite_curv] |link:https://dev.opencascade.org/doc/refman/html/class_i_g_e_s_geom___composite_curve.html[composite_curve]  | |COMPOUNDCURVE(x y (z)(m))
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeSurface[GM_CompositeSurface]| link:https://schemas.opengis.net/gml/3.2.1/geometryComplexes.xsd[gml:CompositeSurface] |  ||  |  | 
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeSurface[GM_CompositeSurface]| link:https://schemas.opengis.net/gml/3.2.1/geometryComplexes.xsd[gml:CompositeSurface] |  ||  |  |
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeSolid[GM_CompositeSolid]| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:CompositeSolid] |  ||  | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (several volumes, no member solids) | 
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeSolid[GM_CompositeSolid]| link:https://schemas.opengis.net/gml/3.2.1/geometryPrimitives.xsd[gml:CompositeSolid] |  ||  | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (several volumes, no member solids) |
 
 || | | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.composite_curve_segment[composite_curve_segment] || |
+
 || | | link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.reparametrised_composite_curve_segment[reparametrised_composite_curve_segment] || |
 
 || | |link:https://www.steptools.com/stds/smrl/data/resource_docs/geometric_and_topological_representation/sys/4_schema.htm#geometry_schema.rectangular_composite_surface[rectangular_composite_surface]  || |
-
-
 |===
+
+.Geometric complex/composites: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+|GM_Complex| | | | | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arrangement__2.html++[Arrangement_2] (2D) |
+
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_CompositeCurve[GM_CompositeCurve] | | | | | link:++https://doc.cgal.org/latest/Arrangement_on_surface_2/classCGAL_1_1Arr__polycurve__traits__2.html++[Arr_polycurve_traits_2] (2D; nested Curve_2) |
+|===
+====
 
 === Geometric Agggregates
 
@@ -546,15 +607,23 @@ link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexi
 
 |link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiCurve[GM_MultiCurve]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiCurve] |  |  || | MULTILINESTRING
 
-|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiSurface[GM_MultiSurface]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiSurface] |  | | | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Multipolygon__with__holes__2.html++[Multipolygon_with_holes_2] (2D) | MULTIPOLYGON
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiSurface[GM_MultiSurface]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiSurface] |  | | | | MULTIPOLYGON
 
 |link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiSolid[GM_MultiSolid]| link:https://schemas.opengis.net/gml/3.2.1/geometryAggregates.xsd[gml:MultiSolid] |  |  | | |
 
-|| | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianPointList2D.htm[IfcCartesianPointList2D]  | || |
-
 || | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianPointList3D.htm[IfcCartesianPointList3D]  | || |
-
 |===
+
+.Geometric Agggregates: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+|link:http://www.opengis.net/def/geometry/ISO-19107/2003/GM_MultiSurface[GM_MultiSurface]| | | | | link:++https://doc.cgal.org/latest/Polygon/classCGAL_1_1Multipolygon__with__holes__2.html++[Multipolygon_with_holes_2] (2D) |
+
+| | | link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexical/IfcCartesianPointList2D.htm[IfcCartesianPointList2D] | | | |
+|===
+====
 
 
 === Interface Query
@@ -562,8 +631,10 @@ link:https://ifc43-docs.standards.buildingsmart.org/IFC/RELEASE/IFC4x3/HTML/lexi
 .Alignment of Interface Queries
 |===
 | ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
-|boundary:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (boundary()) |
-|convexHull:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Convex_hull_2/group__PkgConvexHull2Functions.html#ga8241d43969ff61cb9be46811c2e9e176++[convex_hull_2] (2D points) |
+|boundary:Geometry|  |  |  | | |
+
+|convexHull:Geometry|  |  |  | | |
+
 |distance|  | | | gp_Circ::Distance() +
 gp_Circ2d::Distance() +
 gp_Lin::Distance(const gp_Pnt &theP) const +
@@ -573,45 +644,101 @@ gp_Lin2d::Distance(const gp_Lin2d &theOther) +
 gp_Pln::Distance +
 gp_Circ::Distance() +
 etc
- | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) | 
-|buffer|  |  |  | | link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gaac8e82c4a600a12f11f65e9bcf7fbd31++[offset_polygon_2] + link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gacf5b99f4a2d42658866f0fda2e26729b++[approximated_offset_2] (2D) |
-|intersection|  |||BRepClass_Intersector  | link:++https://doc.cgal.org/latest/Kernel_23/group__intersection__linear__grp.html#gade00253914ac774cce3d2031c07d74fe++[intersection] (kernel primitives) + link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__intersection.html++[intersection] (2D polygons, regularized) |  
+ | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) |
+
+|buffer|  |  |  | | |
+
+|intersection|  |||BRepClass_Intersector  | link:++https://doc.cgal.org/latest/Kernel_23/group__intersection__linear__grp.html#gade00253914ac774cce3d2031c07d74fe++[intersection] (kernel primitives) + link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__intersection.html++[intersection] (2D polygons, regularized) |
+
 |difference|  |  |  | | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__difference.html++[difference] (2D polygons) |
+
 |symDifference|  |  |  | | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__symmetric__difference.html++[symmetric_difference] (2D polygons) |
+
 |union|  |  |  | | link:++https://doc.cgal.org/latest/Boolean_set_operations_2/group__boolean__join.html++[join] (2D polygons) |
-|contains|   |  || BRepClass3d_SolidClassifier | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator>=, set superset) | 
+
+|contains|   |  || BRepClass3d_SolidClassifier | |
+
 |crosses  |  |  | || |
+
 |disjoint  |  |  | || |
-|equals|  |  |  | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator==) |
+
+|equals|  |  |  | | |
+
 |intersects|  |  |  | | link:++https://doc.cgal.org/latest/Kernel_23/group__do__intersect__linear__grp.html#ga9514a218a097ac392d21775368d3dd0d++[do_intersect] (kernel primitives) |
+
 |overlaps |  |  | || |
+
 |touches|  |  | || |
-|within|  |  | || link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator<=, set subset) |
+
+|within|  |  | || |
+
 |withinDistance|  |  | || |
+
 |relate|  |  | || |
+
 |3Dboundary:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (boundary()) |
+
 |3DconvexHull:Geometry|  |  |  | | link:++https://doc.cgal.org/latest/Convex_hull_3/group__PkgConvexHull3Functions.html#gadc8318947c2133e56b2e56171b2ecd7d++[convex_hull_3] |
+
 |3Ddistance|  |  |  | | link:++https://doc.cgal.org/latest/Kernel_23/group__squared__distance__grp.html#ga1ff73525660a052564d33fbdd61a4f71++[squared_distance] (kernel primitives; squared) |
+
 |3Dbuffer|  |  |  | | link:++https://doc.cgal.org/latest/Minkowski_sum_3/group__PkgMinkowskiSum3Ref.html#ga3bf12a91d48792b17c9649b6c8e51d0c++[minkowski_sum_3] (with a ball as second operand) |
-|3Dintersection|  ||| BRepClass3d_Intersector3d | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga3ff96d36cad8f37efcdada916c46fbbe++[corefine_and_compute_intersection] (closed triangle meshes) |  
+
+|3Dintersection|  ||| BRepClass3d_Intersector3d | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga3ff96d36cad8f37efcdada916c46fbbe++[corefine_and_compute_intersection] (closed triangle meshes) |
+
 |3Ddifference|  |  |  | | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga02fa6ed9116a759ecfb87063392f5455++[corefine_and_compute_difference] (closed triangle meshes) |
+
 |3DsymDifference|  |  |  | | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (symmetric_difference()) |
+
 |3Dunion|  |  |  | | link:++https://doc.cgal.org/latest/PMP_Boolean_operations/group__PMP__boolop__grp.html#ga95f618914f8d54d840065204b029492f++[corefine_and_compute_union] (closed triangle meshes) |
+
 |3Dcontains|   |  |  | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/classCGAL_1_1Side__of__triangle__mesh.html++[Side_of_triangle_mesh] (point in closed triangle mesh) + link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator>=, set superset) |
+
 |3Dcrosses  |  |  | || |
+
 |3Ddisjoint  |  |  | || |
+
 |3Dequals|  |  |  | | link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator==) |
+
 |3Dintersects|  |  |  | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__intersection__grp.html#ga362b69dbf22a03e5a852e5b2efe47e12++[do_intersect] (triangle meshes) |
+
 |3Doverlaps |  |  | || |
+
 |3Dtouches|  |  | || |
+
 |3Dwithin|  |  | || link:++https://doc.cgal.org/latest/Nef_3/classCGAL_1_1Nef__polyhedron__3.html++[Nef_polyhedron_3] (operator<=, set subset) |
+
 |3DwithinDistance|  |  | || |
+
 |3Drelate|  |  | || |
-| | | | | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#ga1190f04c4b91b33cbb13f4f429c50005++[volume] (meshes) | 
-| | | | | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gadcc6926cfa00708e48d006074ce69c22++[area] (triangle meshes) | 
-| | | | | | link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#gab0789ef2aabf03a767ffe99b31664656++[bounded_error_Frechet_distance] + link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#ga8086a00fa52c539f001c46d7d15aa7d4++[is_Frechet_distance_larger] (polylines; approximate interval) | 
-| | | | | | link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html++[AABB_tree] (intersection and distance queries) | 
+
+| | | | | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#ga1190f04c4b91b33cbb13f4f429c50005++[volume] (meshes) |
+
+| | | | | | link:++https://doc.cgal.org/latest/Polygon_mesh_processing/group__PMP__measure__grp.html#gadcc6926cfa00708e48d006074ce69c22++[area] (triangle meshes) |
+
+| | | | | | link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#gab0789ef2aabf03a767ffe99b31664656++[bounded_error_Frechet_distance] + link:++https://doc.cgal.org/latest/Frechet_distance/group__PkgFrechetDistanceFunctions.html#ga8086a00fa52c539f001c46d7d15aa7d4++[is_Frechet_distance_larger] (polylines; approximate interval) |
+
+| | | | | | link:++https://doc.cgal.org/latest/AABB_tree/classCGAL_1_1AABB__tree.html++[AABB_tree] (intersection and distance queries) |
 |===
+
+.Interface Query: 2D geometry types
+[%collapsible]
+====
+|===
+| ISO 19107 | GML | IFC | STEP | OpenCascade | CGAL | WKT 
+|boundary:Geometry| | | | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (boundary()) |
+
+|convexHull:Geometry| | | | | link:++https://doc.cgal.org/latest/Convex_hull_2/group__PkgConvexHull2Functions.html#ga8241d43969ff61cb9be46811c2e9e176++[convex_hull_2] (2D points) |
+
+|buffer| | | | | link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gaac8e82c4a600a12f11f65e9bcf7fbd31++[offset_polygon_2] + link:++https://doc.cgal.org/latest/Minkowski_sum_2/group__PkgMinkowskiSum2Ref.html#gacf5b99f4a2d42658866f0fda2e26729b++[approximated_offset_2] (2D) |
+
+|contains| | | | | link:++https://doc.cgal.org/latest/Polygon/group__PkgPolygon2Functions.html#ga0cbb36e051264c152189a057ea385578++[bounded_side_2] (point in polygon) + link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator>=, set superset) |
+
+|equals| | | | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator==) |
+
+|within| | | | | link:++https://doc.cgal.org/latest/Nef_2/classCGAL_1_1Nef__polyhedron__2.html++[Nef_polyhedron_2] (operator<=, set subset) |
+|===
+====
 
 
 https://dev.opencascade.org/doc/refman/html/

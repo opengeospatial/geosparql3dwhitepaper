@@ -17,13 +17,26 @@ NOTE: A 2.5D geometry describes a surface, such as a terrain, but cannot describ
 <<INSPIRE_BU,clause="Definition 2">>
 
 === 3D geometry
-geometry in which all coordinates have an X, Y and Z value (spatial dimension 3), so that volumes, overhangs and multiple heights at the same location can be represented
+geometry in which all coordinates have an X, Y and Z value (spatial dimension 3), so that volumes, overhangs and multiple heights at the same location can be represented.
+
+NOTE: A 3D geometry can represent volumes, overhangs and multiple heights at the same location.
+
+NOTE: In ISO 19107, a geometry is 3D when its Boolean attribute `is3D` is TRUE.
+
+[.source]
+<<ISO19107>>, modified -- derived from the attribute `is3D`
 
 === building information modelling
 alt:[BIM]
 domain:[BIM]
 
-process and set of technologies for creating and managing digital, object-oriented information models of buildings and infrastructure throughout their life cycle
+process and set of technologies for creating and managing digital, object-oriented information models of buildings and infrastructure throughout their life cycle.
+
+NOTE: The abbreviation BIM is used for three related concepts:
+building information *model*, the digital, object-oriented representation of a built asset itself;
+building information *modelling*, the process of creating and using such a model;
+and building information *management*, the organisation and governance of the information in the model throughout the life cycle of the asset.
+In this white paper, BIM refers to building information modelling, unless stated otherwise.
 
 === computer-aided design
 alt:[CAD]
@@ -104,17 +117,19 @@ domain:[GIS]
 
 set of eight topological relations between regions, such as disconnected, externally connected and partially overlapping
 
-=== RDF Schema
+===  Resource Description Framework Schema
 alt:[RDFS]
 domain:[Semantic Web]
 
-W3C vocabulary for describing classes and properties of RDF data, and the hierarchies between them
+W3C vocabulary for describing classes and properties of RDF data, and the hierarchies between them.
 
 === Resource Description Framework
 alt:[RDF]
 domain:[Semantic Web]
 
-W3C data model that describes information as a graph of subject–predicate–object statements (triples)
+W3C standard that forms the basis of Linked Data, describing information as a graph of subject–predicate–object statements (triples)
+
+NOTE: RDF also defines a small core vocabulary, such as `rdf:type` to state that a resource is an instance of a class. 
 
 === solid
 domain:[GIS]

@@ -10,6 +10,7 @@ It helps to identify some of the barriers to use, and to outline requirements th
 **GitHub Issue URI**
 
 - https://github.com/opengeospatial/ogc-geosparql/issues/583
+- https://github.com/opengeospatial/ogc-geosparql/issues/593
 
 **Category**
 
@@ -26,6 +27,8 @@ Some common formats which could be considered for inclusion are:
 - https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html[GLTF Format (GLTF)]
 - https://www.web3d.org[X3D Format]
 - https://openusd.org/dev/spec.html[openUSD]
+
+GeoSPARQL 3D should also allow the same object to be represented at different levels of detail (LoD), so that applications can select a representation suited to the scale at which the data is viewed.
 
 [#img_LBD_Server,reftext='{figure-caption} {counter:figure-num}']
 .Linked Building Data Server using Semantic Graphs and GLTF-Models
@@ -430,6 +433,8 @@ GeoSPARQL 3D should provide functions and properties that describe essential pro
 **Github Issue URI**
 
 - https://github.com/opengeospatial/ogc-geosparql/issues/556
+- https://github.com/opengeospatial/ogc-geosparql/issues/595
+- https://github.com/opengeospatial/ogc-geosparql/issues/606
 
 **Category**
 
@@ -442,6 +447,7 @@ GeoSPARQL 3D should provide the opportunity to execute non-topological query fun
 - geometry extrusion to the specified line segment
 - geometry extrusion to the specified height
 - spatiotemporal geometry extrusion to the specified line segment with specific start and end time
+- 3D buffer of a geometry, for example to model clearance spaces or to dilate geometries with a Minkowski sum
 
 **Related work**
 - CGAL &#8594; SFCGAL &#8594; PostGIS
@@ -524,8 +530,10 @@ GeoSPARQL 3D should provide means to assess ratios between geometry properties. 
 - https://github.com/opengeospatial/ogc-geosparql/issues/552
 - https://github.com/opengeospatial/ogc-geosparql/issues/579
 - https://github.com/opengeospatial/ogc-geosparql/issues/580
-- https://github.com/opengeospatial/ogc-geosparql/issues/596
 - https://github.com/opengeospatial/ogc-geosparql/issues/582
+- https://github.com/opengeospatial/ogc-geosparql/issues/595
+- https://github.com/opengeospatial/ogc-geosparql/issues/597
+- https://github.com/opengeospatial/ogc-geosparql/issues/570
 
 **Category**
 
@@ -533,7 +541,7 @@ Semantic improvement
 
 **Description**
 
-GeoSPARQL 3D should provide functions useful for 3D geometry analysis. An example of such function is gross footprint area of 3D geometry sliced at a certain level. For instance, urban planners will be able to use this function to estimate the gross floor area of the building by slicing at the specified floor heights whenever they work with 3D models have only the building exterior, plus a specification of floor heights (but not the individual floors as distinct features). There should be also support for modeling and analysis of more complex geometry aggregates (e.g. volumetric survey plans and their intersecting parts).
+GeoSPARQL 3D should provide functions useful for 3D geometry analysis. An example of such function is gross footprint area of 3D geometry sliced at a certain level. For instance, urban planners will be able to use this function to estimate the gross floor area of the building by slicing at the specified floor heights whenever they work with 3D models have only the building exterior, plus a specification of floor heights (but not the individual floors as distinct features). There should be also support for modeling and analysis of more complex geometry aggregates (e.g. volumetric survey plans and their intersecting parts). This includes 3D Boolean operations (intersection, union and difference) and the identification of the shared boundary of two solids and its area.
 
 **Related work**
 
@@ -565,6 +573,26 @@ GeoSPARQL 3D should provide functions useful for geometry transformations and co
 - CityGML
 - BRep vs mesh/polyhedron
 
+[#ext_17,reftext="{counter:ext}"]
+=== Extension {ext}: Tolerances for 3D spatial relations and operations
+
+**GitHub Issue URI**
+
+- https://github.com/opengeospatial/ogc-geosparql/issues/596
+
+**Category**
+
+Semantic improvement
+
+**Description**
+
+3D data from different sources, such as aspect models from different disciplines, rarely fit exactly because of construction tolerances, modelling inaccuracies and rounding errors from local placements. GeoSPARQL 3D should allow topological relations and geometric operations to be evaluated under a specified tolerance, so that, for example, a column in the architectural model can be matched with its equivalent in the structural model.
+
+**Related work**
+
+- IFC (geometric tolerances, see <<AnnexCOverviewOfIFCGeometry>>)
+- OpenCASCADE
+
 === Concluding overview of requirements for 3D geometry in the semantic web
 The requirements indicate that a GeoSPARQL extension for 3D should provide a common semantic and query layer for heterogeneous 3D representations. Such an extension should support the representation and semantic linking of 3D geometries, 3D topological and directional relations, spatial analysis and measurement, positioning and coordinate reference systems, visualisation, as well as routing. The standard should interoperate with established geometry formats and domain-specific models. This would allow specialised formats to retain their detailed geometric, visual, and domain-specific capabilities, while GeoSPARQL provides a common framework for representing, linking, discovering, and querying their spatial semantics in the Semantic Web. In this role, GeoSPARQL 3D would function primarily as an interoperability layer between geospatial, BIM, and other 3D domains.
 
@@ -578,25 +606,25 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 |===
 | Issue | Use case | GeoSPARQL 1.1 | Missing in GeoSPARQL 1.1 | Required extensions
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/606[#606] | Placing underground waste containers near trees | Partial (2D) | Solids for root zone, crown and clearance space; 3D disjoint; 3D buffer; "above" relation | <<ext_1>>, <<ext_2>>, <<ext_3>>, <<ext_10>>, <<ext_11>>; not covered: 3D buffer
+| https://github.com/opengeospatial/ogc-geosparql/issues/606[#606] | Placing underground waste containers near trees | Partial (2D) | Solids for root zone, crown and clearance space; 3D disjoint; 3D buffer; "above" relation | <<ext_1>>, <<ext_2>>, <<ext_3>>, <<ext_10>>, <<ext_11>>, <<ext_12>>
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/595[#595] | Aggregating disjoint IFC spaces into one volume | Partial (2D) | 3D buffer (Minkowski sum); 3D union | <<ext_1>>, <<ext_2>>, <<ext_6>>, <<ext_10>>, <<ext_13>>; not covered: 3D Boolean operations, 3D buffer
+| https://github.com/opengeospatial/ogc-geosparql/issues/595[#595] | Aggregating disjoint IFC spaces into one volume | Partial (2D) | 3D buffer (Minkowski sum); 3D union | <<ext_1>>, <<ext_2>>, <<ext_6>>, <<ext_10>>, <<ext_12>>, <<ext_13>>, <<ext_15>>
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/597[#597] | Spatial subsets of large building models | Partial (2D) | 3D clipping/intersection; bounding-box primitive | <<ext_1>>, <<ext_6>>; not covered: 3D Boolean operations
+| https://github.com/opengeospatial/ogc-geosparql/issues/597[#597] | Spatial subsets of large building models | Partial (2D) | 3D clipping/intersection; bounding-box primitive | <<ext_1>>, <<ext_6>>, <<ext_15>>
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/596[#596] | Spatially relating aspect models from different sources | No | 3D relations with tolerances | <<ext_2>>, <<ext_13>>; not covered: tolerances
+| https://github.com/opengeospatial/ogc-geosparql/issues/596[#596] | Spatially relating aspect models from different sources | No | 3D relations with tolerances | <<ext_2>>, <<ext_13>>, <<ext_17>>
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/581[#581] | Municipality Rotterdam: sewer clashes with cables, pipes and tree roots | Partial (2D) | 3D disjoint; 3D maximum distance | <<ext_1>>, <<ext_2>>, <<ext_12>>, <<ext_13>>
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/582[#582] | Municipality Rotterdam: digital permit checks | Partial (2D) | Overhang checks; direction of exits | <<ext_1>>, <<ext_2>>, <<ext_3>>, <<ext_13>>, <<ext_15>>
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/580[#580] | Volumetric analyses for multiple intersecting parcels | No | 3D intersection; volume | <<ext_1>>, <<ext_15>>; not covered: 3D Boolean operations
+| https://github.com/opengeospatial/ogc-geosparql/issues/580[#580] | Volumetric analyses for multiple intersecting parcels | No | 3D intersection; volume | <<ext_1>>, <<ext_15>>
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/579[#579] | 3D model for volumetric survey plans | No | True 3D solids instead of 2.5D extrusions | <<ext_1>>, <<ext_15>>
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/572[#572] | Kadaster: route identification through 3D spaces | Partial | Shortest route through connected spaces | <<ext_4>>
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/570[#570] | Kadaster: shared boundary analysis | No | Shared boundary surface and its area | Not covered
+| https://github.com/opengeospatial/ogc-geosparql/issues/570[#570] | Kadaster: shared boundary analysis | No | Shared boundary surface and its area | <<ext_15>>
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/583[#583] | Support for glTF and other 3D formats | No | 3D literal types; property linking a feature to a 3D model | <<ext_1>>
 
@@ -606,7 +634,7 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/591[#591] | Interaction affordances for 3D data | Partial | Decomposition into addressable parts | <<ext_6>>
 
-| https://github.com/opengeospatial/ogc-geosparql/issues/593[#593] | Same information at different levels of detail | No | Level of detail concept | Not covered: level of detail
+| https://github.com/opengeospatial/ogc-geosparql/issues/593[#593] | Same information at different levels of detail | No | Level of detail concept | <<ext_1>>
 
 | https://github.com/opengeospatial/ogc-geosparql/issues/585[#585] | Applying a 3D CRS | Partial | 3D CRS in the geometry literal or as a property | <<ext_9>>
 
@@ -655,17 +683,20 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 |===
 | Extension | Issues | Use cases | Relevance | Feasibility | Priority | Rationale
 
-| 3D representations | 1 | 8 | High | High | High
-| Required by more use cases than any other extension, and a precondition for most of them. WKT and GeoJSON literals already carry 3D coordinates (<<tab_capabilitieslittypes>>), JSON-FG adds solids, and glTF, OBJ and PLY are established formats. The LBD Server and IFC2LBD-Neo already link glTF geometry to graph data. The main open question is whether geometry is stored as a literal or referenced as a file, as FOG does; GeoSPARQL 1.1 does not allow external geometry resources.
+| 3D representations | 2 | 9 | High | High | High
+| Required by more use cases than any other extension, and a precondition for most of them. WKT and GeoJSON literals already carry 3D coordinates (<<tab_capabilitieslittypes>>), JSON-FG adds solids, and glTF, OBJ and PLY are established formats. The LBD Server and IFC2LBD-Neo already link glTF geometry to graph data. The main open question is whether geometry is stored as a literal or referenced as a file, as FOG does; GeoSPARQL 1.1 does not allow external geometry resources. Levels of detail (https://github.com/opengeospatial/ogc-geosparql/issues/593[#593]) can be handled as multiple representations of the same object, as in CityGML.
 
 | Topological relations of 3D geometries | 10 | 5 | High | Medium | High
-| Linked to the most issues, and named in <<beneficiaries_and_benefits>> as crucial for spatial analysis and clash detection. The reference implementations in <<annex_alignments>> only offer real 3D variants of intersects, within distance and intersection; 3D equivalents of contains, within, touches and overlaps are missing. The formal basis (RCC*-9, Zlatanova) is research-level, and tolerances (#596) are unresolved. A first step could standardise 3D intersects/disjoint and the explicit 2D/3D evaluation context.
+| Linked to the most issues, and named in <<beneficiaries_and_benefits>> as crucial for spatial analysis and clash detection. The reference implementations in <<annex_alignments>> only offer real 3D variants of intersects, within distance and intersection; 3D equivalents of contains, within, touches and overlaps are missing. The formal basis (RCC*-9, Zlatanova) is research-level, and tolerances (https://github.com/opengeospatial/ogc-geosparql/issues/596[#596]) are unresolved. A first step could standardise 3D intersects/disjoint and the explicit 2D/3D evaluation context.
 
-| Directional relations of 3D geometries | 1 | 2 | Medium | Low | Low
-| Needed for "above" (#606) and the direction of exits (#582). Existing work (RELOC, InfraspatialOT, VRML/Java3D spatial ontology) has research status, none of the reference implementations offers directional functions, and a reference frame (viewer, object or external) has to be chosen first. Could be reconsidered together with topological relations, as RELOC combines both.
+| Positioning of 3D geometries | 8 | 4 | High | High | High
+| Needed for correct height, angle and size of BIM models (https://github.com/opengeospatial/ogc-geosparql/issues/587[#587], https://github.com/opengeospatial/ogc-geosparql/issues/588[#588], https://github.com/opengeospatial/ogc-geosparql/issues/589[#589]) and a generic transformation matrix (https://github.com/opengeospatial/ogc-geosparql/issues/604[#604]). 3D rotation, translation, scaling and affine transformation are available in PostGIS/SFCGAL, CGAL and OpenCASCADE. IFC separates placement from geometry, so placement must be representable to use IFC geometry at all.
 
-| Routing | 1 | 1 | Low | Medium | Low
-| Only one use case so far (#572), although building safety and evacuation is named as a benefit. Network creation from 3D geometry exists in SpatiaLite, but deriving the network from 3D spaces and their openings depends on 3D topology and multi-component geometries. IndoorGML, LADM, BOT and Topologic offer a conceptual basis.
+| Alignments of Engineering CRS to Geospatial CRS | 7 | 7 | High | Medium | High
+| Required by seven use cases, mainly for placing BIM models in a geospatial context. Depends on the OGC Ontology CRS work outside GeoSPARQL. Around 300 3D CRSs are available and JSON-FG supports local engineering CRSs. Georeferencing is rare in IFC practice: CRS and map conversion entities occur in 12.4% of sampled IFC4.3 models.
+
+| 3D Geometry Analysis | 7 | 6 | High | Medium | High
+| Needed for permit checks (https://github.com/opengeospatial/ogc-geosparql/issues/582[#582]), volumetric parcels (https://github.com/opengeospatial/ogc-geosparql/issues/579[#579], https://github.com/opengeospatial/ogc-geosparql/issues/580[#580]), aggregating spaces (https://github.com/opengeospatial/ogc-geosparql/issues/595[#595]), spatial subsets (https://github.com/opengeospatial/ogc-geosparql/issues/597[#597]) and shared boundaries (https://github.com/opengeospatial/ogc-geosparql/issues/570[#570]). 3D intersection, union and difference are available in PostGIS/SFCGAL (CG_3DIntersection, CG_3DUnion, CG_3DDifference), OpenCASCADE and CGAL (closed triangle meshes only), as are volume and splitting. The shared boundary of two solids has no dedicated function, but can be derived by intersecting their boundaries and computing the 3D area. Boolean operations are not evaluated under tolerances (see Tolerances for 3D spatial relations and operations).
 
 | Appearance of 3D geometries | 2 | 2 | Medium | High | Medium
 | Can largely be retained by the 3D formats of extension 1 (glTF, X3D) and is modelled in CityRDF and IFC; the aim is explicitly not to make GeoSPARQL a visualisation format. Styling is common in IFC (68.3% of sampled models), textures are rare (0.8%) (<<AnnexCOverviewOfIFCGeometry>>). Material-based queries also depend on domain ontologies.
@@ -673,14 +704,8 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 | Multi-component 3D geometries | 3 | 3 | Medium | High | Medium
 | GeoSPARQL 1.1 can only treat aggregations of boundary surfaces as GeometryCollections. Decomposition is already defined in IFC, CityGML and BOT and is widely used: IfcRelAggregates occurs in 96.9% of sampled models, although this includes the spatial structure.
 
-| Positioning of 3D geometries | 8 | 4 | High | High | High
-| Needed for correct height, angle and size of BIM models (#587, #588, #589) and a generic transformation matrix (#604). 3D rotation, translation, scaling and affine transformation are available in PostGIS/SFCGAL, CGAL and OpenCASCADE. IFC separates placement from geometry, so placement must be representable to use IFC geometry at all.
-
 | Alignments of GeoSPARQL 3D | 4 | 3 | Medium | High | Medium
 | Supports the role of GeoSPARQL 3D as an interoperability layer. The main targets are standardised (ifcOWL by buildingSMART, BOT by the W3C LBD Community Group, X3D by Web3D, CityRDF in standardisation), and GeoSPARQL 1.1 already has an alignment annex. Alignments can only be finalised once the 3D classes of extensions 1 and 6 are defined.
-
-| Alignments of Engineering CRS to Geospatial CRS | 7 | 7 | High | Medium | High
-| Required by seven use cases, mainly for placing BIM models in a geospatial context. Depends on the OGC Ontology CRS work outside GeoSPARQL. Around 300 3D CRSs are available and JSON-FG supports local engineering CRSs. Georeferencing is rare in IFC practice: CRS and map conversion entities occur in 12.4% of sampled IFC4.3 models.
 
 | Geometry Extrusion | 2 | 2 | Medium | High | Medium
 | Extrusion is available in PostGIS/SFCGAL (ST_Extrude) and OpenCASCADE (BRepPrimAPI_MakePrism), and JSON-FG defines a prism type. Swept and extruded solids occur in 75.5% of sampled IFC models, making extrusion the dominant IFC solid representation.
@@ -688,20 +713,26 @@ The requirements indicate that a GeoSPARQL extension for 3D should provide a com
 | Geometry Attributes | 5 | 1 | Medium | High | Medium
 | Builds on geof:minZ, geof:maxZ and geo:hasVolume in GeoSPARQL 1.1. 3D extent, volume, 3D area and solidity checks are available in the reference implementations; a compactness ratio is only available in 2D (H2GIS). Relatively small extension.
 
-| Non-topological Query Functions - 3D Extension | 1 | 1 | Low | Medium | Low
-| Extrusion to a height or line segment is available (see Geometry Extrusion) and shares issue #556 with that extension; spatiotemporal extrusion has only a research precedent (stSPARQL). Could be merged with Geometry Extrusion.
-
 | 3D Geometry available in Open BIM (IFC) | 7 | 7 | High | Low | Medium
 | Required by seven use cases. IFC has about 250 geometry constructs, procedural and Boolean geometry (30.6% of sampled models), tolerances and a separation of placement and geometry, which raise the open questions listed in <<AnnexCOverviewOfIFCGeometry>>. A subset is feasible earlier: extruded solids (75.5%) and explicit faceted or tessellated geometry, the direction IFC5 is taking.
+
+| Non-topological Query Functions - 3D Extension | 3 | 3 | Medium | Medium | Medium
+| Extrusion to a height or line segment is available (see Geometry Extrusion) and shares issue https://github.com/opengeospatial/ogc-geosparql/issues/556[#556] with that extension; spatiotemporal extrusion has only a research precedent (stSPARQL). A 3D buffer, needed for clearance spaces (https://github.com/opengeospatial/ogc-geosparql/issues/606[#606]) and for aggregating spaces with a Minkowski sum (https://github.com/opengeospatial/ogc-geosparql/issues/595[#595]), is available in OpenCASCADE (BRepOffsetAPI_MakeOffsetShape) and CGAL (Minkowski_sum_3), but not in PostGIS, H2GIS or SpatiaLite, where geof:buffer is 2D only.
+
+| Directional relations of 3D geometries | 1 | 2 | Medium | Low | Low
+| Needed for "above" (https://github.com/opengeospatial/ogc-geosparql/issues/606[#606]) and the direction of exits (https://github.com/opengeospatial/ogc-geosparql/issues/582[#582]). Existing work (RELOC, InfraspatialOT, VRML/Java3D spatial ontology) has research status, none of the reference implementations offers directional functions, and a reference frame (viewer, object or external) has to be chosen first. Could be reconsidered together with topological relations, as RELOC combines both.
+
+| Routing | 1 | 1 | Low | Medium | Low
+| Only one use case so far (https://github.com/opengeospatial/ogc-geosparql/issues/572[#572]), although building safety and evacuation is named as a benefit. Network creation from 3D geometry exists in SpatiaLite, but deriving the network from 3D spaces and their openings depends on 3D topology and multi-component geometries. IndoorGML, LADM, BOT and Topologic offer a conceptual basis.
 
 | Ratios Between Geometry Properties | 1 | 0 | Low | High | Low
 | No use case requires it. The ratio can be derived from 2D area and 3D surface area, which are available in the reference implementations (CG_3DArea).
 
-| 3D Geometry Analysis | 5 | 3 | Medium | Medium | Medium
-| Needed for permit checks (#582) and volumetric parcels (#579, #580). 3D intersection, volume and splitting are available in PostGIS/SFCGAL, CGAL and OpenCASCADE, but #580 also needs 3D Boolean operations, which are not covered by any extension, and SFCGAL offers no Boolean operations under tolerances.
-
 | Geometry Transformations | 3 | 1 | Low | High | Low
-| 3D Delaunay triangulation and tessellation are available in CGAL, PostGIS/SFCGAL and OpenCASCADE. Translation and matrix transformation (#604) overlap with Positioning of 3D geometries. TINs occur in 2% of sampled IFC4.3 models.
+| 3D Delaunay triangulation and tessellation are available in CGAL, PostGIS/SFCGAL and OpenCASCADE. Translation and matrix transformation (https://github.com/opengeospatial/ogc-geosparql/issues/604[#604]) overlap with Positioning of 3D geometries. TINs occur in 2% of sampled IFC4.3 models.
+
+| Tolerances for 3D spatial relations and operations | 1 | 1 | Low | Low | Low
+| Only one use case (https://github.com/opengeospatial/ogc-geosparql/issues/596[#596]), but tolerances affect several other extensions: topological relations, 3D Boolean operations and the use of IFC geometry, which defines geometric tolerances. OpenCASCADE evaluates some checks within a tolerance, such as distances (BRepExtrema_DistShapeShape), but PostGIS/SFCGAL and CGAL do not, and how a tolerance is specified and propagated is still an open design question. Should be considered as a cross-cutting concern when the other extensions are worked out.
 |===
 
-Several needs in <<tab_usecases>> are not covered by any of the proposed extensions: 3D Boolean operations (#580, #595, #597), 3D buffer (#595, #606), tolerances (#596), level of detail (#593) and shared boundaries (#570). They should be considered when the extensions are worked out further.
+All needs identified in <<tab_usecases>> are covered by at least one of the proposed extensions.

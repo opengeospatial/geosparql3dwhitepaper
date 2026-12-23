@@ -15,7 +15,11 @@ Each part closes with a summary table. The section ends with an overview of impl
 
 === Ontologies and vocabularies for 3D semantics
 
+This section reviews ontologies and vocabularies that provide classes, properties and relations for 3D data, which GeoSPARQL 3D could reuse or align with.
+
 ==== Generic 3D geometry and shape ontologies
+
+These ontologies describe 3D geometry and shapes independently of a specific domain, from classifying representation types to expressing the geometry itself as RDF.
 
 ===== X3D Ontology
 The X3D Ontology maps the full X3D standard (see <<_extensible_3d_x3d>>) via its unified object model (X3DUOM), providing classes and properties for nodes, geometry, appearance, animation, and scene graph structure, enabling query and reasoning over X3D scenes <<FlotynskiWalczak2017>> <<georgieva2023transforming>> <<Sikos2017>> <<BrutzmanFlotynski2020>> <<flotynski2020recent>> <<flotynski2020bot>>. 
@@ -350,6 +354,13 @@ The X3D format <<brutzman2010x3d>>, X3DOM <<behr2009x3dom>> and its Ontology ver
 X3D is an interesting format to investigate for 3D components which need to be modeled within a GeoSPARQL 3D specification. It is a likely candidate for a literal format and might be integrated using interlinking approaches to the already existing X3D vocabulary.
 However, since X3D was designed with interactive 3D graphics and visualization in mind, its geospatial support is limited. Its Geospatial component allows models to be positioned using geographic coordinates, but X3D does not define the geospatial concepts, such as topological relations or spatial functions, that could be considered by a GeoSPARQL 3D implementation.
 
+[[_universal_scene_description_usd]]
+===== Universal Scene Description (USD)
+
+Universal Scene Description (USD), also known as OpenUSD, is a framework for describing and composing 3D scenes, created by Pixar and now standardized by the Alliance for OpenUSD (AOUSD) <<openusd>>. A scene is a hierarchy of objects (prims) with geometry and other properties, composed non-destructively from layers, references and variants. In 2024, buildingSMART International announced its intention to sign a liaison agreement with AOUSD <<bsi2024aousd>>.
+
+With interest in Architecture, Engineering, Construction, and Operations (AECO) and digital twins, USD is a candidate literal type for scene-level 3D models, and its variants are an example of managing multiple representations of an object. Like X3D, however, USD only specifies an up axis and a linear unit, and does not define coordinate reference systems or geospatial concepts.
+
 ==== Geospatial encodings
 
 ===== OGC Features and Geometries JSON (JSON-FG)
@@ -416,6 +427,12 @@ The last column states what each format contributes to the design of GeoSPARQL 3
 | Text (XML, VRML, JSON)
 | Limited (Geospatial component)
 | Literal candidate; alignment with the X3D Ontology.
+
+| USD
+| Scene graph
+| Text (USDA), binary (USDC), package (USDZ)
+| None (only up axis and linear unit)
+| Literal candidate for scene-level models and digital twins; variants as an example for multiple representations.
 
 | JSON-FG
 | Polyhedron, prism (extruded solid), circular arcs
